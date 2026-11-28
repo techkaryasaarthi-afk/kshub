@@ -1,0 +1,379 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+import {
+  BookOpen,
+  Code2,
+  Briefcase,
+  Palette,
+  FlaskConical,
+  Download,
+  ArrowRight,
+  ShieldCheck,
+  Sparkles,
+  Zap,
+  CheckCircle2,
+  Layers,
+  FileText,
+  Terminal,
+  Cpu,
+} from 'lucide-react';
+import { ApiService } from '../services/api.service';
+import ProjectCard from '@/components/project/ProjectCard';
+import { useLanguage } from '@/context/LanguageContext';
+
+const initialCategories = [
+  { id: '1', name: 'Academic', slug: 'academic', description: 'Theses, college coursework, assignments, and curriculum resources', icon: 'BookOpen', count: 1 },
+  { id: '2', name: 'Tech & Coding', slug: 'tech-coding', description: 'Production-ready software, scripts, APIs, web and mobile apps', icon: 'Code2', count: 1 },
+  { id: '3', name: 'Business', slug: 'business', description: 'Market research, pitch decks, financial models, and strategic plans', icon: 'Briefcase', count: 1 },
+  { id: '4', name: 'Design', slug: 'design', description: 'UI/UX kits, 3D assets, vector illustrations, and brand identity templates', icon: 'Palette', count: 1 },
+  { id: '5', name: 'Research Papers', slug: 'research', description: 'Peer-reviewed style preprints, technical whitepapers, and scientific surveys', icon: 'FlaskConical', count: 1 },
+];
+
+const categoryIcons: Record<string, any> = {
+  academic: BookOpen,
+  'tech-coding': Code2,
+  business: Briefcase,
+  design: Palette,
+  research: FlaskConical,
+};
+
+// Fallback curated trending items if backend has no items yet
+const fallbackTrending = [
+  {
+    id: 'f1',
+    title: 'Deep Learning for Lung Cancer CT Scan Detection Thesis',
+    slug: 'deep-learning-lung-cancer-detection',
+    shortDescription: 'Complete M.Tech thesis with full PyTorch source code, IEEE compliant format, and 98.4% validation accuracy model weights.',
+    price: 1499,
+    isFree: false,
+    downloadsCount: 248,
+    fileType: 'PDF + ZIP',
+    fileSize: '45 MB',
+    category: { name: 'Academic & Theses', slug: 'academic' },
+    creator: { id: 'c1', name: 'Dr. Rajesh Sharma', kycStatus: 'VERIFIED' },
+  },
+  {
+    id: 'f2',
+    title: 'Enterprise Next.js 16 Multi-Tenant SaaS Boilerplate',
+    slug: 'enterprise-nextjs-saas-boilerplate',
+    shortDescription: 'Production-ready full-stack boilerplate featuring Prisma ORM, Stripe/Razorpay billing, RBAC, and Tailwind v4 dashboard.',
+    price: 2499,
+    isFree: false,
+    downloadsCount: 512,
+    fileType: 'SOURCE CODE (ZIP)',
+    fileSize: '28 MB',
+    category: { name: 'Tech & Coding', slug: 'tech-coding' },
+    creator: { id: 'c2', name: 'Aarav Patel', kycStatus: 'VERIFIED' },
+  },
+  {
+    id: 'f3',
+    title: 'FinTech Investment Banking Valuation & Financial Model',
+    slug: 'fintech-financial-valuation-model',
+    shortDescription: 'Dynamic 3-statement financial model with DCF, LBO valuation templates, and investor pitch deck for seed-stage startups.',
+    price: 999,
+    isFree: false,
+    downloadsCount: 189,
+    fileType: 'EXCEL + PPTX',
+    fileSize: '18 MB',
+    category: { name: 'Business', slug: 'business' },
+    creator: { id: 'c3', name: 'Priya Singhania', kycStatus: 'VERIFIED' },
+  },
+  {
+    id: 'f4',
+    title: 'Fintech NeoBank Mobile App UI Kit & Design System',
+    slug: 'fintech-neobank-ui-kit',
+    shortDescription: '120+ mobile screens, auto-layout 5.0, dark & light mode tokens, and complete prototyping animations built for Figma.',
+    price: 0,
+    isFree: true,
+    downloadsCount: 840,
+    fileType: 'FIGMA FILE',
+    fileSize: '62 MB',
+    category: { name: 'Design', slug: 'design' },
+    creator: { id: 'c4', name: 'Rohan Mehta', kycStatus: 'VERIFIED' },
+  },
+];
+
+export default function HomePage() {
+  const { t, formatNumber } = useLanguage();
+  const [categories, setCategories] = useState<any[]>(initialCategories);
+  const [trending, setTrending] = useState<any[]>(fallbackTrending);
+
+  useEffect(() => {
+    // Fetch live categories from backend
+    ApiService.getCategories().then(data => {
+      if (data && data.length > 0) {
+        setCategories(data);
+      }
+    }).catch(() => {});
+
+    // Fetch live trending projects from backend
+    ApiService.getTrendingProjects().then(res => {
+      if (res && res.success && Array.isArray(res.data) && res.data.length > 0) {
+        setTrending(res.data);
+      } else {
+        setTrending(fallbackTrending);
+      }
+    }).catch(() => {
+      setTrending(fallbackTrending);
+    });
+  }, []);
+
+  return (
+    <div className="flex flex-col min-h-screen">
+      {/* ============================================================ */}
+      {/* 1. Hero Section: 2-Column with 3D/Visual Graphic Showcase   */}
+      {/* ============================================================ */}
+      <section className="relative overflow-hidden py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-slate-50 via-white to-slate-50/50 dark:from-[#081E37] dark:via-[#0B2545] dark:to-[#081E37] border-b border-gray-100 dark:border-white/5 transition-colors">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          
+          {/* Left Column: Brand Endorsement & Value Proposition (Span 7) */}
+          <div className="lg:col-span-7 text-left space-y-6">
+            
+            {/* Endorsement Pill */}
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide bg-[#0E9E83]/10 text-[#0E9E83] dark:text-[#00E5FF] border border-[#0E9E83]/20 dark:border-[#00E5FF]/30 shadow-xs">
+              <Sparkles size={14} className="shrink-0" />
+              <span>A product by Karya Saarthi • Empowering Your Next Big Step</span>
+            </div>
+
+            {/* Main Headline */}
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#0B2545] dark:text-white tracking-tight leading-[1.12]">
+              {t('hero.title_part1', 'Discover, Build & Monetize')}{' '}
+              <span className="text-[#0E9E83] dark:bg-gradient-to-r dark:from-[#14F195] dark:via-[#00E5FF] dark:to-[#00DF81] dark:bg-clip-text dark:text-transparent">
+                {t('hero.title_highlight', 'Digital Knowledge')}
+              </span>{' '}
+              on <span className="text-[#D9A62E]">KS Hub</span>
+            </h1>
+
+            {/* Subtitle */}
+            <p className="text-sm sm:text-base lg:text-lg text-gray-600 dark:text-gray-300 leading-relaxed max-w-xl">
+              {t(
+                'hero.subtitle',
+                'The premier knowledge marketplace created by Karya Saarthi for university thesis research, production-ready code repositories, peer-reviewed scientific papers, and professional design systems.'
+              )}
+            </p>
+
+            {/* CTA Buttons */}
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <Link
+                href="/explore"
+                className="px-7 py-3.5 rounded-xl font-bold text-sm text-white shadow-lg transition-transform hover:-translate-y-0.5 flex items-center gap-2"
+                style={{ background: '#0E9E83' }}
+              >
+                <span>{t('hero.cta_explore', 'Explore All Projects')}</span>
+                <ArrowRight size={16} />
+              </Link>
+
+              <Link
+                href="/become-a-seller"
+                className="px-7 py-3.5 rounded-xl font-bold text-sm text-[#0B2545] dark:text-white border-2 border-[#0B2545] dark:border-white/20 hover:bg-gray-100/60 dark:hover:bg-white/10 transition-colors"
+              >
+                {t('hero.cta_sell', 'Become a Creator')}
+              </Link>
+            </div>
+
+            {/* Trust Badges */}
+            <div className="pt-4 flex flex-wrap items-center gap-5 text-xs text-gray-500 dark:text-gray-400 font-semibold">
+              <span className="flex items-center gap-1.5">
+                <ShieldCheck size={16} className="text-[#0E9E83] dark:text-[#00E5FF]" /> Plagiarism Checked
+              </span>
+              <span className="flex items-center gap-1.5">
+                <ShieldCheck size={16} className="text-[#0E9E83] dark:text-[#00E5FF]" /> Instant Source Downloads
+              </span>
+              <span className="flex items-center gap-1.5">
+                <ShieldCheck size={16} className="text-[#0E9E83] dark:text-[#00E5FF]" /> KYC Verified Creators
+              </span>
+            </div>
+          </div>
+
+          {/* Right Column: Premium Visual Graphic Showcase (Span 5) */}
+          <div className="lg:col-span-5 relative">
+            <div className="relative mx-auto max-w-md lg:max-w-none">
+              
+              {/* Background Glow */}
+              <div className="absolute -inset-4 bg-gradient-to-r from-[#14F195]/20 via-[#00E5FF]/20 to-[#3B82F6]/20 rounded-3xl blur-2xl opacity-70 -z-10" />
+
+              {/* Central Marketplace Product Visual Card */}
+              <div className="bg-white dark:bg-[#081E37] rounded-3xl border border-gray-200/80 dark:border-white/10 shadow-2xl overflow-hidden transition-transform hover:scale-[1.01] duration-300">
+                
+                {/* Visual Header / Mockup Banner */}
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900">
+                  <Image
+                    src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=700&auto=format&fit=crop&q=80"
+                    alt="Code & Research Preview Mockup"
+                    fill
+                    className="object-cover"
+                    sizes="450px"
+                    priority
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+                  
+                  {/* Top Badges */}
+                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
+                    <span className="px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-wider bg-black/60 text-white backdrop-blur-md border border-white/20">
+                      Academic Thesis &amp; Code
+                    </span>
+                  </div>
+
+                  {/* Sample Preview Watermark */}
+                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white text-[10px] font-bold">
+                    <span className="bg-[#0E9E83]/90 px-2 py-0.5 rounded backdrop-blur-sm">
+                      PYTHON • PYTORCH • IEEE PDF
+                    </span>
+                    <span className="bg-black/60 px-2 py-0.5 rounded border border-white/20">
+                      SAMPLE PREVIEW
+                    </span>
+                  </div>
+                </div>
+
+                {/* Card Body */}
+                <div className="p-5 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <div className="w-6 h-6 rounded-full bg-[#0B2545] text-white flex items-center justify-center text-[10px] font-bold">
+                        RS
+                      </div>
+                      <span className="text-xs font-bold text-gray-700 dark:text-gray-300">
+                        Dr. Rajesh Sharma
+                      </span>
+                      <CheckCircle2 size={13} className="text-[#0E9E83]" />
+                    </div>
+                    <span className="text-[10px] font-extrabold text-[#0E9E83] bg-teal-50 dark:bg-teal-950/60 px-2 py-0.5 rounded-full border border-teal-200 dark:border-teal-800">
+                      Verified Author
+                    </span>
+                  </div>
+
+                  <h3 className="font-bold text-gray-900 dark:text-white text-base leading-snug">
+                    Deep Learning for Lung Cancer CT Scan Detection Thesis
+                  </h3>
+
+                  <div className="flex items-center justify-between pt-2 border-t border-gray-100 dark:border-white/10">
+                    <div>
+                      <span className="text-[10px] text-gray-400 block font-semibold">Instant Price</span>
+                      <span className="text-xl font-black text-[#0B2545] dark:text-white">
+                        ₹1,499
+                      </span>
+                    </div>
+
+                    <Link
+                      href="/project/deep-learning-lung-cancer-detection"
+                      className="px-4 py-2 rounded-xl text-xs font-bold text-black bg-[#FFB800] hover:bg-[#FFA500] shadow transition-transform hover:scale-105 flex items-center gap-1.5"
+                    >
+                      <Zap size={13} className="fill-black" />
+                      <span>Instant Access</span>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+
+              {/* Floating Pill 1: University Thesis */}
+              <div className="absolute -top-3 -right-3 hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-white dark:bg-[#07172C] border border-gray-200 dark:border-white/15 shadow-xl text-xs font-bold text-gray-800 dark:text-white animate-bounce-subtle">
+                <span className="text-amber-500 text-sm">🎓</span>
+                <span>University Approved Theses</span>
+              </div>
+
+              {/* Floating Pill 2: Plagiarism Free Guarantee */}
+              <div className="absolute -bottom-4 -left-3 hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-[#0B2545] text-white border border-white/20 shadow-2xl text-xs font-bold">
+                <ShieldCheck size={16} className="text-[#00E5FF]" />
+                <span>100% Plagiarism Free Guarantee</span>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      {/* ============================================================ */}
+      {/* 2. Categories Grid                                           */}
+      {/* ============================================================ */}
+      <section className="py-14 sm:py-16 px-4 max-w-screen-xl mx-auto w-full">
+        <div className="flex justify-between items-end mb-8">
+          <div>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B2545] dark:text-white tracking-tight">
+              {t('cat.title', 'Browse by Category')}
+            </h2>
+            <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+              {t('cat.subtitle', 'Explore specialized academic research, production software, and verified creative resources')}
+            </p>
+          </div>
+          <Link
+            href="/categories"
+            className="text-sm font-bold flex items-center gap-1 text-[#0E9E83] hover:underline"
+          >
+            <span>{t('cat.browse', 'View all categories')}</span>
+            <ArrowRight size={14} />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          {categories.map((cat: any) => {
+            const Icon = categoryIcons[cat.slug] || BookOpen;
+            return (
+              <Link
+                key={cat.id || cat.slug}
+                href={`/category/${cat.slug}`}
+                className="p-5 rounded-2xl border border-gray-100 dark:border-white/10 bg-white dark:bg-[#07172C] hover:border-[#0E9E83]/40 hover:shadow-lg transition-all group text-left"
+              >
+                <div
+                  className="w-11 h-11 rounded-xl flex items-center justify-center mb-4 transition-colors"
+                  style={{ background: 'rgba(14,158,131,0.1)' }}
+                >
+                  <Icon size={20} style={{ color: '#0E9E83' }} />
+                </div>
+                <h3 className="font-bold text-gray-900 dark:text-white group-hover:text-[#0E9E83] dark:group-hover:text-[#0E9E83] transition-colors text-sm">
+                  {cat.name}
+                </h3>
+                <p className="text-xs text-gray-400 dark:text-gray-400 mt-1 line-clamp-2 leading-relaxed">
+                  {cat.description}
+                </p>
+                <span className="inline-block mt-3 text-xs font-semibold text-gray-500 dark:text-gray-400">
+                  {cat._count?.projects ?? cat.count ?? 12}+ resources
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* ============================================================ */}
+      {/* 3. Trending Digital Resources (Professional Marketplace Grid) */}
+      {/* ============================================================ */}
+      <section className="py-14 sm:py-16 px-4 bg-gray-50 dark:bg-[#061528] w-full border-t border-gray-100 dark:border-white/5 transition-colors">
+        <div className="max-w-screen-xl mx-auto">
+          <div className="flex flex-col sm:flex-row justify-between sm:items-end gap-4 mb-8">
+            <div>
+              <div className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#0E9E83] bg-teal-50 dark:bg-teal-950/60 px-2.5 py-1 rounded-md mb-2 border border-teal-200 dark:border-teal-800">
+                <Sparkles size={12} />
+                <span>Curated Knowledge Assets</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B2545] dark:text-white tracking-tight">
+                {t('section.trending', 'Trending Digital Resources')}
+              </h2>
+              <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                Top rated theses, software repositories, and design kits on KS Hub this week
+              </p>
+            </div>
+            
+            <Link
+              href="/trending"
+              className="text-sm font-bold flex items-center gap-1 text-[#0E9E83] hover:underline shrink-0"
+            >
+              <span>See all trending</span>
+              <ArrowRight size={14} />
+            </Link>
+          </div>
+
+          {/* Cards Grid with Professional Thumbnail Images */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {trending.map((project: any) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

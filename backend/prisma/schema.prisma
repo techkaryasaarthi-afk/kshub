@@ -1,0 +1,190 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                String              @id @default(uuid())
+  name              String
+  email             String              @unique
+  password          String
+  role              String              @default("BUYER") // "BUYER", "SELLER", "BOTH", "ADMIN"
+  status            String              @default("ACTIVE") // "ACTIVE", "SUSPENDED"
+  avatar            String?
+  headline          String?
+  bio               String?
+  walletBalance     Float               @default(0.0)
+  currency          String              @default("INR")
+  
+  // KYC & Payout details
+  panNumber         String?
+  upiId             String?
+  bankAccountNumber String?
+  bankIfsc          String?
+  bankAccountName   String?
+  kycStatus         String              @default("UNVERIFIED") // "UNVERIFIED", "PENDING", "VERIFIED", "REJECTED"
+  
+  // OTP Auth
+  otp               String?
+  otpExpiresAt      DateTime?
+
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+
+  projects          Project[]
+  orders            Order[]
+  reviews           Review[]
+  wishlist          WishlistItem[]
+  cartItems         CartItem[]
+  transactions      WalletTransaction[]
+  payoutRequests    PayoutRequest[]
+}
+
+model Category {
+  id          String    @id @default(uuid())
+  name        String
+  slug        String    @unique
+  description String?
+  icon        String?
+  projects    Project[]
+  createdAt   DateTime  @default(now())
+}
+
+model Project {
+  id               String         @id @default(uuid())
+  title            String
+  slug             String         @unique
+  shortDescription String
+  description      String
+  price            Float          @default(0.0)
+  currency         String         @default("INR")
+  categoryId       String
+  category         Category       @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  creatorId        String
+  creator          User           @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+  tags             String         @default("") // comma-separated tags
+  techStack        String?        @default("") // comma-separated tech stack (e.g. React, Next.js, Python)
+  githubRepoUrl    String?
+  licenseType      String         @default("PERSONAL") // "PERSONAL", "COMMERCIAL"
+  previewUrl       String?
+  previewPages     String?        // Comma-separated preview URLs or watermarked preview page count
+  fileUrl          String?
+  fileType         String?        @default("ZIP")
+  fileSize         String?        @default("12 MB")
+  isFree           Boolean        @default(false)
+  isFeatured       Boolean        @default(false)
+  isTrending       Boolean        @default(false)
+  downloadsCount   Int            @default(0)
+  viewsCount       Int            @default(0)
+  rating           Float          @default(5.0)
+  ratingCount      Int            @default(0)
+  status           String         @default("PUBLISHED") // "PUBLISHED", "PENDING_REVIEW", "REJECTED", "DRAFT"
+  rejectionReason  String?
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  reviews          Review[]
+  orderItems       OrderItem[]
+  wishlistItems    WishlistItem[]
+  cartItems        CartItem[]
+}
+
+model Order {
+  id                   String      @id @default(uuid())
+  orderNumber          String      @unique
+  userId               String
+  user                 User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  totalAmount          Float
+  currency             String      @default("INR")
+  status               String      @default("ESCROW_HOLD") // "ESCROW_HOLD", "COMPLETED", "REFUNDED", "FAILED"
+  escrowStatus         String      @default("HELD") // "HELD", "RELEASED", "REFUNDED"
+  escrowReleasedAt     DateTime?
+  downloadConfirmedAt  DateTime?
+  invoiceNumber        String?
+  sellerEarnings       Float       @default(0.0)
+  platformFee          Float       @default(0.0)
+  paymentMethod        String      @default("RAZORPAY")
+  paymentId            String?
+  razorpayOrderId      String?
+  razorpayPaymentId    String?
+  razorpaySignature    String?
+  items                OrderItem[]
+  createdAt            DateTime    @default(now())
+}
+
+model OrderItem {
+  id        String   @id @default(uuid())
+  orderId   String
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  price     Float
+}
+
+model WishlistItem {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, projectId])
+}
+
+model CartItem {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, projectId])
+}
+
+model Review {
+  id        String   @id @default(uuid())
+  rating    Int      @default(5)
+  comment   String
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+}
+
+model NewsletterSubscriber {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model WalletTransaction {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  amount      Float
+  type        String   // "CREDIT", "DEBIT", "PAYOUT", "ESCROW_HOLD", "ESCROW_RELEASE"
+  description String
+  createdAt   DateTime @default(now())
+}
+
+model PayoutRequest {
+  id            String    @id @default(uuid())
+  userId        String
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  amount        Float
+  status        String    @default("PENDING") // "PENDING", "APPROVED", "REJECTED"
+  payoutMethod  String    @default("UPI") // "UPI", "BANK_TRANSFER"
+  payoutDetails String?
+  notes         String?
+  createdAt     DateTime  @default(now())
+  processedAt   DateTime?
+}
+
