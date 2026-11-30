@@ -326,7 +326,7 @@ function ProjectDetailContent() {
           </div>
 
           {/* Large High-Res Watermarked Sample Preview Image */}
-          <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-3xl overflow-hidden bg-slate-900 border border-gray-100 dark:border-white/10 shadow-lg group">
+          <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-3xl overflow-hidden bg-slate-100 border border-gray-100 dark:border-white/10 shadow-lg group">
             <Image
               src={getProjectThumbnail(project).imageUrl}
               alt={project.title}

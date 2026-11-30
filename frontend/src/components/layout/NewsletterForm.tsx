@@ -44,9 +44,9 @@ export default function NewsletterForm() {
       <div
         className="rounded-xl px-5 py-4 text-sm font-medium transition-all"
         style={{
-          background: 'rgba(14,158,131,0.15)',
+          background: 'rgba(14,158,131,0.12)',
           border: '1px solid rgba(14,158,131,0.3)',
-          color: '#12b898',
+          color: '#0F766E',
         }}
       >
         ✓ You&apos;re subscribed to KS Hub updates! Check your inbox soon.
@@ -65,16 +65,16 @@ export default function NewsletterForm() {
             if (status !== 'idle') setStatus('idle')
           }}
           placeholder="Enter your email"
-          className="flex-1 px-4 py-2.5 rounded-lg text-sm text-white placeholder:text-white/40 outline-none transition-colors"
+          className="flex-1 px-4 py-2.5 rounded-lg text-sm text-[#0F172A] placeholder:text-[#64748B] bg-white outline-none transition-colors"
           style={{
-            background: 'rgba(255,255,255,0.1)',
-            border: `1px solid ${status === 'error' ? '#f87171' : 'rgba(255,255,255,0.2)'}`,
+            background: '#FFFFFF',
+            border: `1px solid ${status === 'error' ? '#f87171' : '#CBD5E1'}`,
           }}
           onFocus={e => {
-            if (status !== 'error') e.currentTarget.style.borderColor = '#0E9E83'
+            if (status !== 'error') e.currentTarget.style.borderColor = '#0D9488'
           }}
           onBlur={e => {
-            if (status !== 'error') e.currentTarget.style.borderColor = 'rgba(255,255,255,0.2)'
+            if (status !== 'error') e.currentTarget.style.borderColor = '#CBD5E1'
           }}
           aria-label="Email address for newsletter"
         />

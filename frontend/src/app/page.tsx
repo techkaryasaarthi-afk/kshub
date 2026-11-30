@@ -199,7 +199,7 @@ export default function HomePage() {
               <div className="bg-white dark:bg-[#081E37] rounded-3xl border border-gray-200/80 dark:border-white/10 shadow-2xl overflow-hidden transition-transform hover:scale-[1.01] duration-300">
                 
                 {/* Visual Header / Mockup Banner */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
                   <Image
                     src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=700&auto=format&fit=crop&q=80"
                     alt="Code & Research Preview Mockup"

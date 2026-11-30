@@ -30,7 +30,7 @@ export default function Footer() {
         {/* ============================================================ */}
         <div className="mb-12 p-6 sm:p-8 lg:p-10 rounded-3xl bg-gradient-to-r from-teal-50 to-emerald-50 text-[#0F172A] flex flex-col lg:flex-row items-center justify-between gap-6 shadow-sm border border-[#E2E8F0] relative overflow-hidden">
           <div className="space-y-1.5 text-center lg:text-left relative z-10 max-w-xl">
-            <div className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-teal-700 bg-white border border-teal-200 px-3 py-0.5 rounded-full mb-1">
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-amber-800 bg-amber-100 border border-amber-200 px-3 py-0.5 rounded-full mb-1">
               <Zap size={12} className="fill-current" />
               <span>VIP Knowledge Briefing</span>
             </div>

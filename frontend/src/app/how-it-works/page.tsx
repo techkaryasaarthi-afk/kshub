@@ -147,7 +147,7 @@ export default function HowItWorksPage() {
           </Link>
           <Link
             href="/become-a-seller"
-            className="px-8 py-3.5 rounded-full font-bold text-sm bg-white text-[#0B2545] hover:bg-gray-100 transition-colors"
+            className="px-8 py-3.5 rounded-full font-bold text-sm bg-white border border-[#CBD5E1] text-[#0F172A] hover:bg-slate-50 transition-colors"
           >
             Become a Seller
           </Link>

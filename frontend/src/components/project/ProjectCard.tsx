@@ -59,7 +59,7 @@ export default function ProjectCard({
       {/* 1. Card Media Thumbnail */}
       <Link
         href={`/project/${project.slug}`}
-        className="relative block aspect-[16/10] w-full overflow-hidden bg-slate-900 select-none"
+        className="relative block aspect-[16/10] w-full overflow-hidden bg-slate-100 select-none"
       >
         <Image
           src={imgError ? 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=700&auto=format&fit=crop&q=80' : thumb.imageUrl}
