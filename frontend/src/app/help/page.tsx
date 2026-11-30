@@ -125,16 +125,6 @@ export default function HelpPage() {
               <Mail size={14} />
               support@karyasaarthi.com
             </a>
-
-            <a
-              href="https://wa.me/918595025753"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-6 py-3 rounded-full text-xs font-bold text-white bg-[#25D366] hover:bg-[#25D366]/90 flex items-center gap-2 shadow-md transition-all hover:scale-105"
-            >
-              <MessageCircle size={14} />
-              WhatsApp Us
-            </a>
           </div>
         </div>
 

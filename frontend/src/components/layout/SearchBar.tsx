@@ -6,11 +6,11 @@ import Link from 'next/link'
 import { ApiService, ProjectSuggestion } from '../../services/api.service'
 
 const placeholders = [
-  'Search for Thesis, Research Papers, Code...',
+  'Search for thesis, research papers, codebases, templates...',
   'Search university thesis & dissertations...',
-  'Search React, Python & Next.js repositories...',
-  'Search UI/UX Kits, Figma templates...',
-  'Search business analytics & pitch decks...',
+  'Search React, Python & Next.js codebases...',
+  'Search UI/UX kits, Figma templates...',
+  'Search business plans, models & pitch decks...',
 ]
 
 interface SearchBarProps {
@@ -81,7 +81,7 @@ export default function SearchBar({ compact = false }: SearchBarProps) {
 
   if (compact) {
     return (
-      <div ref={containerRef} className="relative w-full max-w-[240px] lg:max-w-[300px]">
+      <div ref={containerRef} className="relative w-full max-w-[200px] lg:max-w-[260px]">
         <form
           onSubmit={handleSearch}
           className={`flex items-center w-full h-9 rounded-full border transition-all duration-200 overflow-hidden ${

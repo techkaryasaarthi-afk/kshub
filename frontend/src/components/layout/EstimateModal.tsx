@@ -38,7 +38,7 @@ export default function EstimateModal({ isOpen, onClose }: EstimateModalProps) {
   const estimatedTotal = Math.round((basePrice + (pagesOrModules - 1) * 450) * multiplier);
 
   const whatsappMessage = encodeURIComponent(
-    `Hello Karya Saarthi Team! I would like to get an official estimate for a ${projectType} project (${urgency} delivery, ~${pagesOrModules} units). Estimated around ${formatPrice(estimatedTotal)}.`
+    `Hello KS Hub (Karya Saarthi) Team! I would like to request a resource: ${projectType} (${urgency} delivery, ~${pagesOrModules} units). Estimated around ${formatPrice(estimatedTotal)}.`
   );
 
   return (
@@ -52,8 +52,8 @@ export default function EstimateModal({ isOpen, onClose }: EstimateModalProps) {
               <Calculator size={22} />
             </div>
             <div>
-              <h3 className="text-base font-bold text-white">Instant Project Estimate</h3>
-              <p className="text-[11px] text-teal-300">By Karya Saarthi Project Solutions</p>
+              <h3 className="text-base font-bold text-white">Request a Resource</h3>
+              <p className="text-[11px] text-teal-300">KS Hub — A product by Karya Saarthi</p>
             </div>
           </div>
           <button
@@ -69,16 +69,16 @@ export default function EstimateModal({ isOpen, onClose }: EstimateModalProps) {
           {/* Project Type */}
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5">
-              Select Solution Category:
+              Resource Category:
             </label>
             <div className="grid grid-cols-3 gap-2">
               {[
-                { id: 'fullstack', label: '💻 Web / App' },
-                { id: 'aiml', label: '🤖 AI / ML' },
+                { id: 'fullstack', label: '💻 Codebase' },
+                { id: 'aiml', label: '🤖 ML Model' },
                 { id: 'academic', label: '📚 Thesis' },
-                { id: 'research', label: '🔬 Research' },
-                { id: 'uiux', label: '🎨 UI/UX Kit' },
-                { id: 'enterprise', label: '🏢 Enterprise' },
+                { id: 'research', label: '🔬 Research Paper' },
+                { id: 'uiux', label: '🎨 Template / UI Kit' },
+                { id: 'enterprise', label: '📊 Business Plan' },
               ].map(opt => (
                 <button
                   key={opt.id}
@@ -143,7 +143,7 @@ export default function EstimateModal({ isOpen, onClose }: EstimateModalProps) {
           <div className="p-4 rounded-2xl bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-500/20 flex items-center justify-between">
             <div>
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#0B2545] dark:text-teal-300 block">
-                Estimated Project Price:
+                Estimated Resource Price:
               </span>
               <div className="text-2xl font-black text-[#0B2545] dark:text-white">
                 {formatPrice(estimatedTotal)}
@@ -155,26 +155,15 @@ export default function EstimateModal({ isOpen, onClose }: EstimateModalProps) {
             </span>
           </div>
 
-          {/* Action Buttons: WhatsApp & Email */}
-          <div className="grid grid-cols-2 gap-2 pt-2">
+          {/* Action Button: Email */}
+          <div className="grid grid-cols-1 gap-2 pt-2">
             <a
-              href={`https://wa.me/918595025753?text=${whatsappMessage}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="py-2.5 px-3 rounded-full font-bold text-xs text-white shadow flex items-center justify-center gap-2 transition-transform hover:-translate-y-0.5"
-              style={{ background: '#25D366' }}
-            >
-              <MessageCircle size={15} />
-              <span>Confirm on WhatsApp</span>
-            </a>
-
-            <a
-              href={`mailto:support@karyasaarthi.com?subject=Project%20Estimate%20Inquiry&body=${whatsappMessage}`}
+              href={`mailto:support@karyasaarthi.com?subject=Resource%20Request&body=${whatsappMessage}`}
               className="py-2.5 px-3 rounded-full font-bold text-xs text-white shadow flex items-center justify-center gap-2 transition-transform hover:-translate-y-0.5"
               style={{ background: '#0B2545' }}
             >
               <Mail size={15} />
-              <span>Email Requirement</span>
+              <span>Email Request</span>
             </a>
           </div>
         </div>

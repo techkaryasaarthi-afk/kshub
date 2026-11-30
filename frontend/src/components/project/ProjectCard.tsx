@@ -54,8 +54,6 @@ export default function ProjectCard({
   const { formatPrice } = useCountry()
   const { t, formatNumber } = useLanguage()
 
-  const originalPriceInr = Math.round((project.price || 999) * 1.5)
-
   return (
     <div className="group bg-white dark:bg-[#07172C] rounded-2xl border border-gray-100 dark:border-white/10 overflow-hidden shadow-sm hover:shadow-xl hover:border-[#0E9E83]/40 dark:hover:border-[#0E9E83]/50 transition-all duration-300 flex flex-col justify-between">
       {/* 1. Card Media Thumbnail */}
@@ -155,11 +153,6 @@ export default function ProjectCard({
                   formatPrice(project.price || 0)
                 )}
               </span>
-              {!project.isFree && (
-                <span className="text-[10px] text-gray-400 line-through">
-                  {formatPrice(originalPriceInr)}
-                </span>
-              )}
             </div>
           </div>
 
