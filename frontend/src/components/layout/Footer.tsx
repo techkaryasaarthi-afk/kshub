@@ -20,8 +20,8 @@ import { useLanguage } from '@/context/LanguageContext';
 import NewsletterForm from './NewsletterForm';
 
 const linkClass =
-  'text-sm text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-300 hover:translate-x-0.5 transition-all inline-flex items-center justify-between w-full py-0.5 group';
-const pillBase = 'text-[11px] font-semibold px-2 py-0.5 rounded-full whitespace-nowrap';
+  'text-sm text-slate-400 hover:text-white hover:translate-x-1 transition-all duration-150 inline-flex items-center justify-between w-full py-0.5 group';
+const pillBase = 'text-[10px] font-semibold tracking-wide px-2 py-0.5 rounded-full whitespace-nowrap';
 
 export default function Footer() {
   const { selectedCountry, setIsCountryModalOpen, setIsReferModalOpen } = useCountry();
@@ -39,28 +39,37 @@ export default function Footer() {
   };
 
   return (
-    <footer className="w-full bg-slate-50 dark:bg-[#0B1D36] text-slate-700 dark:text-slate-300 border-t border-slate-200/80 dark:border-white/10 transition-colors duration-200 overflow-hidden">
+    <footer className="w-full bg-slate-900 text-slate-300 border-t border-slate-800 overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-12 pb-8">
 
         {/* ============================================================ */}
-        {/* 0. Newsletter Card                                           */}
+        {/* 0. Newsletter Banner Card                                    */}
         {/* ============================================================ */}
-        <div className="mb-10 py-8 px-8 rounded-2xl bg-gradient-to-r from-teal-50/90 via-emerald-50/60 to-teal-50/90 dark:from-slate-900 dark:via-slate-900 dark:to-slate-900 border border-teal-200/70 dark:border-slate-800 shadow-xs flex flex-col lg:flex-row items-center justify-between gap-6">
-          <div className="space-y-1.5 text-center lg:text-left max-w-xl">
-            <div className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-amber-800 bg-amber-100 border border-amber-200 px-3 py-0.5 rounded-full mb-1">
-              <Zap size={12} className="fill-current" />
-              <span>VIP Knowledge Briefing</span>
-            </div>
-            <h3 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white">
-              Subscribe to our Knowledge Newsletter
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Receive curated academic research preprints, verified source code drops, and exclusive 20% discount offers directly in your inbox.
-            </p>
-          </div>
+        <div className="relative overflow-hidden mb-10 bg-gradient-to-r from-slate-800/80 via-slate-900/90 to-teal-950/40 border border-slate-700/60 rounded-2xl p-8 shadow-xl">
+          {/* Ambient glows */}
+          <div className="pointer-events-none absolute -top-16 -left-10 w-64 h-64 rounded-full bg-teal-500/20 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-20 -right-10 w-72 h-72 rounded-full bg-amber-500/10 blur-3xl" />
 
-          <div className="w-full lg:max-w-md">
-            <NewsletterForm />
+          <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-6">
+            <div className="space-y-1.5 text-center lg:text-left max-w-xl">
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-amber-300 bg-amber-400/10 border border-amber-400/30 px-3 py-0.5 rounded-full mb-1">
+                <Zap size={12} className="fill-current" />
+                <span>VIP Knowledge Briefing</span>
+              </div>
+              <h3 className="text-xl sm:text-2xl font-black tracking-tight text-white">
+                Subscribe to our Knowledge Newsletter
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Receive curated academic research preprints, verified source code drops, and exclusive 20% discount offers directly in your inbox.
+              </p>
+            </div>
+
+            <div className="w-full lg:max-w-md">
+              <NewsletterForm />
+              <p className="mt-2 text-[11px] text-slate-400">
+                No spam. Unsubscribe anytime • Join 10,000+ researchers &amp; devs
+              </p>
+            </div>
           </div>
         </div>
 
@@ -70,9 +79,9 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 py-12">
 
           {/* Brand Column (Span 4) */}
-          <div className="sm:col-span-2 lg:col-span-4 space-y-5">
+          <div className="sm:col-span-2 lg:col-span-4 space-y-4">
             <Link href="/" className="inline-flex items-center gap-2.5 group">
-              <div className="relative w-11 h-11 rounded-full overflow-hidden ring-2 ring-teal-500/30 dark:ring-teal-400/40 bg-white shadow-md shrink-0 transition-transform group-hover:scale-105">
+              <div className="relative w-11 h-11 rounded-full overflow-hidden ring-2 ring-teal-500/40 bg-white shadow-md shrink-0 transition-transform group-hover:scale-105">
                 <Image
                   src="/images/ks-hub-logo.jpg"
                   alt="KS Hub Official Logo"
@@ -84,16 +93,16 @@ export default function Footer() {
               </div>
               <div className="flex flex-col leading-tight">
                 <div className="flex items-baseline">
-                  <span className="text-slate-900 dark:text-white font-black text-2xl tracking-tight">KS</span>
-                  <span className="text-amber-500 font-black text-2xl tracking-tight ml-1">Hub</span>
+                  <span className="text-white font-black text-2xl tracking-tight">KS</span>
+                  <span className="text-amber-400 font-black text-2xl tracking-tight ml-1">Hub</span>
                 </div>
-                <span className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold tracking-wide">
+                <span className="text-[10px] text-slate-400 font-semibold tracking-wide">
                   A product by Karya Saarthi
                 </span>
               </div>
             </Link>
 
-            <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-sm">
+            <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
               {t(
                 'footer.description',
                 'KS Hub is an international digital marketplace project created and maintained by Karya Saarthi. Discover, purchase, sell, and execute verified academic theses, software repositories, and research papers.'
@@ -101,11 +110,11 @@ export default function Footer() {
             </p>
 
             {/* Support pill */}
-            <div className="flex items-center gap-2 max-w-max rounded-full border border-slate-200/80 dark:border-white/15 bg-white dark:bg-white/5 pl-3.5 pr-1.5 py-1.5 hover:border-teal-500 transition-colors group">
-              <Mail size={14} className="text-teal-600 dark:text-teal-300 shrink-0" />
+            <div className="flex items-center gap-2 max-w-max rounded-full border border-slate-700 bg-slate-800/60 pl-3.5 pr-1.5 py-1.5 hover:border-teal-400/50 transition-colors group">
+              <Mail size={14} className="text-teal-400 shrink-0" />
               <a
                 href="mailto:support@karyasaarthi.com"
-                className="text-xs font-semibold text-slate-700 dark:text-slate-200 group-hover:text-teal-600 dark:group-hover:text-teal-300 transition-colors"
+                className="text-xs font-semibold text-slate-200 group-hover:text-teal-300 transition-colors"
               >
                 support@karyasaarthi.com
               </a>
@@ -113,9 +122,9 @@ export default function Footer() {
                 type="button"
                 onClick={copyEmail}
                 aria-label="Copy support email"
-                className="w-6 h-6 rounded-full flex items-center justify-center text-slate-400 hover:text-teal-600 hover:bg-teal-50 dark:hover:bg-white/10 transition-colors"
+                className="w-6 h-6 rounded-full flex items-center justify-center text-slate-400 hover:text-teal-300 hover:bg-teal-500/10 transition-colors"
               >
-                {copied ? <Check size={13} className="text-teal-600" /> : <Copy size={13} />}
+                {copied ? <Check size={13} className="text-teal-400" /> : <Copy size={13} />}
               </button>
             </div>
 
@@ -125,7 +134,7 @@ export default function Footer() {
                 href="https://www.linkedin.com/company/karyasaarthi/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-xl border border-slate-300/80 dark:border-white/15 bg-white dark:bg-white/5 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:border-teal-500 hover:text-teal-600 dark:hover:text-teal-300 hover:-translate-y-0.5 transition-all shadow-xs"
+                className="w-9 h-9 rounded-xl border border-slate-700 bg-slate-800/60 flex items-center justify-center text-slate-300 hover:border-teal-400/50 hover:bg-teal-500/10 hover:text-teal-300 hover:-translate-y-0.5 transition-all"
                 aria-label="LinkedIn"
                 title="Follow Karya Saarthi on LinkedIn"
               >
@@ -135,7 +144,7 @@ export default function Footer() {
                 href="https://x.com/karyasaarthi"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-xl border border-slate-300/80 dark:border-white/15 bg-white dark:bg-white/5 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:border-teal-500 hover:text-teal-600 dark:hover:text-teal-300 hover:-translate-y-0.5 transition-all shadow-xs"
+                className="w-9 h-9 rounded-xl border border-slate-700 bg-slate-800/60 flex items-center justify-center text-slate-300 hover:border-teal-400/50 hover:bg-teal-500/10 hover:text-teal-300 hover:-translate-y-0.5 transition-all"
                 aria-label="X (Twitter)"
                 title="Follow Karya Saarthi on X"
               >
@@ -145,7 +154,7 @@ export default function Footer() {
                 href="https://instagram.com/karyasaarthi"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-xl border border-slate-300/80 dark:border-white/15 bg-white dark:bg-white/5 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:border-teal-500 hover:text-teal-600 dark:hover:text-teal-300 hover:-translate-y-0.5 transition-all shadow-xs"
+                className="w-9 h-9 rounded-xl border border-slate-700 bg-slate-800/60 flex items-center justify-center text-slate-300 hover:border-teal-400/50 hover:bg-teal-500/10 hover:text-teal-300 hover:-translate-y-0.5 transition-all"
                 aria-label="Instagram"
                 title="Follow Karya Saarthi on Instagram"
               >
@@ -159,20 +168,20 @@ export default function Footer() {
           {/* Marketplace (Span 3) */}
           <div className="lg:col-span-3">
             <div className="flex items-center gap-2 mb-4">
-              <span className="w-1.5 h-1.5 rounded-full bg-teal-500"></span>
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white">Marketplace</h4>
+              <span className="w-1.5 h-1.5 rounded-full bg-teal-400"></span>
+              <h4 className="text-xs font-bold uppercase tracking-wider text-white">Marketplace</h4>
             </div>
             <ul className="space-y-2.5">
               <li>
                 <Link href="/explore" className={linkClass}>
-                  <span className="font-semibold text-slate-800 dark:text-slate-200">Explore All Resources</span>
-                  <ArrowRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity text-teal-600" />
+                  <span className="font-semibold text-slate-200">Explore All Resources</span>
+                  <ArrowRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity text-teal-400" />
                 </Link>
               </li>
               <li>
                 <Link href="/categories" className={linkClass}>
                   <span>All Categories Overview</span>
-                  <span className={`${pillBase} text-teal-700 bg-teal-100/70 dark:bg-teal-500/15 dark:text-teal-300`}>Directory</span>
+                  <span className={`${pillBase} text-teal-300 bg-teal-500/15`}>Directory</span>
                 </Link>
               </li>
               <li>
@@ -206,20 +215,20 @@ export default function Footer() {
           {/* Creators & Resources (Span 3) */}
           <div className="lg:col-span-3">
             <div className="flex items-center gap-2 mb-4">
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white">Creators &amp; Resources</h4>
+              <span className="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              <h4 className="text-xs font-bold uppercase tracking-wider text-white">Creators &amp; Resources</h4>
             </div>
             <ul className="space-y-2.5">
               <li>
                 <Link href="/become-a-seller" className={linkClass}>
-                  <span className="font-semibold text-slate-800 dark:text-slate-200">Become a Creator / Seller</span>
-                  <span className={`${pillBase} text-emerald-700 bg-emerald-100/70 dark:bg-emerald-500/15 dark:text-emerald-300`}>90% Payout</span>
+                  <span className="font-semibold text-slate-200">Become a Creator / Seller</span>
+                  <span className={`${pillBase} text-emerald-300 bg-emerald-500/15`}>90% Payout</span>
                 </Link>
               </li>
               <li>
                 <Link href="/post-project" className={linkClass}>
                   <span>Submit a Resource</span>
-                  <span className={`${pillBase} text-amber-700 bg-amber-100/70 dark:bg-amber-500/15 dark:text-amber-300 uppercase`}>Fast Track</span>
+                  <span className={`${pillBase} text-amber-300 bg-amber-500/15 uppercase`}>Fast Track</span>
                 </Link>
               </li>
               <li>
@@ -234,7 +243,7 @@ export default function Footer() {
                   className={`${linkClass} cursor-pointer text-left`}
                 >
                   <span>Refer &amp; Earn Program</span>
-                  <span className={`${pillBase} text-cyan-700 bg-cyan-100/70 dark:bg-cyan-500/15 dark:text-cyan-300`}>Up to ₹500</span>
+                  <span className={`${pillBase} text-cyan-300 bg-cyan-500/15`}>Up to ₹500</span>
                 </button>
               </li>
               <li>
@@ -253,13 +262,13 @@ export default function Footer() {
           {/* Company & Legal (Span 2) */}
           <div className="lg:col-span-2">
             <div className="flex items-center gap-2 mb-4">
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white">Company &amp; Legal</h4>
+              <span className="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+              <h4 className="text-xs font-bold uppercase tracking-wider text-white">Company &amp; Legal</h4>
             </div>
             <ul className="space-y-2.5">
               <li>
                 <Link href="/about" className={linkClass}>
-                  <span className="font-semibold text-slate-800 dark:text-slate-200">About Karya Saarthi</span>
+                  <span className="font-semibold text-slate-200">About Karya Saarthi</span>
                 </Link>
               </li>
               <li>
@@ -292,62 +301,62 @@ export default function Footer() {
         </div>
 
         {/* ============================================================ */}
-        {/* 2. Trust Strip                                              */}
+        {/* 2. Trust & Security Strip                                   */}
         {/* ============================================================ */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 py-5 px-6 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10">
-          <div className="flex items-center gap-2.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
-            <span className="bg-teal-100/70 dark:bg-teal-500/15 text-teal-700 dark:text-teal-300 p-1.5 rounded-lg shrink-0"><Lock size={13} /></span>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 py-5 px-6 rounded-xl bg-slate-800/40 border border-slate-700/60">
+          <div className="flex items-center gap-2.5 text-xs font-semibold text-slate-300">
+            <span className="w-8 h-8 rounded-lg bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-400 shrink-0"><Lock size={14} /></span>
             <span className="leading-tight">100% Escrow Protected Payments</span>
           </div>
-          <div className="flex items-center gap-2.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
-            <span className="bg-teal-100/70 dark:bg-teal-500/15 text-teal-700 dark:text-teal-300 p-1.5 rounded-lg shrink-0"><Zap size={13} /></span>
+          <div className="flex items-center gap-2.5 text-xs font-semibold text-slate-300">
+            <span className="w-8 h-8 rounded-lg bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-400 shrink-0"><Zap size={14} /></span>
             <span className="leading-tight">Instant Deliverable Downloads</span>
           </div>
-          <div className="flex items-center gap-2.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
-            <span className="bg-teal-100/70 dark:bg-teal-500/15 text-teal-700 dark:text-teal-300 p-1.5 rounded-lg shrink-0"><FileCheck2 size={13} /></span>
+          <div className="flex items-center gap-2.5 text-xs font-semibold text-slate-300">
+            <span className="w-8 h-8 rounded-lg bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-400 shrink-0"><FileCheck2 size={14} /></span>
             <span className="leading-tight">Plagiarism &amp; Integrity Scanned</span>
           </div>
-          <div className="flex items-center gap-2.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
-            <span className="bg-teal-100/70 dark:bg-teal-500/15 text-teal-700 dark:text-teal-300 p-1.5 rounded-lg shrink-0"><ShieldCheck size={13} /></span>
+          <div className="flex items-center gap-2.5 text-xs font-semibold text-slate-300">
+            <span className="w-8 h-8 rounded-lg bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-400 shrink-0"><ShieldCheck size={14} /></span>
             <span className="leading-tight">KYC Verified Subject Creators</span>
           </div>
         </div>
 
         {/* ============================================================ */}
-        {/* 3. Corporate Registration & Copyright                       */}
+        {/* 3. Corporate Legal Strip                                    */}
         {/* ============================================================ */}
-        <div className="pt-6 mt-6 border-t border-slate-200/80 dark:border-white/10 text-xs text-slate-500 dark:text-slate-400 leading-relaxed space-y-2">
+        <div className="mt-6 pt-6 border-t border-slate-800/80 text-xs text-slate-400 leading-relaxed space-y-2">
           <div className="flex flex-wrap items-center gap-y-1 gap-x-2">
-            <span className="font-bold text-slate-900 dark:text-white">Karyanex Private Limited</span>
-            <span className="text-slate-300 dark:text-white/20">•</span>
-            <span>Operating Brand: <strong className="text-slate-800 dark:text-slate-200 font-semibold">Karya Saarthi</strong> (KS Hub)</span>
-            <span className="text-slate-300 dark:text-white/20">•</span>
-            <span>CIN: <span className="font-mono text-slate-700 dark:text-slate-300 font-medium">U85500BR2026PTC085054</span></span>
-            <span className="text-slate-300 dark:text-white/20">•</span>
-            <span>GSTIN: <span className="font-mono text-slate-700 dark:text-slate-300 font-medium">10AAMCK8870B1ZN</span></span>
+            <span className="font-bold text-slate-200">Karyanex Private Limited</span>
+            <span className="text-slate-600">•</span>
+            <span>Operating Brand: <strong className="text-slate-300 font-semibold">Karya Saarthi</strong> (KS Hub)</span>
+            <span className="text-slate-600">•</span>
+            <span>CIN: <span className="font-mono text-slate-300 font-medium">U85500BR2026PTC085054</span></span>
+            <span className="text-slate-600">•</span>
+            <span>GSTIN: <span className="font-mono text-slate-300 font-medium">10AAMCK8870B1ZN</span></span>
           </div>
           <p>
-            <strong className="text-slate-700 dark:text-slate-300">Corporate Registered Office:</strong> Gali No 1, Block A, Uttarakhand Enclave, Nathupura, Burari, Delhi 110084, India.
+            <strong className="text-slate-300">Corporate Registered Office:</strong> Gali No 1, Block A, Uttarakhand Enclave, Nathupura, Burari, Delhi 110084, India.
           </p>
         </div>
 
         {/* ============================================================ */}
         {/* 4. Bottom Row: Copyright & Country Selector                 */}
         {/* ============================================================ */}
-        <div className="mt-6 pt-5 border-t border-slate-200/80 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 sm:pr-72">
-          <p className="text-xs text-slate-500 dark:text-slate-400 text-center sm:text-left">
-            &copy; 2026 <strong className="font-semibold text-slate-700 dark:text-slate-300">Karyanex Private Limited</strong>. {t('footer.rights', 'All rights reserved.')}
+        <div className="mt-6 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 sm:pr-72">
+          <p className="text-xs text-slate-400 text-center sm:text-left">
+            &copy; 2026 <strong className="font-semibold text-slate-300">Karyanex Private Limited</strong>. {t('footer.rights', 'All rights reserved.')}
           </p>
 
           <button
             type="button"
             onClick={() => setIsCountryModalOpen(true)}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-300/80 dark:border-white/15 bg-white dark:bg-[#041E38]/90 hover:bg-slate-100 dark:hover:bg-[#06294a] text-xs font-semibold text-slate-800 dark:text-slate-200 transition-all shadow-xs cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-700 bg-slate-800/60 hover:bg-slate-800 text-xs font-semibold text-slate-200 transition-all cursor-pointer"
             aria-label="Select Country and Currency"
           >
-            <Globe size={13} className="text-teal-600 dark:text-teal-300" />
+            <Globe size={13} className="text-teal-400" />
             <span>Globally Available Library ({selectedCountry.code} {selectedCountry.name})</span>
-            <span className="text-[11px] font-bold text-amber-600 dark:text-amber-300 bg-amber-100/70 dark:bg-amber-500/15 px-2 py-0.5 rounded-full">
+            <span className="text-[11px] font-bold text-amber-300 bg-amber-400/10 px-2 py-0.5 rounded-full">
               195 Countries
             </span>
             <ChevronDown size={12} className="text-slate-400" />

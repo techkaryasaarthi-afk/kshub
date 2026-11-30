@@ -56,7 +56,7 @@ export default function NewsletterForm() {
 
   return (
     <form onSubmit={handleSubmit} noValidate>
-      <div className="flex items-center gap-2 max-w-md w-full">
+      <div className="bg-white/95 rounded-xl p-1.5 shadow-inner flex items-center gap-1.5 max-w-md w-full">
         <input
           type="email"
           value={email}
@@ -65,21 +65,19 @@ export default function NewsletterForm() {
             if (status !== 'idle') setStatus('idle')
           }}
           placeholder="Enter your email"
-          className={`flex-1 min-w-0 px-4 py-2.5 rounded-full text-sm text-slate-900 placeholder:text-slate-500 bg-white outline-none transition-colors border focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 ${
-            status === 'error' ? 'border-red-400' : 'border-slate-300'
-          }`}
+          className="flex-1 min-w-0 bg-transparent px-3 py-2 text-sm text-slate-900 placeholder:text-slate-500 outline-none"
           aria-label="Email address for newsletter"
         />
         <button
           type="submit"
           disabled={loading}
-          className="px-5 py-2.5 rounded-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold text-sm transition-colors duration-150 disabled:opacity-60 disabled:cursor-not-allowed shrink-0"
+          className="shrink-0 bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-sm px-5 py-2.5 rounded-lg transition-colors duration-150 disabled:opacity-60 disabled:cursor-not-allowed"
         >
           {loading ? 'Subscribing...' : 'Subscribe'}
         </button>
       </div>
       {status === 'error' && (
-        <p className="mt-1.5 text-xs text-red-500">{errorMessage}</p>
+        <p className="mt-1.5 text-xs text-red-400">{errorMessage}</p>
       )}
     </form>
   )
