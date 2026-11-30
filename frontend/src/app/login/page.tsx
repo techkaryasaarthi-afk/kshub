@@ -231,8 +231,8 @@ function LoginContent() {
   };
 
   return (
-    <div className="max-w-md mx-auto px-4 py-16">
-      <div className="bg-white dark:bg-[#07172C] rounded-3xl border border-gray-100 dark:border-white/10 p-8 sm:p-10 shadow-xl">
+    <div className="max-w-md mx-auto px-4 section-space">
+      <div className="card-elevated shadow-xl p-8 sm:p-10">
         <div className="text-center mb-6">
           <Link href="/" className="inline-flex flex-col items-center gap-2 mb-3 group">
             <div className="relative w-14 h-14 rounded-full overflow-hidden shadow-md ring-2 ring-[#0E9E83]/30 bg-white transition-transform group-hover:scale-105">

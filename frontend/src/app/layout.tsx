@@ -54,7 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <LanguageProvider>
               <CountryProvider>
                 <Header />
-                <main className="flex-1">{children}</main>
+                <main className="flex-1 bg-grid">{children}</main>
                 <Footer />
                 <FloatingActions />
                 <CountrySelectorModal />

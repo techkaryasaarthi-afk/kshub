@@ -186,7 +186,7 @@ export default function CategoriesPage() {
   }, [sort, plagiarismOnly, verifiedOnly]);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+    <div className="container-page section-space">
       {/* Hero */}
       <div className="text-center max-w-2xl mx-auto mb-10">
         <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3 bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-700">
@@ -267,7 +267,7 @@ export default function CategoriesPage() {
           <Link
             key={cat.title}
             href={cat.href}
-            className="group rounded-2xl border border-slate-200/80 bg-white dark:bg-slate-900 dark:border-slate-800 p-6 hover:border-emerald-500/50 hover:shadow-xl hover:shadow-emerald-900/5 transition-all flex flex-col justify-between"
+            className="card-elevated group p-6 flex flex-col justify-between h-full animate-fade-in-up"
           >
             <div>
               <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-5 transition-transform group-hover:scale-105 ${cat.tint}`}>

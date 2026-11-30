@@ -21,7 +21,7 @@ export default function AboutPage() {
   const { t, formatNumber } = useLanguage();
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+    <div className="container-page section-space">
       {/* 1. Hero Header */}
       <div className="text-center max-w-3xl mx-auto mb-16">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide bg-[#0E9E83]/10 text-[#0E9E83] dark:text-[#00E5FF] border border-[#0E9E83]/20 shadow-xs mb-4">
@@ -79,7 +79,7 @@ export default function AboutPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="bg-white dark:bg-[#081E37] rounded-3xl border border-gray-100 dark:border-white/10 p-7 shadow-sm hover:shadow-xl transition-all">
+          <div className="card-elevated p-7 h-full flex flex-col animate-fade-in-up">
             <div className="w-12 h-12 rounded-2xl bg-teal-50 dark:bg-white/5 flex items-center justify-center text-[#0E9E83] mb-5">
               <ShieldCheck size={26} />
             </div>
@@ -89,7 +89,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="bg-white dark:bg-[#081E37] rounded-3xl border border-gray-100 dark:border-white/10 p-7 shadow-sm hover:shadow-xl transition-all">
+          <div className="card-elevated p-7 h-full flex flex-col animate-fade-in-up">
             <div className="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-white/5 flex items-center justify-center text-[#D9A62E] mb-5">
               <Award size={26} />
             </div>
@@ -99,7 +99,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="bg-white dark:bg-[#081E37] rounded-3xl border border-gray-100 dark:border-white/10 p-7 shadow-sm hover:shadow-xl transition-all">
+          <div className="card-elevated p-7 h-full flex flex-col animate-fade-in-up">
             <div className="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-white/5 flex items-center justify-center text-[#0B2545] dark:text-cyan-400 mb-5">
               <Lock size={26} />
             </div>
@@ -109,7 +109,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="bg-white dark:bg-[#081E37] rounded-3xl border border-gray-100 dark:border-white/10 p-7 shadow-sm hover:shadow-xl transition-all">
+          <div className="card-elevated p-7 h-full flex flex-col animate-fade-in-up">
             <div className="w-12 h-12 rounded-2xl bg-purple-50 dark:bg-white/5 flex items-center justify-center text-purple-600 dark:text-purple-400 mb-5">
               <Globe size={26} />
             </div>
@@ -122,7 +122,7 @@ export default function AboutPage() {
       </div>
 
       {/* 4. Platform Stats Banner */}
-      <div className="bg-white dark:bg-[#081E37] rounded-3xl border border-gray-100 dark:border-white/10 p-8 sm:p-12 shadow-sm mb-20">
+      <div className="card-elevated p-8 sm:p-12 mb-20">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-gray-100 dark:divide-white/10">
           <div className="pt-4 md:pt-0">
             <p className="text-3xl sm:text-4xl font-black text-[#0B2545] dark:text-white">{formatNumber(195)}</p>

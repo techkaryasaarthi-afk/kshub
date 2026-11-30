@@ -19,6 +19,7 @@ import {
   FileText,
   Terminal,
   Cpu,
+  Globe,
 } from 'lucide-react';
 import { ApiService } from '../services/api.service';
 import ProjectCard from '@/components/project/ProjectCard';
@@ -315,7 +316,7 @@ export default function HomePage() {
               <Link
                 key={cat.id || cat.slug}
                 href={`/category/${cat.slug}`}
-                className="p-5 rounded-2xl border border-gray-100 dark:border-white/10 bg-white dark:bg-[#07172C] hover:border-[#0E9E83]/40 hover:shadow-lg transition-all group text-left"
+                className="card-elevated p-5 group text-left h-full flex flex-col justify-between"
               >
                 <div
                   className="w-11 h-11 rounded-xl flex items-center justify-center mb-4 transition-colors"
@@ -367,10 +368,75 @@ export default function HomePage() {
           </div>
 
           {/* Cards Grid with Professional Thumbnail Images */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {trending.map((project: any) => (
               <ProjectCard key={project.id} project={project} />
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================ */}
+      {/* 4. Why KS Hub — Asymmetric Bento Grid                        */}
+      {/* ============================================================ */}
+      <section className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 w-full">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="badge-pill bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-700 mb-3">
+              <Sparkles size={12} /> The KS Hub Advantage
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] dark:text-white tracking-tight">
+              Why creators &amp; buyers trust KS Hub
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {/* Large feature tile (spans 1 col on mobile, 1 on md but taller) */}
+            <div className="card-elevated md:row-span-2 p-7 flex flex-col justify-between bg-gradient-to-br from-emerald-500 to-teal-600 text-white border-none animate-fade-in-up">
+              <div className="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center mb-5">
+                <ShieldCheck size={26} className="text-white" />
+              </div>
+              <div>
+                <h3 className="text-xl font-bold mb-2">100% Plagiarism Checked</h3>
+                <p className="text-sm text-white/85 leading-relaxed">
+                  Every thesis, paper, and codebase passes an automated originality + quality audit before it ever goes live.
+                </p>
+              </div>
+            </div>
+
+            <div className="card-elevated p-7 animate-fade-in-up">
+              <div className="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-500/10 flex items-center justify-center text-[#F59E0B] mb-5">
+                <Zap size={26} />
+              </div>
+              <h3 className="text-lg font-bold text-[#0F172A] dark:text-white mb-2">Instant Source Downloads</h3>
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Get clean ZIP archives, PDFs, and Figma files the second checkout completes.
+              </p>
+            </div>
+
+            <div className="card-elevated p-7 animate-fade-in-up">
+              <div className="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-500/10 flex items-center justify-center text-blue-600 dark:text-blue-300 mb-5">
+                <CheckCircle2 size={26} />
+              </div>
+              <h3 className="text-lg font-bold text-[#0F172A] dark:text-white mb-2">KYC Verified Creators</h3>
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Real, identity-verified authors — no anonymous or unverified sellers.
+              </p>
+            </div>
+
+            <div className="card-elevated p-7 md:col-span-2 animate-fade-in-up">
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-2xl bg-violet-50 dark:bg-violet-500/10 flex items-center justify-center text-violet-600 dark:text-violet-300 shrink-0">
+                  <Globe size={26} />
+                </div>
+                <div>
+                  <h3 className="text-lg font-bold text-[#0F172A] dark:text-white mb-1">Global 195-Country Payouts</h3>
+                  <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    Multi-currency checkout and international creator payouts across 195+ countries with real-time conversion.
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>

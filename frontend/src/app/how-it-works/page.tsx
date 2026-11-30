@@ -7,7 +7,7 @@ import { useLanguage } from '@/context/LanguageContext';
 export default function HowItWorksPage() {
   const { t, formatNumber } = useLanguage();
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 scroll-mt-28">
+    <div className="container-page section-space scroll-mt-28">
       <div className="text-center max-w-3xl mx-auto mb-16">
         <span
           className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3 inline-block"
@@ -33,7 +33,7 @@ export default function HowItWorksPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-xs hover:shadow-md transition-all">
+          <div className="card-elevated p-6 h-full flex flex-col animate-fade-in-up">
             <div
               className="w-12 h-12 rounded-2xl flex items-center justify-center font-bold text-white mb-6 shadow-sm"
               style={{ background: '#0D9488' }}
@@ -47,7 +47,7 @@ export default function HowItWorksPage() {
             </p>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-xs hover:shadow-md transition-all">
+          <div className="card-elevated p-6 h-full flex flex-col animate-fade-in-up">
             <div
               className="w-12 h-12 rounded-2xl flex items-center justify-center font-bold text-white mb-6 shadow-sm"
               style={{ background: '#0D9488' }}
@@ -61,7 +61,7 @@ export default function HowItWorksPage() {
             </p>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-xs hover:shadow-md transition-all">
+          <div className="card-elevated p-6 h-full flex flex-col animate-fade-in-up">
             <div
               className="w-12 h-12 rounded-2xl flex items-center justify-center font-bold text-white mb-6 shadow-sm"
               style={{ background: '#0D9488' }}
@@ -87,7 +87,7 @@ export default function HowItWorksPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-xs hover:shadow-md transition-all">
+          <div className="card-elevated p-6 h-full flex flex-col animate-fade-in-up">
             <div
               className="w-12 h-12 rounded-2xl flex items-center justify-center font-bold text-white mb-6 shadow-sm"
               style={{ background: '#0E9E83' }}
@@ -101,7 +101,7 @@ export default function HowItWorksPage() {
             </p>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-xs hover:shadow-md transition-all">
+          <div className="card-elevated p-6 h-full flex flex-col animate-fade-in-up">
             <div
               className="w-12 h-12 rounded-2xl flex items-center justify-center font-bold text-white mb-6 shadow-sm"
               style={{ background: '#0E9E83' }}
@@ -115,7 +115,7 @@ export default function HowItWorksPage() {
             </p>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-xs hover:shadow-md transition-all">
+          <div className="card-elevated p-6 h-full flex flex-col animate-fade-in-up">
             <div
               className="w-12 h-12 rounded-2xl flex items-center justify-center font-bold text-white mb-6 shadow-sm"
               style={{ background: '#0E9E83' }}
