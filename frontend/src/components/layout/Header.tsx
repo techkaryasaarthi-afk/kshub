@@ -42,6 +42,8 @@ function HeaderContent() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileCatOpen, setMobileCatOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
   const [estimateOpen, setEstimateOpen] = useState(false);
   const [isDiscountClaimed, setIsDiscountClaimed] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
@@ -93,6 +95,35 @@ function HeaderContent() {
   ];
 
   const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((o) => !o);
+      } else if (e.key === 'Escape') {
+        setSearchOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  const SEARCH_LINKS = [
+    { label: 'Explore All Resources', href: '/explore', group: 'Marketplace' },
+    { label: 'All Categories', href: '/categories', group: 'Marketplace' },
+    { label: 'Academic Theses', href: '/category/academic', group: 'Category' },
+    { label: 'Tech & Coding', href: '/category/tech-coding', group: 'Category' },
+    { label: 'Business Models', href: '/category/business', group: 'Category' },
+    { label: 'UI/UX Design Kits', href: '/category/design', group: 'Category' },
+    { label: 'Research Papers', href: '/category/research', group: 'Category' },
+    { label: 'Trending Assets', href: '/trending', group: 'Marketplace' },
+    { label: 'How It Works', href: '/how-it-works', group: 'Help' },
+    { label: 'About Karya Saarthi', href: '/about', group: 'Company' },
+  ];
+  const searchResults = SEARCH_LINKS.filter((l) =>
+    l.label.toLowerCase().includes(searchQuery.toLowerCase())
+  );
 
   const handleSignInMouseDown = () => setSignInPressed(true);
   const handleSignInMouseUp = () => setSignInPressed(false);
@@ -198,18 +229,18 @@ function HeaderContent() {
             ))}
           </nav>
 
-          {/* Center-Right: Command search */}
-          <div className="hidden md:flex flex-1 min-w-0 items-center justify-center px-1 lg:px-2">
-            <div className="relative w-full max-w-[220px] lg:max-w-[300px]">
-              <SearchBar compact={true} />
-              <kbd className="hidden lg:flex absolute top-1/2 -translate-y-1/2 right-2 items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-[10px] font-semibold text-slate-500 dark:text-slate-300 pointer-events-none">
-                ⌘K
-              </kbd>
-            </div>
-          </div>
-
           {/* Right: Actions */}
           <div className="flex items-center gap-0.5 sm:gap-1 shrink-0">
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              className="h-9 w-9 inline-flex items-center justify-center rounded-full border border-slate-200/80 bg-slate-50/80 text-slate-600 hover:border-teal-500/50 hover:bg-teal-50/60 hover:text-teal-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-teal-500/40 dark:hover:text-teal-400 transition-all"
+              title="Search (⌘K)"
+              aria-label="Open search"
+            >
+              <Search size={17} />
+            </button>
+
             <button
               type="button"
               onClick={toggleTheme}
@@ -243,9 +274,11 @@ function HeaderContent() {
               )}
             </Link>
 
-            <div className="hidden sm:block">
-              <ProfileDropdown variant="light" />
-            </div>
+            {user && (
+              <div className="hidden sm:block">
+                <ProfileDropdown variant="light" />
+              </div>
+            )}
 
             {/* Request Resource Button - Dynamic gradient with hover/active states */}
             <button
@@ -296,6 +329,60 @@ function HeaderContent() {
           </div>
         </div>
       </header>
+
+      {/* ============================================================ */}
+      {/* Command Palette Search Modal (⌘K)                            */}
+      {/* ============================================================ */}
+      {searchOpen && (
+        <div className="fixed inset-0 z-[70] flex items-start justify-center pt-24 px-4">
+          <div className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onClick={() => setSearchOpen(false)} />
+          <div className="relative w-full max-w-xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+            <div className="flex items-center gap-3 px-4 py-3.5 border-b border-slate-200/80 dark:border-slate-700/80">
+              <Search size={18} className="text-slate-400 shrink-0" />
+              <input
+                autoFocus
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search resources, categories, pages..."
+                className="flex-1 bg-transparent outline-none text-sm text-slate-900 dark:text-white placeholder:text-slate-400"
+              />
+              <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[10px] font-semibold text-slate-500 dark:text-slate-300">ESC</kbd>
+            </div>
+
+            <div className="max-h-[50vh] overflow-y-auto p-2">
+              {searchResults.length > 0 ? (
+                searchResults.map((r) => (
+                  <Link
+                    key={r.href}
+                    href={r.href}
+                    onClick={() => { setSearchOpen(false); setSearchQuery(''); }}
+                    className="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-teal-50 dark:hover:bg-white/5 transition-colors group"
+                  >
+                    <span className="text-sm font-medium text-slate-700 dark:text-slate-200 group-hover:text-teal-600 dark:group-hover:text-teal-300">{r.label}</span>
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">{r.group}</span>
+                  </Link>
+                ))
+              ) : (
+                <p className="px-3 py-6 text-center text-sm text-slate-400">No results for “{searchQuery}”</p>
+              )}
+            </div>
+
+            <div className="px-4 py-2.5 border-t border-slate-200/80 dark:border-slate-700/80 flex items-center gap-2 text-[11px] text-slate-400">
+              <span>Popular:</span>
+              {['Academic', 'Tech & Coding', 'Design'].map((tag) => (
+                <button
+                  key={tag}
+                  onClick={() => setSearchQuery(tag)}
+                  className="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 hover:bg-teal-500 hover:text-white transition-colors"
+                >
+                  {tag}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* ============================================================ */}
       {/* Mobile Drawer                                                 */}

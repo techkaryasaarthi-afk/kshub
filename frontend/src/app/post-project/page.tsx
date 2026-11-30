@@ -140,8 +140,8 @@ export default function PostProjectPage() {
         >
           <UploadCloud size={30} />
         </div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B2545] mb-3">Sign in to Publish</h1>
-        <p className="text-sm text-gray-500 mb-8 leading-relaxed">
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B2545] dark:text-white mb-3">Sign in to Publish</h1>
+        <p className="text-sm text-slate-600 dark:text-slate-300 mb-8 leading-relaxed">
           You must be logged in as a creator to publish project resources, coursework, and research papers on Karya Saarthi.
         </p>
         <Link
@@ -165,18 +165,16 @@ export default function PostProjectPage() {
       </Link>
 
       <div className="bg-white dark:bg-[#081E37] rounded-3xl border border-gray-100 dark:border-white/10 p-8 sm:p-10 shadow-xl">
-        <div className="border-b border-gray-100 pb-6 mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div className="border-b border-gray-100 dark:border-white/10 pb-6 mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-2">
               <span
-                className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-md inline-block"
-                style={{ background: 'rgba(14,158,131,0.1)', color: '#0E9E83' }}
+                className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-md inline-block bg-teal-50 dark:bg-teal-900/20 text-teal-700 dark:text-teal-400"
               >
                 KS Hub Creator Studio
               </span>
               <span
-                className="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md inline-block"
-                style={{ background: 'rgba(217,166,46,0.12)', color: '#D9A62E' }}
+                className="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md inline-block bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-400"
               >
                 90% Payout Guaranteed
               </span>
@@ -186,8 +184,8 @@ export default function PostProjectPage() {
               List your verified research, thesis code repository, MBA model, or UI kit for global distribution.
             </p>
           </div>
-          <div className="hidden sm:flex items-center gap-2 px-3 py-2 bg-blue-50/60 dark:bg-white/5 rounded-xl border border-blue-100 dark:border-white/10 text-xs text-[#0B2545] dark:text-gray-200">
-            <ShieldCheck size={18} className="text-[#0E9E83] shrink-0" />
+          <div className="hidden sm:flex items-center gap-2 px-3 py-2 bg-blue-50/60 dark:bg-blue-900/20 rounded-xl border border-blue-100 dark:border-white/10 text-xs text-[#0B2545] dark:text-gray-200">
+            <ShieldCheck size={18} className="text-[#0E9E83] dark:text-teal-400 shrink-0" />
             <span className="font-medium">Escrow Protected Payouts</span>
           </div>
         </div>
@@ -196,19 +194,19 @@ export default function PostProjectPage() {
         <div className="mb-8 p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/60 dark:border-amber-500/20 flex items-start gap-3">
           <Sparkles size={20} className="text-[#D9A62E] shrink-0 mt-0.5" />
           <div className="text-xs text-gray-700 dark:text-gray-300 leading-relaxed">
-            <strong className="text-[#0B2545] dark:text-amber-300 font-semibold">Moderation &amp; Review Policy:</strong> All submissions enter the Karya Saarthi quality queue (<span className="text-[#0E9E83] font-bold">Pending Review</span>) to verify academic integrity, code safety, and file validity. Once approved by our team, it goes live immediately on the marketplace.
+            <strong className="text-[#0B2545] dark:text-amber-300 font-semibold">Moderation &amp; Review Policy:</strong> All submissions enter the Karya Saarthi quality queue (            <span className="text-[#0E9E83] dark:text-teal-400 font-bold">Pending Review</span>) to verify academic integrity, code safety, and file validity. Once approved by our team, it goes live immediately on the marketplace.
           </div>
         </div>
 
         {error && (
-          <div className="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-xs text-red-600 flex items-center gap-2">
+          <div className="mb-6 p-4 rounded-xl bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-900/30 text-xs text-red-600 dark:text-red-400 flex items-center gap-2">
             <AlertCircle size={16} />
             <span>{error}</span>
           </div>
         )}
 
         {success && (
-          <div className="mb-6 p-4 rounded-xl bg-teal-50 border border-teal-200 text-xs text-teal-800 flex items-center gap-2">
+          <div className="mb-6 p-4 rounded-xl bg-teal-50 dark:bg-teal-900/20 border border-teal-200 dark:border-teal-900/30 text-xs text-teal-800 dark:text-teal-300 flex items-center gap-2">
             <CheckCircle2 size={16} />
             <span>Project submitted successfully! Queued for moderation review. Redirecting to dashboard...</span>
           </div>
@@ -217,7 +215,7 @@ export default function PostProjectPage() {
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Project Title */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#0B2545] mb-2">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#0B2545] dark:text-white mb-2">
               Project Title *
             </label>
             <input
@@ -225,7 +223,7 @@ export default function PostProjectPage() {
               value={formData.title}
               onChange={(e) => setFormData({ ...formData, title: e.target.value })}
               placeholder="e.g., Deep Learning Architecture for Real-Time Facial Emotion Recognition"
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#0E9E83]"
+              className="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800/80 border border-gray-200 dark:border-slate-700/80 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:border-[#0E9E83]"
               required
             />
           </div>
@@ -233,13 +231,13 @@ export default function PostProjectPage() {
           {/* Category & Pricing */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#0B2545] mb-2">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#0B2545] dark:text-white mb-2">
                 Category *
               </label>
               <select
                 value={formData.categoryId}
                 onChange={(e) => setFormData({ ...formData, categoryId: e.target.value })}
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#0E9E83] bg-white"
+                className="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800/80 border border-gray-200 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 text-sm focus:outline-none focus:border-[#0E9E83]"
                 required
               >
                 {categories.map((cat) => (
@@ -251,7 +249,7 @@ export default function PostProjectPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#0B2545] mb-2">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#0B2545] dark:text-white mb-2">
                 Price (INR) &amp; Access *
               </label>
               <div className="flex gap-4 items-center">
@@ -263,15 +261,15 @@ export default function PostProjectPage() {
                     value={formData.price}
                     onChange={(e) => setFormData({ ...formData, price: e.target.value })}
                     placeholder="999"
-                    className="w-full pl-8 pr-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#0E9E83] disabled:bg-gray-100"
+                    className="w-full pl-8 pr-4 py-3 rounded-xl bg-white dark:bg-slate-800/80 border border-gray-200 dark:border-slate-700/80 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:border-[#0E9E83] disabled:bg-gray-100 dark:disabled:bg-slate-700/60"
                   />
                 </div>
-                <label className="flex items-center gap-2 text-xs font-semibold text-gray-700 shrink-0 cursor-pointer select-none">
+                <label className="flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300 shrink-0 cursor-pointer select-none">
                   <input
                     type="checkbox"
                     checked={formData.isFree}
                     onChange={(e) => setFormData({ ...formData, isFree: e.target.checked })}
-                    className="rounded text-[#0E9E83] focus:ring-0 w-4 h-4"
+                    className="rounded text-[#0E9E83] dark:text-teal-400 focus:ring-0 w-4 h-4"
                   />
                   <span>Free Resource</span>
                 </label>
@@ -282,7 +280,7 @@ export default function PostProjectPage() {
           {/* Tech Stack & GitHub Repo */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#0B2545] mb-2 flex items-center gap-1.5">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#0B2545] dark:text-white mb-2 flex items-center gap-1.5">
                 <Code2 size={14} className="text-[#0E9E83]" />
                 Tech Stack / Core Tools
               </label>
@@ -291,14 +289,14 @@ export default function PostProjectPage() {
                 value={formData.techStack}
                 onChange={(e) => setFormData({ ...formData, techStack: e.target.value })}
                 placeholder="e.g., Python, PyTorch, React, OpenCV, Docker"
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#0E9E83]"
+                className="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800/80 border border-gray-200 dark:border-slate-700/80 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:border-[#0E9E83]"
               />
-              <span className="text-[11px] text-gray-400 mt-1 block">Specify frameworks, libraries, or methodologies used.</span>
+              <span className="text-[11px] text-gray-400 dark:text-slate-400 mt-1 block">Specify frameworks, libraries, or methodologies used.</span>
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#0B2545] mb-2 flex items-center gap-1.5">
-                <GitBranch size={14} className="text-gray-700" />
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#0B2545] dark:text-white mb-2 flex items-center gap-1.5">
+                <GitBranch size={14} className="text-gray-700 dark:text-slate-400" />
                 GitHub Repository URL (Optional)
               </label>
               <input
@@ -306,23 +304,23 @@ export default function PostProjectPage() {
                 value={formData.githubRepoUrl}
                 onChange={(e) => setFormData({ ...formData, githubRepoUrl: e.target.value })}
                 placeholder="https://github.com/username/project-repo"
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#0E9E83]"
+                className="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800/80 border border-gray-200 dark:border-slate-700/80 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:border-[#0E9E83]"
               />
-              <span className="text-[11px] text-gray-400 mt-1 block">Link source repo for buyer reference or private invite grant.</span>
+              <span className="text-[11px] text-gray-400 dark:text-slate-400 mt-1 block">Link source repo for buyer reference or private invite grant.</span>
             </div>
           </div>
 
           {/* Licensing & Deliverable Format */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#0B2545] mb-2 flex items-center gap-1.5">
-                <Scale size={14} className="text-[#D9A62E]" />
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#0B2545] dark:text-white mb-2 flex items-center gap-1.5">
+                <Scale size={14} className="text-[#D9A62E] dark:text-amber-400" />
                 License Type *
               </label>
               <select
                 value={formData.licenseType}
                 onChange={(e) => setFormData({ ...formData, licenseType: e.target.value })}
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#0E9E83] bg-white"
+                className="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800/80 border border-gray-200 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 text-sm focus:outline-none focus:border-[#0E9E83]"
               >
                 <option value="PERSONAL">Personal Use (Educational &amp; Non-commercial)</option>
                 <option value="COMMERCIAL">Commercial License (Full Production &amp; Resale in Client Projects)</option>
@@ -330,14 +328,14 @@ export default function PostProjectPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#0B2545] mb-2 flex items-center gap-1.5">
-                <Layers size={14} className="text-[#0E9E83]" />
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#0B2545] dark:text-white mb-2 flex items-center gap-1.5">
+                <Layers size={14} className="text-[#0E9E83] dark:text-teal-400" />
                 Deliverable Format *
               </label>
               <select
                 value={formData.fileType}
                 onChange={(e) => setFormData({ ...formData, fileType: e.target.value })}
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#0E9E83] bg-white"
+                className="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800/80 border border-gray-200 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 text-sm focus:outline-none focus:border-[#0E9E83]"
               >
                 <option value="ZIP">ZIP (Full Source Code &amp; Assets)</option>
                 <option value="PDF">PDF (Thesis / Research Paper / Whitepaper)</option>
@@ -349,7 +347,7 @@ export default function PostProjectPage() {
 
           {/* Short Summary */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#0B2545] mb-2">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#0B2545] dark:text-white mb-2">
               Short Summary * (Max 200 characters)
             </label>
             <input
@@ -358,14 +356,14 @@ export default function PostProjectPage() {
               value={formData.shortDescription}
               onChange={(e) => setFormData({ ...formData, shortDescription: e.target.value })}
               placeholder="Concise overview highlighting key methodology, outcome, and deliverables..."
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#0E9E83]"
+              className="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800/80 border border-gray-200 dark:border-slate-700/80 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:border-[#0E9E83]"
               required
             />
           </div>
 
           {/* Detailed Description */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#0B2545] mb-2">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#0B2545] dark:text-white mb-2">
               Detailed Description &amp; Specifications *
             </label>
             <textarea
@@ -373,14 +371,14 @@ export default function PostProjectPage() {
               value={formData.description}
               onChange={(e) => setFormData({ ...formData, description: e.target.value })}
               placeholder="Provide a comprehensive breakdown: problem statement, dataset sources, architecture diagram, installation commands, license information, and academic references..."
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#0E9E83]"
+              className="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800/80 border border-gray-200 dark:border-slate-700/80 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:border-[#0E9E83]"
               required
             />
           </div>
 
           {/* Sample Preview Pages / Watermarked Preview */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#0B2545] mb-2 flex items-center gap-1.5">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#0B2545] dark:text-white mb-2 flex items-center gap-1.5">
               <FileText size={14} className="text-[#0E9E83]" />
               Sample Preview Pages / Watermark Content (Preview in Modal)
             </label>
@@ -391,14 +389,14 @@ export default function PostProjectPage() {
               placeholder="Outline what appears in the watermarked sample preview (e.g. Table of Contents, Abstract, Chapter 1 snippet)..."
               className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#0E9E83] font-mono text-xs"
             />
-            <span className="text-[11px] text-gray-400 mt-1 block">
+            <span className="text-[11px] text-gray-400 dark:text-slate-400 mt-1 block">
               Buyers will see this watermarked preview in the Project Detail Page prior to purchasing.
             </span>
           </div>
 
           {/* Tags */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#0B2545] mb-2">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#0B2545] dark:text-white mb-2">
               Search Tags (Comma separated)
             </label>
             <input
@@ -406,43 +404,43 @@ export default function PostProjectPage() {
               value={formData.tags}
               onChange={(e) => setFormData({ ...formData, tags: e.target.value })}
               placeholder="React, Machine Learning, Computer Vision, MBA Thesis, FinTech"
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#0E9E83]"
+              className="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800/80 border border-gray-200 dark:border-slate-700/80 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:border-[#0E9E83]"
             />
           </div>
 
           {/* File Upload Zone */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#0B2545] mb-2">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#0B2545] dark:text-white mb-2">
               Upload Project Deliverable File *
             </label>
-            <div className="border-2 border-dashed border-gray-200 hover:border-[#0E9E83] rounded-2xl p-6 text-center transition-colors bg-gray-50/50">
-              <UploadCloud size={32} className="mx-auto text-gray-400 mb-2" />
-              <p className="text-xs font-semibold text-gray-700">
+            <div className="border-2 border-dashed border-gray-200 dark:border-slate-700/80 hover:border-[#0E9E83] dark:hover:border-teal-500 rounded-2xl p-6 text-center transition-colors bg-gray-50/50 dark:bg-slate-800/30">
+              <UploadCloud size={32} className="mx-auto text-gray-400 dark:text-slate-400 mb-2" />
+              <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                 {uploadedFileName ? (
-                  <span className="text-[#0E9E83] font-bold">Selected: {uploadedFileName} ({formData.fileSize})</span>
+                  <span className="text-[#0E9E83] dark:text-teal-400 font-bold">Selected: {uploadedFileName} ({formData.fileSize})</span>
                 ) : (
-                  <span>Drag and drop your deliverable or <span className="text-[#0E9E83] underline cursor-pointer">browse</span></span>
+                  <span>Drag and drop your deliverable or <span className="text-[#0E9E83] dark:text-teal-400 underline cursor-pointer">browse</span></span>
                 )}
               </p>
               <p className="text-[11px] text-gray-400 mt-1">Accepts ZIP, PDF, FIG, XLSX up to 100 MB. Encrypted &amp; delivered via expiring links.</p>
               <input
                 type="file"
                 onChange={handleFileSimulate}
-                className="mt-3 block mx-auto text-xs text-gray-500 file:mr-4 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-teal-50 file:text-[#0E9E83] hover:file:bg-teal-100 cursor-pointer"
+                className="mt-3 block mx-auto text-xs text-gray-500 dark:text-slate-400 file:mr-4 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-teal-50 dark:file:bg-teal-900/20 file:text-[#0E9E83] dark:file:text-teal-400 hover:file:bg-teal-100 dark:hover:file:bg-teal-900/30 cursor-pointer"
               />
             </div>
           </div>
 
           {/* Form Actions */}
           <div className="pt-6 border-t border-gray-100 flex items-center justify-between">
-            <div className="flex items-center gap-2 text-xs text-gray-500">
-              <DollarSign size={16} className="text-[#0E9E83]" />
+            <div className="flex items-center gap-2 text-xs text-gray-500 dark:text-slate-400">
+              <DollarSign size={16} className="text-[#0E9E83] dark:text-teal-400" />
               <span>You receive <strong>90%</strong> of every sale after escrow release</span>
             </div>
             <div className="flex gap-4">
               <Link
                 href="/dashboard"
-                className="px-6 py-3 rounded-full text-xs font-bold text-gray-500 hover:bg-gray-100 transition-colors"
+                className="px-6 py-3 rounded-full text-xs font-bold text-gray-500 dark:text-slate-400 dark:bg-slate-800/30 dark:hover:bg-slate-700/80 hover:bg-gray-100 transition-colors"
               >
                 Cancel
               </Link>

@@ -273,7 +273,7 @@ export default function HomePage() {
 
                   <div className="flex items-center justify-between pt-2 border-t border-gray-100 dark:border-white/10">
                     <div>
-                      <span className="text-[10px] text-gray-400 block font-semibold">Instant Price</span>
+                      <span className="text-[10px] text-slate-400 dark:text-slate-500 block font-semibold">Instant Price</span>
                       <span className="text-xl font-black text-[#0B2545] dark:text-white">
                         ₹1,499
                       </span>
@@ -340,10 +340,9 @@ export default function HomePage() {
                 className="group bg-white dark:bg-slate-900/85 dark:backdrop-blur-xl rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 text-left h-full flex flex-col justify-between shadow-[0_10px_30px_-10px_rgba(15,23,42,0.08)] dark:shadow-xl hover:border-teal-500/60 hover:shadow-xl hover:shadow-teal-500/15 hover:-translate-y-2 transition-all duration-300"
               >
                 <div
-                  className="w-11 h-11 rounded-xl flex items-center justify-center mb-4 transition-colors"
-                  style={{ background: 'rgba(14,158,131,0.1)' }}
+                  className="w-11 h-11 rounded-xl flex items-center justify-center mb-4 transition-colors bg-teal-50/80 dark:bg-teal-500/15"
                 >
-                  <Icon size={20} style={{ color: '#0E9E83' }} />
+                  <Icon size={20} className="text-teal-600 dark:text-teal-400" />
                 </div>
                 <h3 className="font-bold text-gray-900 dark:text-white group-hover:text-[#0E9E83] dark:group-hover:text-[#0E9E83] transition-colors text-sm">
                   {cat.name}
@@ -381,7 +380,7 @@ export default function HomePage() {
             
             <Link
               href="/trending"
-              className="text-sm font-bold flex items-center gap-1 text-[#0E9E83] hover:underline shrink-0"
+              className="text-sm font-bold flex items-center gap-1 text-[#0E9E83] dark:text-teal-400 hover:underline shrink-0"
             >
               <span>See all trending</span>
               <ArrowRight size={14} />

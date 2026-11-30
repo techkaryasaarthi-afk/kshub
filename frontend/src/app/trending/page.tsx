@@ -84,8 +84,7 @@ export default function TrendingPage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
       <div className="mb-10 text-center max-w-2xl mx-auto">
         <span
-          className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3 inline-flex items-center gap-1.5"
-          style={{ background: 'rgba(217,166,46,0.15)', color: '#D9A62E' }}
+          className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3 inline-flex items-center gap-1.5 bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-400"
         >
           <Flame size={14} /> Hot &amp; Popular
         </span>
@@ -100,7 +99,7 @@ export default function TrendingPage() {
       {loading ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {[1, 2, 3, 4].map(i => (
-            <div key={i} className="h-72 rounded-2xl bg-gray-100 dark:bg-white/5 animate-pulse border border-gray-200 dark:border-white/10" />
+            <div key={i} className="h-72 rounded-2xl bg-gray-100 dark:bg-slate-800/30 animate-pulse border border-gray-200 dark:border-white/10" />
           ))}
         </div>
       ) : (

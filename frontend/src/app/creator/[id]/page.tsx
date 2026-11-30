@@ -160,8 +160,8 @@ function CreatorProfileContent() {
   if (error || !creator) {
     return (
       <div className="max-w-md mx-auto px-4 py-16 text-center">
-        <h2 className="text-xl font-bold text-gray-800 mb-2">Profile Not Found</h2>
-        <p className="text-sm text-gray-500 mb-6">{error || 'This creator does not exist or has no active listings.'}</p>
+        <h2 className="text-xl font-bold text-gray-800 dark:text-white mb-2">Profile Not Found</h2>
+        <p className="text-sm text-gray-500 dark:text-slate-300 mb-6">{error || 'This creator does not exist or has no active listings.'}</p>
         <Link
           href="/explore"
           className="px-6 py-2.5 rounded-full text-xs font-bold text-white shadow"
@@ -247,17 +247,17 @@ function CreatorProfileContent() {
           <div className="grid grid-cols-3 gap-4 max-w-lg border-t border-gray-100 dark:border-white/10 pt-4">
             <div>
               <p className="text-xl font-extrabold text-[#0B2545] dark:text-white">{projectsToDisplay.length}</p>
-              <p className="text-[11px] text-gray-400 uppercase tracking-wider font-semibold">Published Works</p>
+              <p className="text-[11px] text-gray-400 dark:text-slate-400 uppercase tracking-wider font-semibold">Published Works</p>
             </div>
             <div>
-              <p className="text-xl font-extrabold text-[#0E9E83]">{creator.stats?.totalDownloads || 1420}</p>
-              <p className="text-[11px] text-gray-400 uppercase tracking-wider font-semibold">Total Downloads</p>
+              <p className="text-xl font-extrabold text-[#0E9E83] dark:text-teal-400">{creator.stats?.totalDownloads || 1420}</p>
+              <p className="text-[11px] text-gray-400 dark:text-slate-400 uppercase tracking-wider font-semibold">Total Downloads</p>
             </div>
             <div>
-              <p className="text-xl font-extrabold text-amber-500 flex items-center justify-center md:justify-start gap-1">
+              <p className="text-xl font-extrabold text-amber-500 dark:text-amber-400 flex items-center justify-center md:justify-start gap-1">
                 <Star size={16} fill="currentColor" /> {creator.stats?.averageRating || '4.9'}
               </p>
-              <p className="text-[11px] text-gray-400 uppercase tracking-wider font-semibold">Creator Rating</p>
+              <p className="text-[11px] text-gray-400 dark:text-slate-400 uppercase tracking-wider font-semibold">Creator Rating</p>
             </div>
           </div>
         </div>
@@ -268,7 +268,7 @@ function CreatorProfileContent() {
         <div className="flex items-center justify-between mb-4">
           <div>
             <h2 className="text-xl font-extrabold text-[#0B2545] dark:text-white flex items-center gap-2">
-              <Layers size={20} className="text-[#0E9E83]" />
+              <Layers size={20} className="text-[#0E9E83] dark:text-teal-400" />
               <span>Creator Portfolio ({projectsToDisplay.length})</span>
             </h2>
             <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Explore original research, codebases, and templates published by {creator.name}</p>
@@ -290,12 +290,12 @@ function CreatorProfileContent() {
             <h3 className="text-lg font-bold text-[#0B2545] dark:text-white mb-1">
               Contact {creator.name}
             </h3>
-            <p className="text-xs text-gray-500 mb-4">
+            <p className="text-xs text-gray-500 dark:text-slate-300 mb-4">
               Send an inquiry regarding project customization, dataset queries, or academic consultation.
             </p>
 
             {contactSent ? (
-              <div className="p-4 rounded-xl bg-teal-50 text-teal-800 text-xs font-semibold text-center">
+              <div className="p-4 rounded-xl bg-teal-50 dark:bg-teal-900/25 text-teal-800 dark:text-teal-300 text-xs font-semibold text-center">
                 ✓ Message sent to {creator.name}! You will receive a response at your registered email within 2 hours.
               </div>
             ) : (
@@ -313,7 +313,7 @@ function CreatorProfileContent() {
                   <button
                     type="button"
                     onClick={() => setContactModalOpen(false)}
-                    className="px-4 py-2 rounded-xl text-xs font-semibold text-gray-500 hover:bg-gray-100 dark:hover:bg-white/10"
+                    className="px-4 py-2 rounded-xl text-xs font-semibold text-gray-500 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-white/10"
                   >
                     Cancel
                   </button>

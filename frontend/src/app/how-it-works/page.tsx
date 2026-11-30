@@ -53,7 +53,7 @@ export default function HowItWorksPage() {
         <div className="border-b border-gray-200 dark:border-white/10 pb-4 mb-10 flex items-center justify-between">
           <div>
             <h2 className="text-2xl font-bold text-[#0B2545] dark:text-white">For Knowledge Seekers &amp; Buyers</h2>
-            <p className="text-xs text-gray-400 dark:text-gray-400 mt-1">Acquiring research, source code, and design templates in 3 simple steps</p>
+            <p className="text-xs text-slate-400 dark:text-slate-400 mt-1">Acquiring research, source code, and design templates in 3 simple steps</p>
           </div>
         </div>
 
@@ -107,7 +107,7 @@ export default function HowItWorksPage() {
         <div className="border-b border-gray-200 dark:border-white/10 pb-4 mb-10 flex items-center justify-between">
           <div>
             <h2 className="text-2xl font-bold text-[#0B2545] dark:text-white">For Creators &amp; Authors</h2>
-            <p className="text-xs text-gray-400 dark:text-gray-400 mt-1">Turn your hard-earned research, software, and designs into passive income</p>
+            <p className="text-xs text-slate-400 dark:text-slate-400 mt-1">Turn your hard-earned research, software, and designs into passive income</p>
           </div>
         </div>
 

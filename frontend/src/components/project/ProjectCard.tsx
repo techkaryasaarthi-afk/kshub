@@ -59,7 +59,7 @@ export default function ProjectCard({
       {/* 1. Card Media Thumbnail */}
       <Link
         href={`/project/${project.slug}`}
-        className="relative block aspect-[16/10] w-full overflow-hidden bg-slate-100 select-none"
+        className="relative block aspect-[16/10] w-full overflow-hidden bg-slate-100 dark:bg-slate-800/50 select-none"
       >
         <Image
           src={imgError ? 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=700&auto=format&fit=crop&q=80' : thumb.imageUrl}
@@ -115,10 +115,10 @@ export default function ProjectCard({
                 <span className="font-semibold truncate max-w-[140px]">
                   {project.creator?.name || 'Dr. Rajesh Sharma'}
                 </span>
-                <CheckCircle2 size={12} className="text-[#0E9E83] shrink-0" />
+                <CheckCircle2 size={12} className="text-[#0E9E83] dark:text-[#00E5FF] shrink-0" />
               </Link>
 
-              <span className="text-[11px] text-gray-400 flex items-center gap-1">
+              <span className="text-[11px] text-slate-400 dark:text-slate-500 flex items-center gap-1">
                 <Download size={11} /> {formatNumber(project.downloadsCount ?? 142)}
               </span>
             </div>
@@ -142,7 +142,7 @@ export default function ProjectCard({
         {/* 3. Card Pricing & Buy Trigger */}
         <div className="pt-3.5 border-t border-slate-100 dark:border-slate-800/80 mt-3.5 flex items-center justify-between">
           <div>
-            <span className="text-[10px] text-slate-400 uppercase tracking-wider block font-semibold leading-none mb-0.5">
+            <span className="text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-wider block font-semibold leading-none mb-0.5">
               {project.isFree ? t('card.license', 'License') : t('card.price', 'Price')}
             </span>
             <div className="flex items-baseline gap-1.5">
