@@ -17,7 +17,6 @@ import {
   ArrowRight,
   Zap,
   Search,
-  Store,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { useTheme } from '@/context/ThemeContext';
@@ -84,7 +83,6 @@ function HeaderContent() {
 
   const navLinks = [
     { href: '/', label: 'Home' },
-    { href: '/categories', label: 'Marketplace', icon: true },
     { href: '/how-it-works', label: 'How It Works' },
     { href: '/about', label: 'About Us' },
   ];
@@ -170,16 +168,15 @@ function HeaderContent() {
               <div key={l.href} className="flex items-center">
                 <Link
                   href={l.href}
-                  className={`flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-medium transition-colors ${
+                  className={`px-3.5 py-2 rounded-full text-sm font-medium transition-colors ${
                     isActive(l.href)
                       ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 font-semibold'
                       : 'text-slate-600 dark:text-slate-300 hover:text-emerald-700 hover:bg-slate-100/80 dark:hover:bg-white/5'
                   }`}
                 >
-                  {l.icon && <Store size={15} className={isActive(l.href) ? 'text-emerald-600 dark:text-emerald-300' : ''} />}
                   {l.label}
                 </Link>
-                {l.icon && <CategoryDropdown variant="light" label="Categories" />}
+                {l.href === '/' && <CategoryDropdown variant="light" label="Categories" />}
               </div>
             ))}
           </nav>
