@@ -17,24 +17,55 @@ interface CategoryDropdownProps {
   label?: string
 }
 
-export default function CategoryDropdown({ variant = 'dark', label = 'Resources' }: CategoryDropdownProps) {
+export default function CategoryDropdown({ variant = 'dark', label = 'Categories' }: CategoryDropdownProps) {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  const clearTimer = () => {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current)
+      closeTimer.current = null
+    }
+  }
+
+  const openNow = () => {
+    clearTimer()
+    setOpen(true)
+  }
+
+  // ~150ms close delay so the menu doesn't flicker when moving into the popover
+  const closeLater = () => {
+    clearTimer()
+    closeTimer.current = setTimeout(() => setOpen(false), 150)
+  }
 
   useEffect(() => {
     const handler = (e: MouseEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false)
     }
     document.addEventListener('mousedown', handler)
-    return () => document.removeEventListener('mousedown', handler)
+    return () => {
+      document.removeEventListener('mousedown', handler)
+      clearTimer()
+    }
   }, [])
 
   const isLight = variant === 'light'
 
   return (
-    <div ref={ref} className="relative">
-      <button
-        onClick={() => setOpen(o => !o)}
+    <div
+      ref={ref}
+      className="relative"
+      onMouseEnter={openNow}
+      onMouseLeave={closeLater}
+    >
+      <Link
+        href="/categories"
+        onClick={() => {
+          clearTimer()
+          setOpen(false)
+        }}
         className={`flex items-center gap-1 text-xs sm:text-sm font-semibold transition-colors duration-150 py-1.5 px-2.5 rounded-lg ${
           isLight
             ? 'text-gray-700 dark:text-gray-200 hover:text-[#0B2545] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10'
@@ -48,46 +79,52 @@ export default function CategoryDropdown({ variant = 'dark', label = 'Resources'
           size={14}
           className={`transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
         />
-      </button>
+      </Link>
 
       {open && (
-        <div className="absolute top-full left-0 mt-2 w-72 bg-white dark:bg-[#081E37] rounded-2xl shadow-2xl border border-gray-100 dark:border-white/10 overflow-hidden z-50 animate-in fade-in slide-in-from-top-1 duration-150">
-          <div className="p-2">
-            <p className="text-[11px] font-bold text-gray-400 dark:text-gray-400 uppercase tracking-wider px-3 py-2">
-              Explore {label}
-            </p>
-            {categories.map(cat => (
-              <Link
-                key={cat.href}
-                href={cat.href}
-                onClick={() => setOpen(false)}
-                className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-gray-50 dark:hover:bg-white/10 transition-colors group"
-              >
-                <div
-                  className="p-2 rounded-lg bg-teal-50 text-teal-600 mt-0.5 shrink-0 transition-transform group-hover:scale-105"
+        <div className="absolute top-full left-0 pt-2 w-72 z-50">
+          <div className="bg-white/95 dark:bg-[#081E37]/95 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 shadow-xl rounded-2xl overflow-hidden animate-in fade-in slide-in-from-top-1 duration-150">
+            <div className="p-2">
+              <p className="text-[11px] font-bold text-gray-400 dark:text-gray-400 uppercase tracking-wider px-3 py-2">
+                Explore {label}
+              </p>
+              {categories.map(cat => (
+                <Link
+                  key={cat.href}
+                  href={cat.href}
+                  onClick={() => {
+                    clearTimer()
+                    setOpen(false)
+                  }}
+                  className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-gray-50 dark:hover:bg-white/10 transition-colors group"
                 >
-                  <cat.icon size={15} />
-                </div>
-                <div>
-                  <p className="text-xs font-bold text-gray-900 dark:text-white group-hover:text-[#0E9E83] dark:group-hover:text-[#00E5FF] transition-colors">
-                    {cat.label}
-                  </p>
-                  <p className="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 line-clamp-1">
-                    {cat.description}
-                  </p>
-                </div>
+                  <div className="p-2 rounded-lg bg-teal-50 text-teal-600 mt-0.5 shrink-0 transition-transform group-hover:scale-105">
+                    <cat.icon size={15} />
+                  </div>
+                  <div>
+                    <p className="text-xs font-bold text-gray-900 dark:text-white group-hover:text-[#0E9E83] dark:group-hover:text-[#00E5FF] transition-colors">
+                      {cat.label}
+                    </p>
+                    <p className="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 line-clamp-1">
+                      {cat.description}
+                    </p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+            <div className="p-2.5 bg-gray-50 dark:bg-[#061528] border-t border-gray-100 dark:border-white/10 text-center">
+              <Link
+                href="/categories"
+                onClick={() => {
+                  clearTimer()
+                  setOpen(false)
+                }}
+                className="text-xs font-bold hover:underline"
+                style={{ color: '#0E9E83' }}
+              >
+                View All Categories &amp; Domains &rarr;
               </Link>
-            ))}
-          </div>
-          <div className="p-2.5 bg-gray-50 dark:bg-[#061528] border-t border-gray-100 dark:border-white/10 text-center">
-            <Link
-              href="/categories"
-              onClick={() => setOpen(false)}
-              className="text-xs font-bold hover:underline"
-              style={{ color: '#0E9E83' }}
-            >
-              View All Categories &amp; Domains &rarr;
-            </Link>
+            </div>
           </div>
         </div>
       )}

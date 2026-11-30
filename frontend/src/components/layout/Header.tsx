@@ -39,6 +39,7 @@ function HeaderContent() {
   const [itemCount, setItemCount] = useState(0);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileCatOpen, setMobileCatOpen] = useState(false);
   const [estimateOpen, setEstimateOpen] = useState(false);
   const [isDiscountClaimed, setIsDiscountClaimed] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
@@ -289,9 +290,57 @@ function HeaderContent() {
                     {l.label}
                   </Link>
                 ))}
-                <Link href="/categories" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5">
-                  Categories
-                </Link>
+                {/* Categories: direct link + expandable sub-links */}
+                <div className="rounded-xl">
+                  <div className="flex items-center">
+                    <Link
+                      href="/categories"
+                      onClick={() => setMobileOpen(false)}
+                      className="flex-1 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5"
+                    >
+                      Categories
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => setMobileCatOpen(o => !o)}
+                      aria-label="Expand categories"
+                      aria-expanded={mobileCatOpen}
+                      className="px-3 py-2.5 text-slate-500 dark:text-slate-300"
+                    >
+                      <ChevronDown
+                        size={16}
+                        className={`transition-transform duration-200 ${mobileCatOpen ? 'rotate-180' : ''}`}
+                      />
+                    </button>
+                  </div>
+                  {mobileCatOpen && (
+                    <div className="ml-3 pl-3 border-l border-slate-200 dark:border-white/10 flex flex-col">
+                      {[
+                        { label: 'Academic', href: '/category/academic' },
+                        { label: 'Tech & Coding', href: '/category/tech-coding' },
+                        { label: 'Business', href: '/category/business' },
+                        { label: 'Design', href: '/category/design' },
+                        { label: 'Research Papers', href: '/category/research' },
+                      ].map(c => (
+                        <Link
+                          key={c.href}
+                          href={c.href}
+                          onClick={() => setMobileOpen(false)}
+                          className="px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5"
+                        >
+                          {c.label}
+                        </Link>
+                      ))}
+                      <Link
+                        href="/categories"
+                        onClick={() => setMobileOpen(false)}
+                        className="px-3 py-2 rounded-lg text-sm font-semibold text-emerald-600 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-500/10"
+                      >
+                        View All Categories &rarr;
+                      </Link>
+                    </div>
+                  )}
+                </div>
                 <Link href="/wishlist" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5">
                   Wishlist
                 </Link>
