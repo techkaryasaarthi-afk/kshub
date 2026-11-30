@@ -1,3 +1,4 @@
+// KS Hub header & Saarthi 2.0 integration verified
 'use client'
 
 import { useState, useEffect, useCallback, Suspense } from 'react'
