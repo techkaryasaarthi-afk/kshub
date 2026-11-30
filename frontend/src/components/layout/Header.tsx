@@ -133,21 +133,7 @@ export default function Header() {
         {/* TIER 2: Sub-top Utility Bar (Contacts + 195 Countries Selector) */}
         {/* ============================================================ */}
         <div className="bg-[#081E37] text-white/90 border-b border-white/10 py-1.5 px-3 sm:px-6">
-          <div className="max-w-[1440px] mx-auto flex items-center justify-between flex-wrap gap-2">
-            {/* Left: Support Email */}
-            <div className="flex items-center gap-2 sm:gap-3 text-xs font-semibold">
-              <a
-                href="mailto:support@karyasaarthi.com"
-                className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#00E5FF]/40 text-white hover:text-[#00E5FF] transition-all group shadow-xs"
-                title="Email Karya Saarthi Support"
-              >
-                <div className="w-4 h-4 rounded-full bg-[#0E9E83]/30 text-[#00E5FF] flex items-center justify-center shrink-0">
-                  <Mail size={10} />
-                </div>
-                <span>support@karyasaarthi.com</span>
-              </a>
-            </div>
-
+          <div className="max-w-[1440px] mx-auto flex items-center justify-end flex-wrap gap-2">
             {/* Right: 195 Country & Currency & Language Dropdown */}
             <div className="flex items-center gap-2">
               <button
@@ -241,19 +227,8 @@ export default function Header() {
                 <SearchBar compact={true} />
               </div>
 
-              {/* Right: Gmail, Theme Toggle, Auth & Request Resource */}
+              {/* Right: Theme Toggle, Auth & Request Resource */}
               <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                {/* Gmail / Mail Button */}
-                <a
-                  href="mailto:support@karyasaarthi.com"
-                  className="w-9 h-9 rounded-full flex items-center justify-center text-white shadow-sm transition-transform hover:scale-110"
-                  style={{ background: '#0B2545' }}
-                  title="Email support@karyasaarthi.com"
-                  aria-label="Email"
-                >
-                  <Mail size={16} />
-                </a>
-
                 {/* Theme Toggle Button (Desktop & Tablet) */}
                 <button
                   type="button"
