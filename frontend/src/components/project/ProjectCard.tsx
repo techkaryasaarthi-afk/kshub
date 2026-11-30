@@ -55,7 +55,7 @@ export default function ProjectCard({
   const { t, formatNumber } = useLanguage()
 
   return (
-    <div className="group bg-slate-900/70 dark:bg-slate-900/70 rounded-2xl border border-slate-700/80 overflow-hidden shadow-sm hover:border-teal-500/60 hover:shadow-lg hover:shadow-teal-500/10 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+    <div className="group bg-slate-900/70 dark:bg-slate-900/70 rounded-2xl border border-slate-700/80 overflow-hidden shadow-sm hover:border-teal-500/60 hover:shadow-xl hover:shadow-teal-500/15 hover:-translate-y-2 active:translate-y-0 active:scale-[0.99] cursor-pointer transition-all duration-300 ease-out flex flex-col justify-between">
       {/* 1. Card Media Thumbnail */}
       <Link
         href={`/project/${project.slug}`}
@@ -66,7 +66,7 @@ export default function ProjectCard({
           alt={project.title}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover transition-transform duration-500 ease-out group-hover:scale-108"
+          className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
           onError={() => setImgError(true)}
         />
 
@@ -160,7 +160,7 @@ export default function ProjectCard({
             href={`/project/${project.slug}`}
             className="px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-white/10 hover:bg-emerald-500 hover:text-slate-950 transition-all"
           >
-            {t('cat.browse', 'Details')} →
+            {t('cat.browse', 'Details')} <span className="inline-block group-hover:translate-x-1 transition-transform">→</span>
           </Link>
         </div>
       </div>
