@@ -109,7 +109,7 @@ export default function ProjectCard({
                 href={project.creator?.id ? `/creator/${project.creator.id}` : '#'}
                 className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400 hover:text-[#0E9E83] dark:hover:text-[#0E9E83] transition-colors"
               >
-                <div className="w-5 h-5 rounded-full bg-[#0B2545] text-white flex items-center justify-center text-[9px] font-bold overflow-hidden shrink-0">
+                <div className="w-5 h-5 rounded-full bg-[#0D9488] text-white flex items-center justify-center text-[9px] font-bold overflow-hidden shrink-0">
                   {project.creator?.name ? project.creator.name.slice(0, 2).toUpperCase() : 'KS'}
                 </div>
                 <span className="font-semibold truncate max-w-[140px]">

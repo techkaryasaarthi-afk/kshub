@@ -387,7 +387,7 @@ function LoginContent() {
                   type="submit"
                   disabled={loading}
                   className="w-full py-3 rounded-full font-bold text-white text-sm shadow flex items-center justify-center gap-2"
-                  style={{ background: '#0B2545' }}
+                  style={{ background: '#0D9488' }}
                 >
                   <KeyRound size={15} />
                   <span>{loading ? 'Sending Code...' : 'Send 6-Digit OTP'}</span>

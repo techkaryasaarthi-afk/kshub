@@ -91,30 +91,30 @@ export default function Header() {
         {/* ============================================================ */}
         {/* TIER 1: Top Notification Bar (Refer & Earn + 20% OFF Promo) */}
         {/* ============================================================ */}
-        <div className="bg-[#061528] text-white border-b border-white/10 py-1.5 px-3 sm:px-6">
+        <div className="bg-[#F0FDF4] text-[#0F172A] border-b border-[#E2E8F0] py-1.5 px-3 sm:px-6">
           <div className="max-w-[1440px] mx-auto flex items-center justify-between text-[11px] sm:text-xs">
             {/* Left: Refer & Earn Pill */}
             <button
               onClick={() => setIsReferModalOpen(true)}
-              className="flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#042435]/90 border border-[#00E5FF]/40 text-[#00E5FF] hover:bg-[#00E5FF]/10 font-bold tracking-wide transition-all group shadow-[0_0_12px_rgba(0,229,255,0.15)] text-left"
+              className="flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white border border-teal-200 text-teal-700 hover:bg-teal-50 font-bold tracking-wide transition-all group shadow-sm text-left"
             >
-              <span className="text-yellow-400">⭐</span>
+              <span>⭐</span>
               <span className="uppercase text-[11px] font-black">REFER &amp; EARN PROGRAM &rarr;</span>
             </button>
 
             {/* Right: Festive Offer Promo */}
             <div className="flex items-center gap-2.5">
-              <span className="w-2 h-2 rounded-full bg-[#FFB800] animate-pulse"></span>
+              <span className="w-2 h-2 rounded-full bg-[#F59E0B] animate-pulse"></span>
               <span
                 onClick={handleClaimOffer}
-                className="text-white/90 text-xs hover:text-white cursor-pointer hidden sm:inline"
+                className="text-[#0F172A]/90 text-xs hover:text-[#0F172A] cursor-pointer hidden sm:inline"
               >
-                Festive Offer: <strong className="text-[#FFB800] font-black">Flat 20% OFF</strong> on Premium Research Papers, Codebases &amp; Templates
+                Festive Offer: <strong className="text-[#B45309] font-black">Flat 20% OFF</strong> on Premium Research Papers, Codebases &amp; Templates
               </span>
 
               <button
                 onClick={handleClaimOffer}
-                className="bg-[#FFB800] hover:bg-[#FFA500] text-black font-extrabold text-[10px] sm:text-[11px] px-3 py-1 rounded-full shadow-sm transition-transform hover:scale-105"
+                className="bg-[#F59E0B] hover:bg-[#D97706] text-white font-extrabold text-[10px] sm:text-[11px] px-3 py-1 rounded-full shadow-sm transition-transform hover:scale-105"
               >
                 {isDiscountClaimed ? 'CLAIMED 20% OFF ✓' : 'CLAIM 20% OFF →'}
               </button>
@@ -132,21 +132,21 @@ export default function Header() {
         {/* ============================================================ */}
         {/* TIER 2: Sub-top Utility Bar (Contacts + 195 Countries Selector) */}
         {/* ============================================================ */}
-        <div className="bg-[#081E37] text-white/90 border-b border-white/10 py-1.5 px-3 sm:px-6">
+        <div className="bg-[#F8FAFC] text-[#0F172A] border-b border-[#E2E8F0] py-1.5 px-3 sm:px-6">
           <div className="max-w-[1440px] mx-auto flex items-center justify-end flex-wrap gap-2">
             {/* Right: 195 Country & Currency & Language Dropdown */}
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setIsCountryModalOpen(true)}
-                className="flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-white/15 px-3 py-1 rounded-full text-xs font-medium text-white transition-all hover:border-[#00E5FF]/40 shadow-xs"
+                className="flex items-center gap-2 bg-white hover:bg-slate-50 border border-[#CBD5E1] px-3 py-1 rounded-full text-xs font-medium text-[#0F172A] transition-all hover:border-teal-500 shadow-xs"
                 aria-label="Select Country and Currency"
               >
-                <Globe size={13} className="text-[#00E5FF]" />
+                <Globe size={13} className="text-teal-600" />
                 <span className="font-bold">{selectedCountry.code} {selectedCountry.name}</span>
-                <span className="text-[#FFB800] font-mono font-bold">
+                <span className="text-[#B45309] font-mono font-bold">
                   ({selectedCurrency.symbol} {selectedCurrency.code})
                 </span>
-                <span className="text-[#00E5FF] text-[11px] font-semibold underline underline-offset-1 flex items-center gap-0.5">
+                <span className="text-teal-700 text-[11px] font-semibold underline underline-offset-1 flex items-center gap-0.5">
                   195 Countries
                   <ChevronDown size={11} />
                 </span>
@@ -158,7 +158,7 @@ export default function Header() {
         {/* ============================================================ */}
         {/* TIER 3: Main Navbar (Light / Dark Mode Adaptive)             */}
         {/* ============================================================ */}
-        <div className="bg-white dark:bg-[#0B2545] border-b border-gray-100 dark:border-white/10 shadow-sm transition-colors duration-200">
+        <div className="bg-white dark:bg-[#0D9488] border-b border-gray-100 dark:border-white/10 shadow-sm transition-colors duration-200">
           <div className="max-w-[1440px] mx-auto px-3 sm:px-6">
             <div className="flex items-center justify-between gap-2 lg:gap-4 h-16">
               
@@ -406,7 +406,7 @@ export default function Header() {
                   <a
                     href="mailto:support@karyasaarthi.com"
                     className="flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-white font-bold text-xs shadow-sm"
-                    style={{ background: '#0B2545' }}
+                    style={{ background: '#0D9488' }}
                   >
                     <Mail size={13} />
                     <span>Email Us</span>
@@ -420,7 +420,7 @@ export default function Header() {
       </header>
 
       {/* Responsive Spacer so page content starts cleanly below 3-tier header */}
-      <div className="h-[148px] md:h-[140px]" aria-hidden="true" />
+      <div className="h-[156px] md:h-[148px]" aria-hidden="true" />
 
       {/* Estimate Modal */}
       <EstimateModal

@@ -191,7 +191,7 @@ function CreatorProfileContent() {
       <div className="bg-white dark:bg-[#07172C] rounded-3xl border border-gray-100 dark:border-white/10 p-6 sm:p-8 shadow-sm mb-10 flex flex-col md:flex-row items-center md:items-start gap-8">
         
         {/* Creator Avatar */}
-        <div className="relative w-28 h-28 rounded-3xl overflow-hidden shadow-lg ring-4 ring-[#0E9E83]/20 bg-[#0B2545] text-white font-black text-2xl flex items-center justify-center shrink-0 select-none">
+        <div className="relative w-28 h-28 rounded-3xl overflow-hidden shadow-lg ring-4 ring-[#0E9E83]/20 bg-[#0D9488] text-white font-black text-2xl flex items-center justify-center shrink-0 select-none">
           {!imgError ? (
             <Image
               src={creator.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300'}

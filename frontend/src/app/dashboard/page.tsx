@@ -314,7 +314,7 @@ function DashboardContent() {
       <div className="max-w-md mx-auto px-4 py-20 text-center">
         <div
           className="w-16 h-16 rounded-3xl flex items-center justify-center mx-auto mb-4 text-white shadow-lg"
-          style={{ background: '#0B2545' }}
+          style={{ background: '#0D9488' }}
         >
           <User size={30} />
         </div>
@@ -340,7 +340,7 @@ function DashboardContent() {
         <div className="flex items-center gap-4">
           <div
             className="w-16 h-16 rounded-2xl flex items-center justify-center font-extrabold text-white text-xl shadow"
-            style={{ background: '#0B2545' }}
+            style={{ background: '#0D9488' }}
           >
             {user.name.slice(0, 2).toUpperCase()}
           </div>
@@ -385,7 +385,7 @@ function DashboardContent() {
             <Link
               href="/admin"
               className="px-4 py-2.5 rounded-full text-xs font-bold text-white flex items-center gap-1.5 shadow"
-              style={{ background: '#0B2545' }}
+              style={{ background: '#0D9488' }}
             >
               <ShieldCheck size={14} />
               Admin Portal
@@ -592,7 +592,7 @@ function DashboardContent() {
                       <button
                         onClick={() => handleConfirmDelivery(item.orderId)}
                         className="px-4 py-2.5 rounded-full text-xs font-bold text-white flex items-center gap-1.5 shadow"
-                        style={{ background: '#0B2545' }}
+                        style={{ background: '#0D9488' }}
                       >
                         <ShieldCheck size={14} />
                         Confirm Download &amp; Release Escrow
@@ -756,7 +756,7 @@ function DashboardContent() {
                     <Link
                       href={`/invoice/${order.id}`}
                       className="px-3.5 py-1.5 rounded-full text-xs font-bold text-white shadow hover:opacity-95 flex items-center gap-1"
-                      style={{ background: '#0B2545' }}
+                      style={{ background: '#0D9488' }}
                     >
                       <Receipt size={13} /> View Invoice
                     </Link>

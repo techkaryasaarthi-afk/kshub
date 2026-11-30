@@ -83,7 +83,7 @@ function AuthCallbackContent() {
             <button
               onClick={() => router.push('/login')}
               className="mt-4 px-6 py-2 rounded-full text-xs font-bold text-white shadow"
-              style={{ background: '#0B2545' }}
+              style={{ background: '#0D9488' }}
             >
               Return to Login
             </button>

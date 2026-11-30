@@ -40,10 +40,10 @@ export default function AboutPage() {
       </div>
 
       {/* 2. Brand Visual Banner Card */}
-      <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#0B2545] via-[#081E37] to-[#0A2F5D] p-8 sm:p-14 text-white shadow-2xl mb-20 border border-white/10">
+      <div className="relative rounded-3xl overflow-hidden bg-[#F1F5F9] p-8 sm:p-14 text-[#0F172A] shadow-sm mb-20 border border-[#E2E8F0]">
         <div className="max-w-3xl space-y-4">
           <div className="flex items-center gap-3">
-            <div className="relative w-12 h-12 rounded-full overflow-hidden ring-2 ring-[#0E9E83] bg-white shadow-md">
+            <div className="relative w-12 h-12 rounded-full overflow-hidden ring-2 ring-teal-500 bg-white shadow-md">
               <Image
                 src="/images/ks-hub-logo.jpg"
                 alt="KS Hub Logo"
@@ -53,12 +53,12 @@ export default function AboutPage() {
               />
             </div>
             <div>
-              <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-white">Our Mission &amp; Purpose</h2>
-              <p className="text-xs text-teal-300 font-semibold">Democratizing Knowledge • Protecting Creator Rights</p>
+              <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#0F172A]">Our Mission &amp; Purpose</h2>
+              <p className="text-xs text-teal-700 font-semibold">Democratizing Knowledge • Protecting Creator Rights</p>
             </div>
           </div>
 
-          <p className="text-sm sm:text-base text-white/85 leading-relaxed pt-2">
+          <p className="text-sm sm:text-base text-[#475569] leading-relaxed pt-2">
             Millions of brilliant university theses, deep technical codebases, and innovative models sit idle on hard drives after graduation or project delivery. Karya Saarthi built KS Hub to give that intellectual work a second life — enabling creators to monetize their knowledge while empowering global buyers with peer-reviewed, production-ready digital assets.
           </p>
         </div>
@@ -144,7 +144,7 @@ export default function AboutPage() {
       </div>
 
       {/* 5. Bottom Call to Action */}
-      <div className="rounded-3xl p-8 sm:p-12 text-center text-white shadow-xl bg-[#0B2545] dark:bg-[#081E37] dark:border dark:border-white/15">
+      <div className="rounded-3xl p-8 sm:p-12 text-center text-white shadow-xl bg-[#0D9488] dark:bg-[#081E37] dark:border dark:border-white/15">
         <h2 className="text-2xl sm:text-3xl font-extrabold mb-3">Join Karya Saarthi&apos;s Knowledge Movement</h2>
         <p className="text-sm text-white/70 max-w-xl mx-auto mb-8">
           Whether you want to explore cutting-edge thesis code or monetize your completed software projects, KS Hub is your platform.

@@ -435,7 +435,7 @@ function ProjectDetailContent() {
           >
             <div className="flex items-start gap-4">
               <div
-                className="w-14 h-14 rounded-2xl flex items-center justify-center font-bold text-white text-lg shrink-0 shadow bg-[#0B2545]"
+                className="w-14 h-14 rounded-2xl flex items-center justify-center font-bold text-white text-lg shrink-0 shadow bg-[#0D9488]"
               >
                 {(project.creator?.name || 'Dr. Rajesh Sharma').slice(0, 2).toUpperCase()}
               </div>
@@ -572,7 +572,7 @@ function ProjectDetailContent() {
                 <div key={rev.id} className="p-4 rounded-2xl bg-gray-50/70 dark:bg-white/5 border border-gray-100 dark:border-white/10 space-y-1.5">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <div className="w-7 h-7 rounded-full bg-[#0B2545] text-white flex items-center justify-center font-bold text-xs">
+                      <div className="w-7 h-7 rounded-full bg-[#0D9488] text-white flex items-center justify-center font-bold text-xs">
                         {(rev.user?.name || 'VB').slice(0, 2).toUpperCase()}
                       </div>
                       <div>
@@ -766,7 +766,7 @@ function ProjectDetailContent() {
             </span>
 
             <div className="flex items-center gap-3.5">
-              <div className="w-13 h-13 rounded-2xl bg-[#0B2545] text-white flex items-center justify-center font-black text-lg shadow shrink-0">
+              <div className="w-13 h-13 rounded-2xl bg-[#0D9488] text-white flex items-center justify-center font-black text-lg shadow shrink-0">
                 {(project.creator?.name || 'Dr. Rajesh Sharma').slice(0, 2).toUpperCase()}
               </div>
 
@@ -812,7 +812,7 @@ function ProjectDetailContent() {
               <div className="flex items-center gap-2">
                 <span
                   className="px-2.5 py-1 rounded text-[11px] font-bold text-white uppercase"
-                  style={{ background: '#0B2545' }}
+                  style={{ background: '#0D9488' }}
                 >
                   Watermarked Sample Preview
                 </span>

@@ -109,10 +109,10 @@ export default function HelpPage() {
         </div>
 
         {/* Support CTA Banner */}
-        <div id="contact" className="bg-gradient-to-r from-[#0B2545] to-[#081E37] dark:from-[#061528] dark:to-[#0B2545] rounded-3xl p-8 sm:p-10 text-white shadow-xl border border-white/10 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div id="contact" className="bg-[#F1F5F9] rounded-3xl p-8 sm:p-10 text-[#0F172A] shadow-sm border border-[#E2E8F0] flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-1.5 text-center md:text-left">
-            <h3 className="text-xl font-black">Still need personalized assistance?</h3>
-            <p className="text-xs sm:text-sm text-white/70 max-w-md">
+            <h3 className="text-xl font-black text-[#0F172A]">Still need personalized assistance?</h3>
+            <p className="text-xs sm:text-sm text-[#475569] max-w-md">
               Our support engineers and research specialists are available Monday to Saturday to resolve any questions.
             </p>
           </div>

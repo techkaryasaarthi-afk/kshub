@@ -386,7 +386,7 @@ export default function CartPage() {
                   <button
                     type="submit"
                     className="px-4 py-2 rounded-xl text-xs font-bold text-white shadow-sm shrink-0"
-                    style={{ background: '#0B2545' }}
+                    style={{ background: '#0D9488' }}
                   >
                     Apply
                   </button>

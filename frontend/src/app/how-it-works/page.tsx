@@ -36,11 +36,11 @@ export default function HowItWorksPage() {
           <div className="bg-white dark:bg-[#07172C] rounded-3xl border border-gray-100 dark:border-white/10 p-8 shadow-sm">
             <div
               className="w-12 h-12 rounded-2xl flex items-center justify-center font-bold text-white mb-6 shadow-sm"
-              style={{ background: '#0B2545' }}
+              style={{ background: '#0D9488' }}
             >
-              <Search size={22} className="text-[#00E5FF]" />
+              <Search size={22} className="text-teal-600" />
             </div>
-            <span className="text-xs font-bold text-[#0E9E83] dark:text-[#00E5FF] uppercase tracking-wider">Step {formatNumber(1)}</span>
+            <span className="text-xs font-bold text-[#0E9E83] dark:text-teal-600 uppercase tracking-wider">Step {formatNumber(1)}</span>
             <h3 className="text-lg font-bold text-gray-900 dark:text-white mt-1 mb-2">Search &amp; Filter</h3>
             <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-300 leading-relaxed">
               Use our prominent search bar or explore curated categories to discover university theses, production Next.js repositories, or financial models.
@@ -50,11 +50,11 @@ export default function HowItWorksPage() {
           <div className="bg-white dark:bg-[#07172C] rounded-3xl border border-gray-100 dark:border-white/10 p-8 shadow-sm">
             <div
               className="w-12 h-12 rounded-2xl flex items-center justify-center font-bold text-white mb-6 shadow-sm"
-              style={{ background: '#0B2545' }}
+              style={{ background: '#0D9488' }}
             >
-              <ShoppingBag size={22} className="text-[#00E5FF]" />
+              <ShoppingBag size={22} className="text-teal-600" />
             </div>
-            <span className="text-xs font-bold text-[#0E9E83] dark:text-[#00E5FF] uppercase tracking-wider">Step {formatNumber(2)}</span>
+            <span className="text-xs font-bold text-[#0E9E83] dark:text-teal-600 uppercase tracking-wider">Step {formatNumber(2)}</span>
             <h3 className="text-lg font-bold text-gray-900 dark:text-white mt-1 mb-2">Review &amp; Purchase</h3>
             <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-300 leading-relaxed">
               Examine detailed specifications, creator credentials, and community reviews. Complete secure one-click checkout via UPI, Cards, NetBanking, or Wallet.
@@ -64,11 +64,11 @@ export default function HowItWorksPage() {
           <div className="bg-white dark:bg-[#07172C] rounded-3xl border border-gray-100 dark:border-white/10 p-8 shadow-sm">
             <div
               className="w-12 h-12 rounded-2xl flex items-center justify-center font-bold text-white mb-6 shadow-sm"
-              style={{ background: '#0B2545' }}
+              style={{ background: '#0D9488' }}
             >
-              <Download size={22} className="text-[#00E5FF]" />
+              <Download size={22} className="text-teal-600" />
             </div>
-            <span className="text-xs font-bold text-[#0E9E83] dark:text-[#00E5FF] uppercase tracking-wider">Step {formatNumber(3)}</span>
+            <span className="text-xs font-bold text-[#0E9E83] dark:text-teal-600 uppercase tracking-wider">Step {formatNumber(3)}</span>
             <h3 className="text-lg font-bold text-gray-900 dark:text-white mt-1 mb-2">Instant Download</h3>
             <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-300 leading-relaxed">
               Access clean zip archives, PDFs, and Figma assets immediately with permanent download links available on your dashboard.
@@ -132,9 +132,9 @@ export default function HowItWorksPage() {
       </div>
 
       {/* Bottom CTA Banner */}
-      <div className="rounded-3xl p-8 sm:p-12 text-center text-white shadow-xl bg-[#0B2545] dark:bg-[#081E37] dark:border dark:border-white/15">
+      <div className="rounded-3xl p-8 sm:p-12 text-center text-[#0F172A] shadow-sm bg-[#F1F5F9] border border-[#E2E8F0]">
         <h2 className="text-2xl sm:text-3xl font-extrabold mb-3">Ready to Join the Global Knowledge Exchange?</h2>
-        <p className="text-sm text-white/70 max-w-xl mx-auto mb-8">
+        <p className="text-sm text-[#475569] max-w-xl mx-auto mb-8">
           Whether you want to explore groundbreaking thesis work or monetize your software projects, Karya Saarthi is your platform.
         </p>
         <div className="flex flex-wrap gap-4 justify-center">

@@ -136,7 +136,7 @@ export default function PostProjectPage() {
       <div className="max-w-xl mx-auto px-4 py-20 text-center">
         <div
           className="w-16 h-16 rounded-3xl flex items-center justify-center mx-auto mb-6 text-white shadow-lg"
-          style={{ background: '#0B2545' }}
+          style={{ background: '#0D9488' }}
         >
           <UploadCloud size={30} />
         </div>

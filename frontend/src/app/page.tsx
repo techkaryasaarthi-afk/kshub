@@ -232,7 +232,7 @@ export default function HomePage() {
                 <div className="p-5 space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <div className="w-6 h-6 rounded-full bg-[#0B2545] text-white flex items-center justify-center text-[10px] font-bold">
+                      <div className="w-6 h-6 rounded-full bg-[#0D9488] text-white flex items-center justify-center text-[10px] font-bold">
                         RS
                       </div>
                       <span className="text-xs font-bold text-gray-700 dark:text-gray-300">
@@ -275,7 +275,7 @@ export default function HomePage() {
               </div>
 
               {/* Floating Pill 2: Plagiarism Free Guarantee */}
-              <div className="absolute -bottom-4 -left-3 hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-[#0B2545] text-white border border-white/20 shadow-2xl text-xs font-bold">
+              <div className="absolute -bottom-4 -left-3 hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-[#0D9488] text-white border border-white/20 shadow-2xl text-xs font-bold">
                 <ShieldCheck size={16} className="text-[#00E5FF]" />
                 <span>100% Plagiarism Free Guarantee</span>
               </div>

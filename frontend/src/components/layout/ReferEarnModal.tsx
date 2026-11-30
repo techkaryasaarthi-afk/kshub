@@ -25,7 +25,7 @@ export default function ReferEarnModal() {
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-150">
       <div className="relative w-full max-w-md bg-white dark:bg-[#081E37] rounded-3xl shadow-2xl border border-gray-100 dark:border-white/10 overflow-hidden">
         {/* Header */}
-        <div className="p-6 pb-5 border-b border-gray-100 flex items-center justify-between" style={{ background: '#0B2545' }}>
+        <div className="p-6 pb-5 border-b border-gray-100 flex items-center justify-between" style={{ background: '#0D9488' }}>
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-amber-400 text-black flex items-center justify-center shadow-md font-bold">
               <Gift size={22} />

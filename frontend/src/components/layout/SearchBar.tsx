@@ -84,13 +84,13 @@ export default function SearchBar({ compact = false }: SearchBarProps) {
       <div ref={containerRef} className="relative w-full max-w-[200px] lg:max-w-[260px]">
         <form
           onSubmit={handleSearch}
-          className={`flex items-center w-full h-9 rounded-full border transition-all duration-200 overflow-hidden ${
+          className={`flex items-center w-full h-9 rounded-full border transition-all duration-200 overflow-hidden shadow-sm ${
             focused
-              ? 'border-[#0E9E83] bg-white dark:bg-[#081E37] ring-2 ring-[#0E9E83]/15 shadow-sm'
-              : 'border-gray-200 dark:border-white/15 bg-gray-100/90 dark:bg-white/10 hover:bg-gray-100 dark:hover:bg-white/15'
+              ? 'border-teal-600 bg-white ring-2 ring-teal-500/20 shadow-md'
+              : 'border-[#CBD5E1] bg-white hover:border-slate-300'
           }`}
         >
-          <div className="pl-3 pr-1 text-gray-400 dark:text-gray-400">
+          <div className={`pl-3 pr-1 ${focused ? 'text-teal-600' : 'text-[#64748B]'}`}>
             <Search size={14} />
           </div>
 
@@ -105,7 +105,7 @@ export default function SearchBar({ compact = false }: SearchBarProps) {
             }}
             onBlur={() => setFocused(false)}
             placeholder={placeholders[placeholderIndex]}
-            className="flex-1 min-w-0 pr-2 py-1 text-xs text-gray-800 dark:text-gray-100 bg-transparent outline-none placeholder:text-gray-400 dark:placeholder:text-gray-400"
+            className="flex-1 min-w-0 pr-2 py-1 text-xs text-[#0F172A] bg-transparent outline-none placeholder:text-[#64748B]"
             aria-label="Search resources"
           />
 

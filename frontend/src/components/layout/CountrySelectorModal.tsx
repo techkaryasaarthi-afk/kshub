@@ -118,7 +118,7 @@ export default function CountrySelectorModal() {
                       onClick={() => selectQuickCurrency(qc)}
                       className={`text-xs font-bold px-3 py-1.5 rounded-full transition-all ${
                         isActive
-                          ? 'bg-[#0B2545] text-white shadow-sm'
+                          ? 'bg-[#0D9488] text-white shadow-sm'
                           : 'bg-gray-50 hover:bg-gray-100 text-gray-700 border border-gray-200 hover:border-gray-300'
                       }`}
                     >
@@ -169,7 +169,7 @@ export default function CountrySelectorModal() {
                     onClick={() => setTab(t)}
                     className={`text-xs font-bold px-3 py-1.5 rounded-lg transition-all shrink-0 ${
                       isActive
-                        ? 'bg-[#0B2545] text-white shadow-sm'
+                        ? 'bg-[#0D9488] text-white shadow-sm'
                         : 'bg-white hover:bg-gray-100 text-gray-600 border border-gray-200'
                     }`}
                   >
