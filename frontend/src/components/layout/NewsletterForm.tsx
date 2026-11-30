@@ -56,7 +56,7 @@ export default function NewsletterForm() {
 
   return (
     <form onSubmit={handleSubmit} noValidate>
-      <div className="flex flex-col sm:flex-row gap-2">
+      <div className="flex items-center gap-2 max-w-md w-full">
         <input
           type="email"
           value={email}
@@ -65,36 +65,21 @@ export default function NewsletterForm() {
             if (status !== 'idle') setStatus('idle')
           }}
           placeholder="Enter your email"
-          className="flex-1 px-4 py-2.5 rounded-lg text-sm text-[#0F172A] placeholder:text-[#64748B] bg-white outline-none transition-colors"
-          style={{
-            background: '#FFFFFF',
-            border: `1px solid ${status === 'error' ? '#f87171' : '#CBD5E1'}`,
-          }}
-          onFocus={e => {
-            if (status !== 'error') e.currentTarget.style.borderColor = '#0D9488'
-          }}
-          onBlur={e => {
-            if (status !== 'error') e.currentTarget.style.borderColor = '#CBD5E1'
-          }}
+          className={`flex-1 min-w-0 px-4 py-2.5 rounded-full text-sm text-slate-900 placeholder:text-slate-500 bg-white outline-none transition-colors border focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 ${
+            status === 'error' ? 'border-red-400' : 'border-slate-300'
+          }`}
           aria-label="Email address for newsletter"
         />
         <button
           type="submit"
           disabled={loading}
-          className="px-5 py-2.5 text-white text-sm font-semibold rounded-lg transition-colors duration-150 disabled:opacity-60 disabled:cursor-not-allowed shrink-0"
-          style={{ background: '#D9A62E' }}
-          onMouseEnter={e => {
-            if (!loading) e.currentTarget.style.background = '#e3b544'
-          }}
-          onMouseLeave={e => {
-            e.currentTarget.style.background = '#D9A62E'
-          }}
+          className="px-5 py-2.5 rounded-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold text-sm transition-colors duration-150 disabled:opacity-60 disabled:cursor-not-allowed shrink-0"
         >
           {loading ? 'Subscribing...' : 'Subscribe'}
         </button>
       </div>
       {status === 'error' && (
-        <p className="mt-1.5 text-xs text-red-400">{errorMessage}</p>
+        <p className="mt-1.5 text-xs text-red-500">{errorMessage}</p>
       )}
     </form>
   )
