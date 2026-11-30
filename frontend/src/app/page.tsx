@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import {
   BookOpen,
   Code2,
@@ -201,13 +200,14 @@ export default function HomePage() {
                 
                 {/* Visual Header / Mockup Banner */}
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
-                  <Image
-                    src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=700&auto=format&fit=crop&q=80"
-                    alt="Code & Research Preview Mockup"
-                    fill
-                    className="object-cover"
-                    sizes="450px"
-                    priority
+                  <video
+                    src="/videos/hero-preview.mp4"
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    preload="metadata"
+                    className="h-full w-full object-cover rounded-xl"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
                   
