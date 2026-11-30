@@ -212,7 +212,7 @@ export default function HomePage() {
                   
                   {/* Top Badges */}
                   <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
-                    <span className="px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-wider bg-black/60 text-white backdrop-blur-md border border-white/20">
+                    <span className="px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-wider bg-white/95 text-slate-800 backdrop-blur-sm border border-slate-200/80 shadow-xs">
                       Academic Thesis &amp; Code
                     </span>
                   </div>
@@ -222,7 +222,7 @@ export default function HomePage() {
                     <span className="bg-[#0E9E83]/90 px-2 py-0.5 rounded backdrop-blur-sm">
                       PYTHON • PYTORCH • IEEE PDF
                     </span>
-                    <span className="bg-black/60 px-2 py-0.5 rounded border border-white/20">
+                    <span className="bg-white/95 text-slate-800 px-2 py-0.5 rounded border border-slate-200/80 backdrop-blur-sm shadow-xs">
                       SAMPLE PREVIEW
                     </span>
                   </div>

@@ -240,11 +240,8 @@ function CategoryDetailContent() {
       </Link>
 
       {/* Hero Category Banner */}
-      <div className="bg-[#F1F5F9] border border-[#E2E8F0] rounded-3xl p-8 sm:p-12 text-[#0F172A] mb-8 shadow-sm">
-        <span
-          className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-4 inline-block"
-          style={{ background: 'rgba(14,158,131,0.25)', color: '#12b898' }}
-        >
+      <div className="bg-gradient-to-r from-teal-50 via-slate-50 to-emerald-50 border border-[#E2E8F0] rounded-3xl p-8 sm:p-12 text-[#0F172A] mb-8 shadow-sm">
+        <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-4 inline-block bg-teal-100/80 text-teal-800 border border-teal-200">
           Verified Marketplace Category
         </span>
         <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight mb-3">{title}</h1>
