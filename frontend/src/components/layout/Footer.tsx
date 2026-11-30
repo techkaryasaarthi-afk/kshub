@@ -334,7 +334,7 @@ export default function Footer() {
         {/* ============================================================ */}
         {/* 4. Bottom Row: Copyright & Country Selector                 */}
         {/* ============================================================ */}
-        <div className="mt-6 pt-5 border-t border-slate-200/80 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 sm:pr-16">
+        <div className="mt-6 pt-5 border-t border-slate-200/80 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 sm:pr-72">
           <p className="text-xs text-slate-500 dark:text-slate-400 text-center sm:text-left">
             &copy; 2026 <strong className="font-semibold text-slate-700 dark:text-slate-300">Karyanex Private Limited</strong>. {t('footer.rights', 'All rights reserved.')}
           </p>

@@ -3,7 +3,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
   ChevronUp,
-  MessageSquare,
   X,
   Send,
   Mic,
@@ -145,7 +144,7 @@ export default function FloatingActions() {
       {/* 1. Floating Right Stack: Scroll-to-Top & AI Assistant Toggle  */}
       {/* ============================================================ */}
       <aside aria-label="Support and Quick Contact" className="contents">
-        <div className="fixed bottom-6 right-6 z-40 flex flex-col items-center gap-3">
+        <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-1.5">
           <button
             onClick={scrollToTop}
             className={`w-12 h-12 rounded-full flex items-center justify-center bg-white border border-[#E2E8F0] text-[#0F172A] dark:bg-slate-800 dark:border-slate-700 dark:text-slate-100 shadow-lg transition-all duration-300 hover:scale-110 active:scale-95 ${
@@ -157,13 +156,45 @@ export default function FloatingActions() {
             <ChevronUp size={22} className="stroke-[2.5]" />
           </button>
 
+          {/* Top status pill */}
+          <div className="bg-slate-900 text-white text-[10px] font-medium px-2.5 py-0.5 rounded-full shadow-sm flex items-center gap-1.5">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>Saarthi 2.0 • AI Project Advisor</span>
+          </div>
+
+          {/* Main launcher */}
           <button
             onClick={() => setIsChatOpen(prev => !prev)}
-            className="w-12 h-12 rounded-full flex items-center justify-center bg-white border border-[#E2E8F0] text-teal-600 dark:bg-slate-800 dark:border-slate-700 dark:text-teal-400 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none focus:ring-4 focus:ring-teal-500/20"
-            title="Saarthi 2.0 AI Assistant"
+            className="group flex items-center gap-3 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-teal-500/40 px-3.5 py-2.5 text-left shadow-xl transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-teal-500/20"
+            title="Saarthi 2.0 AI Project Advisor"
             aria-label={isChatOpen ? 'Close AI assistant' : 'Open AI assistant'}
           >
-            {isChatOpen ? <X size={22} /> : <MessageSquare size={22} className="fill-teal-50" />}
+            <span className="relative h-10 w-10 rounded-full bg-gradient-to-br from-teal-500 via-emerald-600 to-slate-900 p-0.5 flex items-center justify-center shrink-0 ring-2 ring-teal-400/50">
+              <svg
+                viewBox="0 0 24 24"
+                className="w-6 h-6 text-white"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="9" strokeOpacity="0.5" />
+                <path d="M12 3v1M12 20v1M3 12h1M20 12h1" strokeOpacity="0.7" />
+                <path d="M15.5 8.2c-1.2-1-2.6-1.4-3.9-1-2 .6-2.4 2.6-.7 3.4 1.3.6 3 .6 3.9 1.7 1 1.2.2 3.1-1.7 3.4-1.4.2-2.8-.2-3.9-1" />
+              </svg>
+              <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 bg-amber-400 text-slate-950 text-[8px] font-extrabold px-1 rounded-full leading-tight">
+                2.0
+              </span>
+            </span>
+
+            <span className="flex flex-col">
+              <span className="text-sm font-bold text-white flex items-center gap-1">
+                Ask Saarthi 2.0 <span aria-hidden="true">✨</span>
+              </span>
+              <span className="text-[11px] font-medium text-teal-300 leading-tight">AI Project Advisor</span>
+            </span>
           </button>
         </div>
       </aside>
@@ -172,7 +203,7 @@ export default function FloatingActions() {
       {/* 3. Saarthi 2.0 AI Assistant Widget                            */}
       {/* ============================================================ */}
       {isChatOpen && (
-        <div className="fixed bottom-24 right-6 z-50 w-[calc(100vw-3rem)] max-w-sm sm:w-96 bg-white dark:bg-[#07172C] rounded-3xl shadow-2xl border border-gray-100 dark:border-white/10 overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200 flex flex-col max-h-[80vh]">
+        <div className="fixed bottom-28 right-5 z-50 w-[calc(100vw-3rem)] max-w-sm sm:w-96 bg-white dark:bg-[#07172C] rounded-3xl shadow-2xl border border-gray-100 dark:border-white/10 overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200 flex flex-col max-h-[80vh]">
           {/* Header */}
           <div className="p-4 pb-3 flex items-center justify-between text-white shrink-0" style={{ background: '#0D9488' }}>
             <div className="flex items-center gap-2.5 min-w-0">
