@@ -55,30 +55,30 @@ export default function ReferEarnModal() {
           </div>
 
           <div className="space-y-2.5">
-            <div className="flex items-start gap-3 p-3 rounded-xl bg-gray-50 border border-gray-100">
+            <div className="flex items-start gap-3 p-3 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-white/10">
               <div className="w-6 h-6 rounded-full bg-[#0E9E83] text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
                 1
               </div>
-              <p className="text-xs text-gray-600">
-                <strong className="text-gray-900">Share your link</strong> with students, researchers, or developers.
+              <p className="text-xs text-gray-600 dark:text-gray-300">
+                <strong className="text-gray-900 dark:text-white">Share your link</strong> with students, researchers, or developers.
               </p>
             </div>
 
-            <div className="flex items-start gap-3 p-3 rounded-xl bg-gray-50 border border-gray-100">
+            <div className="flex items-start gap-3 p-3 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-white/10">
               <div className="w-6 h-6 rounded-full bg-[#0E9E83] text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
                 2
               </div>
-              <p className="text-xs text-gray-600">
-                They get an immediate <strong className="text-gray-900">flat 20% discount</strong> on their first purchase or custom project.
+              <p className="text-xs text-gray-600 dark:text-gray-300">
+                They get an immediate <strong className="text-gray-900 dark:text-white">flat 20% discount</strong> on their first purchase or custom project.
               </p>
             </div>
 
-            <div className="flex items-start gap-3 p-3 rounded-xl bg-gray-50 border border-gray-100">
+            <div className="flex items-start gap-3 p-3 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-white/10">
               <div className="w-6 h-6 rounded-full bg-[#D9A62E] text-black flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
                 3
               </div>
-              <p className="text-xs text-gray-600">
-                You receive <strong className="text-gray-900">₹500 instant wallet credit</strong> deposited into your KS Hub balance!
+              <p className="text-xs text-gray-600 dark:text-gray-300">
+                You receive <strong className="text-gray-900 dark:text-white">₹500 instant wallet credit</strong> deposited into your KS Hub balance!
               </p>
             </div>
           </div>

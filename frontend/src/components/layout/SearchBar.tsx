@@ -90,7 +90,7 @@ export default function SearchBar({ compact = false }: SearchBarProps) {
               : 'border-[#CBD5E1] bg-white dark:bg-slate-800 dark:border-slate-600 hover:border-slate-300'
           }`}
         >
-          <div className={`pl-3 pr-1 ${focused ? 'text-teal-600' : 'text-[#64748B]'}`}>
+          <div className={`pl-3 pr-1 ${focused ? 'text-teal-600 dark:text-teal-400' : 'text-[#64748B] dark:text-slate-400'}`}>
             <Search size={14} />
           </div>
 
@@ -105,7 +105,7 @@ export default function SearchBar({ compact = false }: SearchBarProps) {
             }}
             onBlur={() => setFocused(false)}
             placeholder={placeholders[placeholderIndex]}
-            className="flex-1 min-w-0 pr-2 py-1 text-xs text-[#0F172A] bg-transparent outline-none placeholder:text-[#64748B]"
+            className="flex-1 min-w-0 pr-2 py-1 text-xs text-[#0F172A] dark:text-white bg-transparent outline-none placeholder:text-[#64748B] dark:placeholder:text-slate-400"
             aria-label="Search resources"
           />
 
@@ -223,25 +223,25 @@ export default function SearchBar({ compact = false }: SearchBarProps) {
                 key={item.id}
                 href={`/project/${item.slug}`}
                 onClick={() => setShowSuggestions(false)}
-                className="flex items-center justify-between px-4 py-2.5 hover:bg-gray-50 transition-colors group"
+                className="flex items-center justify-between px-4 py-2.5 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors group"
               >
                 <div className="flex-1 pr-3">
-                  <p className="text-sm font-medium text-gray-800 group-hover:text-[#0E9E83] transition-colors line-clamp-1">
+                  <p className="text-sm font-medium text-gray-800 dark:text-gray-200 group-hover:text-[#0E9E83] dark:group-hover:text-[#00E5FF] transition-colors line-clamp-1">
                     {item.title}
                   </p>
-                  <span className="text-xs text-gray-400">
+                  <span className="text-xs text-gray-400 dark:text-gray-500">
                     in {item.category?.name || 'General'}
                   </span>
                 </div>
                 <div className="text-right">
-                  <span className="text-sm font-bold text-gray-900">
+                  <span className="text-sm font-bold text-gray-900 dark:text-white">
                     {item.price === 0 ? 'FREE' : `₹${item.price}`}
                   </span>
                 </div>
               </Link>
             ))}
           </div>
-          <div className="p-2 bg-gray-50 border-t border-gray-100 text-center">
+          <div className="p-2 bg-gray-50 dark:bg-white/5 border-t border-gray-100 dark:border-white/10 text-center">
             <button
               onClick={handleSearch}
               className="text-xs font-semibold hover:underline"

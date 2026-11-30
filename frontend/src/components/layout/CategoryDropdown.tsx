@@ -98,7 +98,7 @@ export default function CategoryDropdown({ variant = 'dark', label = 'Categories
                   }}
                   className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-gray-50 dark:hover:bg-white/10 transition-colors group"
                 >
-                  <div className="p-2 rounded-lg bg-teal-50 text-teal-600 mt-0.5 shrink-0 transition-transform group-hover:scale-105">
+                  <div className="p-2 rounded-lg bg-teal-50 dark:bg-teal-500/10 text-teal-600 dark:text-teal-400 mt-0.5 shrink-0 transition-transform group-hover:scale-105">
                     <cat.icon size={15} />
                   </div>
                   <div>

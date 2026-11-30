@@ -19,6 +19,7 @@ import { useAuth } from '@/context/AuthContext';
 import { useCountry } from '@/context/CountryContext';
 import { openRazorpayCheckout } from '@/lib/razorpay';
 import { getProjectThumbnail } from '@/lib/thumbnails';
+import PageBackHeader from '@/components/layout/PageBackHeader';
 
 const TRENDING = [
   { id: 't1', slug: 'deep-learning-lung-cancer-detection', title: 'Deep Learning CT Scan Thesis', price: 1499, category: { name: 'Academic' } },
@@ -187,7 +188,7 @@ export default function CartPage() {
 
           <div className="card-elevated p-6 text-left mb-8 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-200/80 dark:border-white/10 pb-3">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">Purchased Deliverables</h4>
+              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-300">Purchased Deliverables</h4>
               <span className="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-amber-100/70 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300">
                 🛡️ Protected in Escrow
               </span>
@@ -196,18 +197,18 @@ export default function CartPage() {
               <div key={item.id} className="flex justify-between items-center py-2 border-b border-slate-200/80 dark:border-white/10 last:border-0">
                 <div>
                   <span className="text-sm font-semibold text-slate-800 dark:text-slate-200 block">{item.project?.title || 'Digital Project Deliverable'}</span>
-                  <span className="text-[10px] text-slate-400">Lifetime Verified License</span>
+                  <span className="text-[10px] text-slate-400 dark:text-slate-400">Lifetime Verified License</span>
                 </div>
                 <span className="text-sm font-bold text-slate-900 dark:text-white tabular-nums">{formatPrice(item.price)}</span>
               </div>
             ))}
-            <div className="mt-4 pt-4 border-t border-slate-200/80 dark:border-white/10 flex justify-between font-extrabold text-base">
+            <div className="mt-4 pt-4 border-t border-slate-200/80 dark:border-white/10 flex justify-between font-extrabold text-base text-slate-900 dark:text-white">
               <span>Total Paid ({selectedCurrency.code})</span>
               <span className="text-emerald-600 dark:text-emerald-300 tabular-nums">{formatPrice(orderComplete.totalAmount)}</span>
             </div>
             <div className="p-3 bg-teal-50 dark:bg-teal-500/10 rounded-xl border border-teal-200/70 dark:border-teal-500/20 text-[11px] text-teal-800 dark:text-teal-200 flex items-start gap-2">
               <ShieldCheck size={16} className="text-teal-600 dark:text-teal-400 shrink-0 mt-0.5" />
-              <span>Your funds remain held safely in escrow until you download and test the files in your dashboard.</span>
+              <span className="text-slate-600 dark:text-slate-300">Your funds remain held safely in escrow until you download and test the files in your dashboard.</span>
             </div>
           </div>
 
@@ -226,6 +227,7 @@ export default function CartPage() {
 
   return (
     <div className="container-page section-space">
+      <PageBackHeader title="Shopping Cart" />
       <div className="mb-8 animate-fade-up">
         <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Shopping Cart</h1>
         <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Review your selected digital knowledge assets and checkout securely</p>
@@ -258,15 +260,15 @@ export default function CartPage() {
           </div>
 
           <div>
-            <h4 className="text-sm font-bold uppercase tracking-wider text-slate-400 mb-4 flex items-center gap-1.5">
-              <Sparkles size={14} className="text-amber-500" /> Trending Assets
+            <h4 className="text-sm font-bold uppercase tracking-wider text-slate-400 dark:text-slate-300 mb-4 flex items-center gap-1.5">
+              <Sparkles size={14} className="text-amber-500 dark:text-amber-400" /> Trending Assets
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {TRENDING.map((item) => {
                 const thumb = getProjectThumbnail(item);
                 return (
                   <Link key={item.id} href={`/project/${item.slug}`} className="card-elevated p-3 flex items-center gap-3 group">
-                    <div className="relative w-16 h-12 rounded-lg overflow-hidden shrink-0 bg-slate-100">
+                    <div className="relative w-16 h-12 rounded-lg overflow-hidden shrink-0 bg-slate-100 dark:bg-slate-800/80">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={thumb.imageUrl} alt={item.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                     </div>
@@ -288,14 +290,14 @@ export default function CartPage() {
               const thumb = getProjectThumbnail(item);
               return (
                 <div key={item.id} className="card-elevated p-4 sm:p-5 flex gap-4 items-start group">
-                  <Link href={`/project/${item.slug}`} className="relative w-24 h-16 rounded-xl overflow-hidden shrink-0 bg-slate-100">
+                  <Link href={`/project/${item.slug}`} className="relative w-24 h-16 rounded-xl overflow-hidden shrink-0 bg-slate-100 dark:bg-slate-800/80">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={thumb.imageUrl} alt={item.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                     <span className="absolute bottom-1 left-1 text-[8px] font-bold uppercase px-1.5 py-0.5 rounded bg-teal-600/90 text-white backdrop-blur-sm">{thumb.fileBadge}</span>
                   </Link>
 
                   <div className="flex-1 min-w-0">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">{item.category?.name || 'Digital Resource'}</span>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-300">{item.category?.name || 'Digital Resource'}</span>
                     <Link href={`/project/${item.slug}`}>
                       <h3 className="text-base font-bold text-slate-900 dark:text-white group-hover:text-teal-600 dark:group-hover:text-teal-300 transition-colors leading-snug line-clamp-2">{item.title}</h3>
                     </Link>
@@ -310,10 +312,10 @@ export default function CartPage() {
                   <div className="flex flex-col items-end gap-2 self-center">
                     <span className="text-lg font-extrabold text-slate-900 dark:text-white tabular-nums">{formatPrice(item.price)}</span>
                     <div className="flex items-center gap-1">
-                      <button className="p-2 text-slate-400 hover:text-rose-500 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-500/10 transition-colors" title="Save for later">
+                      <button className="p-2 text-slate-400 dark:text-slate-300 hover:text-rose-500 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-500/10 transition-colors" title="Save for later">
                         <Heart size={16} />
                       </button>
-                      <button onClick={() => handleRemove(item.id)} className="p-2 text-slate-400 hover:text-red-500 rounded-lg hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors" title="Remove item">
+                      <button onClick={() => handleRemove(item.id)} className="p-2 text-slate-400 dark:text-slate-300 hover:text-red-500 rounded-lg hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors" title="Remove item">
                         <Trash2 size={16} />
                       </button>
                     </div>
@@ -325,7 +327,7 @@ export default function CartPage() {
 
           {/* Sticky Summary */}
           <div className="lg:col-span-1">
-            <div className="lg:sticky lg:top-24 rounded-3xl bg-white/90 dark:bg-slate-900/75 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 shadow-[0_8px_30px_rgb(15,23,42,0.06)] space-y-6">
+              <div className="lg:sticky lg:top-24 rounded-3xl bg-white/90 dark:bg-slate-900/75 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 shadow-[0_8px_30px_rgb(15,23,42,0.06)] dark:shadow-xl space-y-6">
               <h3 className="text-lg font-bold text-slate-900 dark:text-white">Order Summary</h3>
 
               <div className="space-y-3 text-xs text-slate-600 dark:text-slate-300">
@@ -358,7 +360,7 @@ export default function CartPage() {
                       placeholder="Coupon (e.g. KARYA20)"
                       value={couponCode}
                       onChange={(e) => setCouponCode(e.target.value)}
-                      className="w-full pl-8 pr-3 py-2 text-xs border border-slate-200 dark:border-slate-700 bg-white dark:bg-white/5 rounded-xl uppercase tracking-wider outline-none focus:border-teal-500 focus-ring"
+                      className="w-full pl-8 pr-3 py-2 text-xs text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 bg-white dark:bg-white/5 rounded-xl uppercase tracking-wider outline-none focus:border-teal-500 focus-ring"
                     />
                   </div>
                   <button type="submit" className="px-4 py-2 rounded-xl text-xs font-bold text-white shadow-sm shrink-0 bg-teal-600 hover:bg-teal-500 transition-colors">
@@ -383,10 +385,10 @@ export default function CartPage() {
                   <ShieldCheck size={15} className="text-teal-600 dark:text-teal-400" />
                   <span>100% Secure &amp; Escrow Protected Payment</span>
                 </div>
-                <p className="leading-relaxed">Supports UPI (Google Pay, PhonePe, Paytm, QR), Credit/Debit Cards, NetBanking, and Wallets.</p>
+                <p className="text-slate-600 dark:text-slate-300 leading-relaxed">Supports UPI (Google Pay, PhonePe, Paytm, QR), Credit/Debit Cards, NetBanking, and Wallets.</p>
                 <div className="flex items-center gap-1">
                   <Lock size={12} />
-                  <span>256-bit bank-grade TLS encryption</span>
+                  <span className="text-slate-600 dark:text-slate-300">256-bit bank-grade TLS encryption</span>
                 </div>
               </div>
             </div>

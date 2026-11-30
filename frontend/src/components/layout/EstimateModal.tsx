@@ -68,7 +68,7 @@ export default function EstimateModal({ isOpen, onClose }: EstimateModalProps) {
         <div className="p-6 space-y-4">
           {/* Project Type */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-1.5">
               Resource Category:
             </label>
             <div className="grid grid-cols-3 gap-2">
@@ -86,8 +86,8 @@ export default function EstimateModal({ isOpen, onClose }: EstimateModalProps) {
                   onClick={() => setProjectType(opt.id)}
                   className={`py-2 px-2 rounded-xl text-xs font-bold border transition-all text-center ${
                     projectType === opt.id
-                      ? 'border-[#0E9E83] bg-teal-50 text-[#0E9E83] shadow-sm'
-                      : 'border-gray-200 text-gray-600 hover:bg-gray-50'
+                      ? 'border-[#0E9E83] bg-teal-50 dark:bg-teal-500/10 text-[#0E9E83] dark:text-teal-400 shadow-sm'
+                      : 'border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5'
                   }`}
                 >
                   {opt.label}
@@ -98,7 +98,7 @@ export default function EstimateModal({ isOpen, onClose }: EstimateModalProps) {
 
           {/* Delivery Timeline */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-1.5">
               Turnaround Speed:
             </label>
             <div className="grid grid-cols-3 gap-2">
@@ -113,8 +113,8 @@ export default function EstimateModal({ isOpen, onClose }: EstimateModalProps) {
                   onClick={() => setUrgency(opt.id)}
                   className={`py-2 px-2 rounded-xl text-[11px] font-bold border transition-all text-center ${
                     urgency === opt.id
-                      ? 'border-[#D9A62E] bg-amber-50 text-amber-900 shadow-sm'
-                      : 'border-gray-200 text-gray-600 hover:bg-gray-50'
+                      ? 'border-[#D9A62E] bg-amber-50 dark:bg-amber-500/10 text-amber-900 dark:text-amber-300 shadow-sm'
+                      : 'border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5'
                   }`}
                 >
                   {opt.label}
@@ -125,7 +125,7 @@ export default function EstimateModal({ isOpen, onClose }: EstimateModalProps) {
 
           {/* Scale Slider */}
           <div>
-            <div className="flex justify-between items-center text-xs font-bold text-gray-700 mb-1">
+            <div className="flex justify-between items-center text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">
               <span>Scope / Complexity Scale:</span>
               <span className="text-[#0E9E83] font-mono">{pagesOrModules} units</span>
             </div>

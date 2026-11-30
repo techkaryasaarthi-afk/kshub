@@ -17,6 +17,8 @@ import {
   ArrowRight,
   Zap,
   Search,
+  User,
+  LogIn,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { useTheme } from '@/context/ThemeContext';
@@ -43,6 +45,8 @@ function HeaderContent() {
   const [estimateOpen, setEstimateOpen] = useState(false);
   const [isDiscountClaimed, setIsDiscountClaimed] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
+  const [signInPressed, setSignInPressed] = useState(false);
+  const [requestResourcePressed, setRequestResourcePressed] = useState(false);
 
   useEffect(() => {
     const readCart = () => {
@@ -83,35 +87,46 @@ function HeaderContent() {
   };
 
   const navLinks = [
-    { href: '/', label: 'Home' },
-    { href: '/how-it-works', label: 'How It Works' },
-    { href: '/about', label: 'About Us' },
+    { href: '/', label: t('nav.home', 'Home') },
+    { href: '/how-it-works', label: t('nav.how_it_works', 'How It Works') },
+    { href: '/about', label: t('nav.about', 'About Us') },
   ];
 
   const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
+
+  const handleSignInMouseDown = () => setSignInPressed(true);
+  const handleSignInMouseUp = () => setSignInPressed(false);
+  const handleSignInMouseLeave = () => setSignInPressed(false);
+
+  const handleRequestResourceMouseDown = () => setRequestResourcePressed(true);
+  const handleRequestResourceMouseUp = () => setRequestResourcePressed(false);
+  const handleRequestResourceMouseLeave = () => setRequestResourcePressed(false);
+
+  const isSignInActive = pathname === '/login' || pathname === '/signup';
+  const isRequestResourceActive = pathname === '/estimate' || estimateOpen;
 
   return (
     <>
       {/* ============================================================ */}
       {/* TIER 1: Slim Announcement & Utility Bar (36px)               */}
       {/* ============================================================ */}
-      <div className="bg-[#0F172A] text-slate-100 border-b border-slate-200/60">
+      <div className="bg-teal-50/80 text-teal-800 border-b border-teal-200/60 dark:bg-slate-900/90 dark:text-teal-300 dark:border-slate-800">
         <div className="max-w-7xl mx-auto h-9 px-3 sm:px-6 flex items-center justify-between gap-3 text-[11px] sm:text-xs">
           {/* Left: Refer & Earn */}
           <button
             onClick={() => setIsReferModalOpen(true)}
-            className="group flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 hover:bg-emerald-500/15 border border-white/10 hover:border-emerald-400/50 text-emerald-300 hover:text-emerald-200 font-bold tracking-wide transition-all whitespace-nowrap"
+            className="group flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/70 hover:bg-emerald-500/10 border border-emerald-200 hover:border-emerald-400/60 text-emerald-700 hover:text-emerald-800 dark:bg-white/5 dark:hover:bg-emerald-500/15 dark:border-white/10 dark:hover:border-emerald-400/50 dark:text-emerald-300 dark:hover:text-emerald-200 font-bold tracking-wide transition-all whitespace-nowrap"
           >
-            <Gift size={13} className="text-emerald-400 group-hover:rotate-12 transition-transform" />
-            <span className="uppercase text-[10px] sm:text-[11px] font-black">Refer &amp; Earn Program</span>
+            <Gift size={13} className="text-emerald-600 dark:text-emerald-400 group-hover:rotate-12 transition-transform" />
+            <span className="uppercase text-[10px] sm:text-[11px] font-black">Refer & Earn Program</span>
             <ArrowRight size={12} className="transition-transform group-hover:translate-x-0.5" />
           </button>
 
           {/* Center: Promo ticker */}
           <div className="hidden md:flex items-center gap-2.5 min-w-0">
             <span className="w-2 h-2 rounded-full bg-[#F59E0B] animate-pulse shrink-0" />
-            <span className="text-slate-300 truncate">
-              Festive Offer: <strong className="text-[#FBBF24] font-black">Flat 20% OFF</strong> on Premium Research Papers, Codebases &amp; Templates
+            <span className="text-slate-600 dark:text-slate-300 truncate">
+              Festive Offer: <strong className="text-amber-600 dark:text-[#FBBF24] font-black">Flat 20% OFF</strong> on Premium Research Papers, Codebases & Templates
             </span>
             <button
               onClick={handleClaimOffer}
@@ -124,13 +139,13 @@ function HeaderContent() {
           {/* Right: Global selector */}
           <button
             onClick={() => setIsCountryModalOpen(true)}
-            className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-emerald-400/50 text-slate-100 font-medium transition-all whitespace-nowrap"
+            className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/70 hover:bg-white border border-slate-200 hover:border-emerald-400/60 text-slate-700 dark:bg-white/5 dark:hover:bg-white/10 dark:border-white/10 dark:hover:border-emerald-400/50 dark:text-slate-100 font-medium transition-all whitespace-nowrap"
             aria-label="Select country and currency"
           >
-            <Globe size={13} className="text-emerald-400" />
+            <Globe size={13} className="text-emerald-600 dark:text-emerald-400" />
             <span className="font-bold">{selectedCountry.code} {selectedCountry.name}</span>
-            <span className="text-[#FBBF24] font-mono font-bold">({selectedCurrency.symbol} {selectedCurrency.code})</span>
-            <span className="hidden lg:inline text-emerald-300 text-[10px] font-semibold">• 195 Countries</span>
+            <span className="text-amber-600 dark:text-[#FBBF24] font-mono font-bold">({selectedCurrency.symbol} {selectedCurrency.code})</span>
+            <span className="hidden lg:inline text-emerald-600 dark:text-emerald-300 text-[10px] font-semibold">• 195 Countries</span>
             <ChevronDown size={12} />
           </button>
         </div>
@@ -147,9 +162,7 @@ function HeaderContent() {
       {/* TIER 2: Sticky Glassmorphic Main Navbar (72px)               */}
       {/* ============================================================ */}
       <header
-        className={`sticky top-0 z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-slate-200/60 dark:border-slate-700/60 transition-shadow duration-200 ${
-          scrolled ? 'shadow-md' : 'shadow-sm'
-        }`}
+        className={`sticky top-0 z-50 backdrop-blur-xl bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/70 dark:border-slate-800/80 shadow-sm transition-all duration-300 ${scrolled ? 'shadow-md' : ''}`}
       >
         <div className="max-w-7xl mx-auto h-[72px] px-3 sm:px-6 flex items-center justify-between gap-2 lg:gap-4">
           {/* Left: Brand */}
@@ -166,16 +179,19 @@ function HeaderContent() {
           {/* Center-Left: Nav links */}
           <nav className="hidden lg:flex items-center gap-1 shrink-0">
             {navLinks.map(l => (
-              <div key={l.href} className="flex items-center">
+              <div key={l.href} className="flex items-center relative">
                 <Link
                   href={l.href}
-                  className={`px-3.5 py-2 rounded-full text-sm font-medium transition-colors ${
+                  className={`relative px-3.5 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
                     isActive(l.href)
-                      ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 font-semibold'
-                      : 'text-slate-600 dark:text-slate-300 hover:text-emerald-700 hover:bg-slate-100/80 dark:hover:bg-white/5'
+                      ? 'bg-teal-500/12 text-teal-700 dark:text-teal-300 font-semibold border border-teal-500/25 shadow-sm shadow-teal-500/10'
+                      : 'text-slate-600 dark:text-slate-300 hover:text-teal-700 hover:bg-slate-100/80 dark:hover:bg-white/5 hover:border-transparent'
                   }`}
                 >
                   {l.label}
+                  {isActive(l.href) && (
+                    <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-teal-500 animate-pulse-glow" aria-hidden="true" />
+                  )}
                 </Link>
                 {l.href === '/' && <CategoryDropdown variant="light" label="Categories" />}
               </div>
@@ -221,7 +237,7 @@ function HeaderContent() {
             >
               <ShoppingBag size={18} />
               {itemCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-[16px] px-1 rounded-full bg-emerald-600 text-white text-[9px] font-black flex items-center justify-center ring-2 ring-white dark:ring-slate-900">
+                <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-[16px] px-1 rounded-full bg-emerald-600 text-white text-[9px] font-black flex items-center justify-center ring-2 ring-white dark:ring-slate-900 animate-in zoom-in-95 duration-150">
                   {itemCount > 9 ? '9+' : itemCount}
                 </span>
               )}
@@ -231,13 +247,43 @@ function HeaderContent() {
               <ProfileDropdown variant="light" />
             </div>
 
+            {/* Request Resource Button - Dynamic gradient with hover/active states */}
             <button
+              type="button"
               onClick={() => setEstimateOpen(true)}
-              className="ml-1 hidden sm:flex items-center gap-1.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-semibold text-xs sm:text-sm rounded-full px-4 lg:px-5 py-2.5 shadow-md shadow-emerald-600/20 hover:shadow-lg hover:shadow-emerald-600/30 transition-all duration-200 whitespace-nowrap"
+              onMouseDown={handleRequestResourceMouseDown}
+              onMouseUp={handleRequestResourceMouseUp}
+              onMouseLeave={handleRequestResourceMouseLeave}
+              className={`ml-1 hidden sm:flex items-center gap-1.5 font-semibold text-xs sm:text-sm rounded-full px-4 lg:px-5 py-2.5 shadow-md transition-all duration-200 whitespace-nowrap relative overflow-hidden ${
+                isRequestResourceActive || requestResourcePressed
+                  ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-bold shadow-amber-500/30 scale-[0.98]'
+                  : 'bg-gradient-to-r from-teal-600 via-emerald-600 to-teal-500 text-white shadow-teal-500/20 hover:from-emerald-500 hover:via-teal-500 hover:to-emerald-500 hover:shadow-lg hover:shadow-emerald-500/30'
+              }`}
             >
-              <Zap size={15} className="fill-white" />
+              <Zap size={15} className="fill-current" />
               <span className="whitespace-nowrap">{t('nav.estimate', 'Request Resource')}</span>
+              {(isRequestResourceActive || requestResourcePressed) && (
+                <span className="absolute inset-0 bg-gradient-to-r from-amber-400 to-orange-400 opacity-30 animate-pulse" aria-hidden="true" />
+              )}
             </button>
+
+            {/* Sign In Button - Click/active state color transformation */}
+            {!user && (
+              <Link
+                href="/login"
+                className={`hidden sm:flex items-center gap-1.5 px-4 lg:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 whitespace-nowrap border-2 ${
+                  isSignInActive || signInPressed
+                    ? 'bg-gradient-to-r from-teal-600 to-emerald-600 text-white border-transparent shadow-md shadow-teal-500/25 scale-[0.98]'
+                    : 'bg-transparent text-teal-700 dark:text-teal-300 border-teal-500/30 hover:bg-teal-500/12 hover:border-teal-500 hover:text-teal-600 dark:hover:text-teal-300'
+                }`}
+                onMouseDown={handleSignInMouseDown}
+                onMouseUp={handleSignInMouseUp}
+                onMouseLeave={handleSignInMouseLeave}
+              >
+                <LogIn size={14} className="fill-current" />
+                <span>{t('nav.sign_in', 'Sign In')}</span>
+              </Link>
+            )}
 
             <button
               type="button"
@@ -283,7 +329,7 @@ function HeaderContent() {
                     onClick={() => setMobileOpen(false)}
                     className={`px-3 py-2.5 rounded-xl text-sm font-medium ${
                       isActive(l.href)
-                        ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300'
+                        ? 'bg-teal-500/12 text-teal-700 dark:text-teal-300 font-semibold border border-teal-500/25'
                         : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5'
                     }`}
                   >
@@ -334,7 +380,7 @@ function HeaderContent() {
                       <Link
                         href="/categories"
                         onClick={() => setMobileOpen(false)}
-                        className="px-3 py-2 rounded-lg text-sm font-semibold text-emerald-600 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-500/10"
+                        className="px-3 py-2 rounded-lg text-sm font-semibold text-teal-600 dark:text-teal-300 hover:bg-teal-50 dark:hover:bg-teal-500/10"
                       >
                         View All Categories &rarr;
                       </Link>
@@ -352,7 +398,7 @@ function HeaderContent() {
               <div className="grid grid-cols-1 gap-2 pt-2">
                 <button
                   onClick={() => { setMobileOpen(false); setEstimateOpen(true); }}
-                  className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-full text-white font-bold text-sm bg-gradient-to-r from-emerald-600 to-teal-600"
+                  className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-full text-white font-bold text-sm bg-gradient-to-r from-teal-600 to-teal-500 active:from-amber-500 active:to-orange-500 active:text-slate-950 active:scale-[0.98] transition-all"
                 >
                   <Zap size={15} className="fill-white" />
                   <span>Request Resource</span>
@@ -361,8 +407,9 @@ function HeaderContent() {
                   <Link
                     href="/login"
                     onClick={() => setMobileOpen(false)}
-                    className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-full bg-white border border-slate-300 text-slate-900 font-bold text-sm"
+                    className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-full bg-white border border-slate-300 text-slate-900 dark:bg-white/10 dark:border-white/15 dark:text-slate-100 font-bold text-sm active:bg-teal-600 active:border-teal-600 active:text-white active:scale-[0.98] transition-all"
                   >
+                    <LogIn size={14} className="fill-current" />
                     Sign In
                   </Link>
                 )}

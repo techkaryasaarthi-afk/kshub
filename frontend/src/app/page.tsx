@@ -19,10 +19,12 @@ import {
   Terminal,
   Cpu,
   Globe,
+  Lock,
 } from 'lucide-react';
 import { ApiService } from '../services/api.service';
 import ProjectCard from '@/components/project/ProjectCard';
 import { useLanguage } from '@/context/LanguageContext';
+import AnimatedHeroBackdrop from '@/components/ui/AnimatedHeroBackdrop';
 
 const initialCategories = [
   { id: '1', name: 'Academic', slug: 'academic', description: 'Theses, college coursework, assignments, and curriculum resources', icon: 'BookOpen', count: 1 },
@@ -126,8 +128,9 @@ export default function HomePage() {
       {/* ============================================================ */}
       {/* 1. Hero Section: 2-Column with 3D/Visual Graphic Showcase   */}
       {/* ============================================================ */}
-      <section className="relative overflow-hidden py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-slate-50 via-white to-slate-50/50 dark:from-[#081E37] dark:via-[#0B2545] dark:to-[#081E37] border-b border-gray-100 dark:border-white/5 transition-colors">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+      <section className="relative overflow-hidden py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8">
+        <AnimatedHeroBackdrop variant="default" className="absolute inset-0 -z-10" />
+        <div className="relative max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           
           {/* Left Column: Brand Endorsement & Value Proposition (Span 7) */}
           <div className="lg:col-span-7 text-left space-y-6">
@@ -141,14 +144,14 @@ export default function HomePage() {
             {/* Main Headline */}
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#0B2545] dark:text-white tracking-tight leading-[1.12]">
               {t('hero.title_part1', 'Discover, Build & Monetize')}{' '}
-              <span className="text-[#0E9E83] dark:bg-gradient-to-r dark:from-[#14F195] dark:via-[#00E5FF] dark:to-[#00DF81] dark:bg-clip-text dark:text-transparent">
+              <span className="animate-gradient-x bg-gradient-to-r from-teal-600 via-emerald-500 to-amber-500 bg-clip-text text-transparent">
                 {t('hero.title_highlight', 'Digital Knowledge')}
               </span>{' '}
               on <span className="text-[#D9A62E]">KS Hub</span>
             </h1>
 
             {/* Subtitle */}
-            <p className="text-sm sm:text-base lg:text-lg text-gray-600 dark:text-gray-300 leading-relaxed max-w-xl">
+            <p className="text-sm sm:text-base lg:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
               {t(
                 'hero.subtitle',
                 'The premier knowledge marketplace created by Karya Saarthi for university thesis research, production-ready code repositories, peer-reviewed scientific papers, and professional design systems.'
@@ -184,6 +187,22 @@ export default function HomePage() {
               </span>
               <span className="flex items-center gap-1.5">
                 <ShieldCheck size={16} className="text-[#0E9E83] dark:text-[#00E5FF]" /> KYC Verified Creators
+              </span>
+            </div>
+
+            {/* Floating Glass Stat Pills */}
+            <div className="pt-4 flex flex-wrap items-center gap-3">
+              <span className="animate-float-gentle inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-slate-200/70 dark:border-slate-700/70 shadow-sm text-slate-700 dark:text-slate-200">
+                <Globe size={12} className="text-teal-600 dark:text-teal-400" />
+                195+ Countries
+              </span>
+              <span className="animate-float-gentle inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-slate-200/70 dark:border-slate-700/70 shadow-sm text-slate-700 dark:text-slate-200">
+                <ShieldCheck size={12} className="text-emerald-600 dark:text-emerald-400" />
+                100% KYC Verified
+              </span>
+              <span className="animate-float-gentle inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-slate-200/70 dark:border-slate-700/70 shadow-sm text-slate-700 dark:text-slate-200">
+                <Lock size={12} className="text-amber-600 dark:text-amber-400" />
+                Escrow Protected
               </span>
             </div>
           </div>
@@ -302,10 +321,10 @@ export default function HomePage() {
               {t('cat.subtitle', 'Explore specialized academic research, production software, and verified creative resources')}
             </p>
           </div>
-          <Link
-            href="/categories"
-            className="text-sm font-bold flex items-center gap-1 text-[#0E9E83] hover:underline"
-          >
+<Link
+              href="/categories"
+              className="text-sm font-bold flex items-center gap-1 text-[#0E9E83] dark:text-teal-400 hover:underline"
+            >
             <span>{t('cat.browse', 'View all categories')}</span>
             <ArrowRight size={14} />
           </Link>
@@ -318,7 +337,7 @@ export default function HomePage() {
               <Link
                 key={cat.id || cat.slug}
                 href={`/category/${cat.slug}`}
-                className="card-elevated p-5 group text-left h-full flex flex-col justify-between"
+                className="group bg-white dark:bg-slate-900/85 dark:backdrop-blur-xl rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 text-left h-full flex flex-col justify-between shadow-[0_10px_30px_-10px_rgba(15,23,42,0.08)] dark:shadow-xl hover:border-teal-500/60 hover:shadow-xl hover:shadow-teal-500/15 hover:-translate-y-2 transition-all duration-300"
               >
                 <div
                   className="w-11 h-11 rounded-xl flex items-center justify-center mb-4 transition-colors"
@@ -344,7 +363,7 @@ export default function HomePage() {
       {/* ============================================================ */}
       {/* 3. Trending Digital Resources (Professional Marketplace Grid) */}
       {/* ============================================================ */}
-      <section className="py-14 sm:py-16 px-4 bg-gray-50 dark:bg-[#061528] w-full border-t border-gray-100 dark:border-white/5 transition-colors">
+      <section className="py-14 sm:py-16 px-4 bg-slate-50/60 dark:bg-[#061528]/60 bg-grid-animated w-full border-t border-gray-100 dark:border-white/5 transition-colors">
         <div className="max-w-screen-xl mx-auto">
           <div className="flex flex-col sm:flex-row justify-between sm:items-end gap-4 mb-8">
             <div>
@@ -370,7 +389,7 @@ export default function HomePage() {
           </div>
 
           {/* Cards Grid with Professional Thumbnail Images */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {trending.map((project: any) => (
               <ProjectCard key={project.id} project={project} />
             ))}

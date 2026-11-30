@@ -13,9 +13,13 @@ import {
   CheckCircle2,
   ShieldCheck,
   Sparkles,
+  Globe,
+  Lock,
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import ProjectCard from '@/components/project/ProjectCard';
+import PageBackHeader from '@/components/layout/PageBackHeader';
+import AnimatedHeroBackdrop from '@/components/ui/AnimatedHeroBackdrop';
 
 type Group = 'all' | 'cs' | 'fullstack' | 'academic' | 'business' | 'engineering' | 'design';
 
@@ -187,17 +191,38 @@ export default function CategoriesPage() {
 
   return (
     <div className="container-page section-space">
-      {/* Hero */}
-      <div className="text-center max-w-2xl mx-auto mb-10">
-        <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3 bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-700">
-          <Sparkles size={12} /> {t('cat.badge', 'Marketplace Taxonomy')}
-        </span>
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0F172A] dark:text-white tracking-tight mb-4">
-          {t('cat.title', 'Marketplace Categories')}
-        </h1>
-        <p className="text-sm sm:text-base text-slate-500 dark:text-slate-300">
-          {t('cat.subtitle', 'Explore specialized digital knowledge disciplines across computer science, business, engineering, and creative design.')}
-        </p>
+      <PageBackHeader title="Marketplace Categories" />
+      {/* Hero with Animated Backdrop */}
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-b from-slate-50 via-white to-slate-50/50 dark:from-[#081E37] dark:via-[#0B2545] dark:to-[#081E37] border-b border-gray-100 dark:border-white/5 transition-colors py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 mb-10">
+        <AnimatedHeroBackdrop variant="default" className="absolute inset-0 -z-10" />
+        <div className="relative max-w-2xl mx-auto text-center">
+          {/* Animated Pill Badge */}
+          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3 bg-teal-500/12 text-teal-700 dark:text-teal-300 border border-teal-500/25 shadow-sm animate-in fade-in zoom-in-95 duration-300">
+            <Sparkles size={12} /> {t('cat.badge', 'Marketplace Taxonomy')}
+          </div>
+          <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0F172A] dark:text-white tracking-tight mb-4">
+            {t('cat.title', 'Marketplace Categories')}
+          </h1>
+          <p className="text-sm sm:text-base text-slate-500 dark:text-slate-300">
+            {t('cat.subtitle', 'Explore specialized digital knowledge disciplines across computer science, business, engineering, and creative design.')}
+          </p>
+
+          {/* Floating Glass Stat Pills */}
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <span className="animate-float-gentle inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-slate-200/70 dark:border-slate-700/70 shadow-sm text-slate-700 dark:text-slate-200">
+              <Globe size={12} className="text-teal-600 dark:text-teal-400" />
+              6 Domains
+            </span>
+            <span className="animate-float-gentle inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-slate-200/70 dark:border-slate-700/70 shadow-sm text-slate-700 dark:text-slate-200">
+              <ShieldCheck size={12} className="text-emerald-600 dark:text-emerald-400" />
+              Verified Assets
+            </span>
+            <span className="animate-float-gentle inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-slate-200/70 dark:border-slate-700/70 shadow-sm text-slate-700 dark:text-slate-200">
+              <Lock size={12} className="text-amber-600 dark:text-amber-400" />
+              Secure Access
+            </span>
+          </div>
+        </div>
       </div>
 
       {/* Filter & Sort control bar */}

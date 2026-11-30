@@ -318,8 +318,8 @@ function DashboardContent() {
         >
           <User size={30} />
         </div>
-        <h2 className="text-2xl font-extrabold text-[#0B2545] mb-2">Access Your KS Hub Dashboard</h2>
-        <p className="text-xs text-gray-500 mb-6 leading-relaxed">
+        <h2 className="text-2xl font-extrabold text-[#0B2545] dark:text-white mb-2">Access Your KS Hub Dashboard</h2>
+        <p className="text-xs text-gray-500 dark:text-gray-400 mb-6 leading-relaxed">
           Log in to view purchased source files, check creator earnings, or manage your wallet.
         </p>
         <Link
@@ -336,10 +336,10 @@ function DashboardContent() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
       {/* Profile Header Bar */}
-      <div className="bg-white dark:bg-[#081E37] rounded-3xl border border-gray-100 dark:border-white/10 p-6 sm:p-8 shadow-sm mb-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div className="bg-white dark:bg-[#081E37] rounded-3xl border border-gray-100 dark:border-white/10 p-6 sm:p-8 shadow-sm dark:shadow-xl mb-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div className="flex items-center gap-4">
           <div
-            className="w-16 h-16 rounded-2xl flex items-center justify-center font-extrabold text-white text-xl shadow"
+            className="w-16 h-16 rounded-2xl flex items-center justify-center font-extrabold text-white text-xl shadow dark:shadow-xl"
             style={{ background: '#0D9488' }}
           >
             {user.name.slice(0, 2).toUpperCase()}

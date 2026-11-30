@@ -53,9 +53,9 @@ export default function WishlistPage() {
 
       {!isLoggedIn ? (
         <div className="bg-white dark:bg-[#07172C] rounded-3xl border border-gray-100 dark:border-white/10 p-12 text-center max-w-md mx-auto shadow-sm">
-          <Heart size={36} className="mx-auto text-gray-300 mb-3" />
+          <Heart size={36} className="mx-auto text-gray-300 dark:text-white mb-3" />
           <h3 className="text-lg font-bold text-gray-800 dark:text-white mb-2">Sign in to view your wishlist</h3>
-          <p className="text-xs text-gray-400 mb-6">Your saved items will sync across all your devices.</p>
+          <p className="text-xs text-gray-400 dark:text-gray-400 mb-6">Your saved items will sync across all your devices.</p>
           <Link
             href="/login?redirect=/wishlist"
             className="px-6 py-2.5 rounded-full text-xs font-bold text-white shadow"
@@ -72,9 +72,9 @@ export default function WishlistPage() {
         </div>
       ) : items.length === 0 ? (
         <div className="bg-white dark:bg-[#07172C] rounded-3xl border border-dashed border-gray-200 dark:border-white/15 p-16 text-center max-w-lg mx-auto">
-          <Heart size={40} className="mx-auto text-gray-300 mb-3" />
+          <Heart size={40} className="mx-auto text-gray-300 dark:text-white mb-3" />
           <h3 className="text-lg font-bold text-gray-800 dark:text-white">Your wishlist is empty</h3>
-          <p className="text-xs text-gray-400 mt-1 mb-6">Browse academic theses, software projects, and UI templates to save your favorites.</p>
+          <p className="text-xs text-gray-400 dark:text-gray-400 mt-1 mb-6">Browse academic theses, software projects, and UI templates to save your favorites.</p>
           <Link
             href="/explore"
             className="px-6 py-2.5 rounded-full text-xs font-bold text-white shadow inline-block"
@@ -90,7 +90,7 @@ export default function WishlistPage() {
               <ProjectCard project={project} />
               <button
                 onClick={() => handleRemove(project.id)}
-                className="absolute top-2 right-2 z-20 w-7 h-7 rounded-full bg-white/95 dark:bg-slate-800/90 border border-slate-200 text-slate-700 hover:bg-red-600 hover:text-white hover:border-red-600 flex items-center justify-center transition-colors shadow-sm"
+                className="absolute top-2 right-2 z-20 w-7 h-7 rounded-full bg-white/95 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-red-600 hover:text-white hover:border-red-600 flex items-center justify-center transition-colors shadow-sm"
                 title="Remove from wishlist"
               >
                 <Trash2 size={13} />

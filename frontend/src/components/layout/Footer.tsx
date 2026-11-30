@@ -39,7 +39,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="w-full bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-t border-slate-200/80 dark:border-slate-800 overflow-hidden">
+    <footer className="w-full bg-white dark:bg-slate-950/60 text-slate-700 dark:text-slate-300 border-t border-slate-200 dark:border-slate-800 overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-12 pb-8">
 
         {/* ============================================================ */}
@@ -359,7 +359,7 @@ export default function Footer() {
             <span className="text-[11px] font-bold text-amber-600 dark:text-amber-300 bg-amber-100/70 dark:bg-amber-400/10 px-2 py-0.5 rounded-full">
               195 Countries
             </span>
-            <ChevronDown size={12} className="text-slate-400" />
+            <ChevronDown size={12} className="text-slate-400 dark:text-slate-500" />
           </button>
         </div>
 

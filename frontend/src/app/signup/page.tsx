@@ -195,10 +195,10 @@ export default function SignupPage() {
 
   return (
     <div className="max-w-md mx-auto px-4 section-space">
-      <div className="card-elevated shadow-xl p-8 sm:p-10">
+      <div className="card-elevated shadow-xl dark:shadow-2xl p-8 sm:p-10">
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex flex-col items-center gap-2 mb-3 group">
-            <div className="relative w-14 h-14 rounded-full overflow-hidden shadow-md ring-2 ring-[#0E9E83]/30 bg-white transition-transform group-hover:scale-105">
+            <div className="relative w-14 h-14 rounded-full overflow-hidden shadow-md ring-2 ring-[#0E9E83]/30 bg-white dark:bg-[#081E37] transition-transform group-hover:scale-105">
               <Image
                 src="/images/ks-hub-logo.jpg"
                 alt="KS Hub Logo"
@@ -223,7 +223,7 @@ export default function SignupPage() {
             type="button"
             onClick={handleGoogleSignup}
             disabled={loading}
-            className="w-full py-2.5 px-4 mb-4 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-xs font-bold text-gray-700 flex items-center justify-center gap-2.5 shadow-sm transition-all hover:border-gray-300"
+            className="w-full py-2.5 px-4 mb-4 rounded-xl border border-gray-200 dark:border-slate-800 bg-white dark:bg-[#081E37] hover:bg-gray-50 dark:hover:bg-slate-800/50 text-xs font-bold text-gray-700 dark:text-gray-200 flex items-center justify-center gap-2.5 shadow-sm dark:shadow-md transition-all hover:border-gray-300 dark:hover:border-slate-600"
           >
             <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
               <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
@@ -236,13 +236,13 @@ export default function SignupPage() {
         )}
 
         <div className="flex items-center my-4">
-          <div className="flex-1 border-t border-gray-100"></div>
-          <span className="px-3 text-[11px] font-semibold text-gray-400 uppercase tracking-wider">or with email</span>
-          <div className="flex-1 border-t border-gray-100"></div>
+          <div className="flex-1 border-t border-gray-100 dark:border-slate-800"></div>
+          <span className="px-3 text-[11px] font-semibold text-gray-400 dark:text-slate-500 uppercase tracking-wider">or with email</span>
+          <div className="flex-1 border-t border-gray-100 dark:border-slate-800"></div>
         </div>
 
         {error && (
-          <div className="mb-6 p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-600 flex items-center gap-2">
+          <div className="mb-6 p-3.5 rounded-xl bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800/50 text-xs text-red-600 dark:text-red-400 flex items-center gap-2">
             <AlertCircle size={15} className="shrink-0" />
             <span>{error}</span>
           </div>
@@ -251,7 +251,7 @@ export default function SignupPage() {
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Account Role Selector */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">
+            <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-slate-300 mb-2">
               Select Your Role:
             </label>
             <div className="grid grid-cols-3 gap-2">
@@ -259,8 +259,8 @@ export default function SignupPage() {
                 type="button"
                 onClick={() => setRole('BUYER')}
                 className={`py-2 px-2 rounded-xl text-xs font-bold border transition-all text-center ${role === 'BUYER'
-                  ? 'border-[#0E9E83] bg-teal-50 text-[#0E9E83] shadow-sm'
-                  : 'border-gray-200 text-gray-600 hover:bg-gray-50'
+                  ? 'border-[#0E9E83] bg-teal-50 dark:bg-teal-900/20 text-[#0E9E83] dark:text-teal-400 shadow-sm dark:shadow-md'
+                  : 'border-gray-200 dark:border-slate-800 text-gray-600 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-slate-800/80'
                   }`}
               >
                 Buyer
@@ -269,8 +269,8 @@ export default function SignupPage() {
                 type="button"
                 onClick={() => setRole('SELLER')}
                 className={`py-2 px-2 rounded-xl text-xs font-bold border transition-all text-center ${role === 'SELLER'
-                  ? 'border-[#D9A62E] bg-amber-50 text-[#D9A62E] shadow-sm'
-                  : 'border-gray-200 text-gray-600 hover:bg-gray-50'
+                  ? 'border-[#D9A62E] bg-amber-50 dark:bg-amber-900/20 text-[#D9A62E] dark:text-amber-400 shadow-sm dark:shadow-md'
+                  : 'border-gray-200 dark:border-slate-800 text-gray-600 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-slate-800/80'
                   }`}
               >
                 Seller
@@ -279,14 +279,14 @@ export default function SignupPage() {
                 type="button"
                 onClick={() => setRole('BOTH')}
                 className={`py-2 px-2 rounded-xl text-xs font-bold border transition-all text-center ${role === 'BOTH'
-                  ? 'border-[#0B2545] bg-slate-100 text-[#0B2545] shadow-sm'
-                  : 'border-gray-200 text-gray-600 hover:bg-gray-50'
+                  ? 'border-[#0B2545] bg-slate-100 dark:bg-slate-800/80 text-[#0B2545] dark:text-slate-100 shadow-sm dark:shadow-md'
+                  : 'border-gray-200 dark:border-slate-800 text-gray-600 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-slate-800/80'
                   }`}
               >
                 Both
               </button>
             </div>
-            <p className="text-[11px] text-gray-400 mt-1.5">
+            <p className="text-[11px] text-gray-400 dark:text-slate-500 mt-1.5">
               {role === 'BUYER' && 'Browse, purchase, and download verified research and code.'}
               {role === 'SELLER' && 'Publish and monetize academic theses, software, and designs.'}
               {role === 'BOTH' && 'Full marketplace access: purchase resources and sell your own.'}
@@ -294,17 +294,17 @@ export default function SignupPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-slate-300 mb-1.5">
               Full Name
             </label>
             <div className="relative">
-              <User size={16} className="absolute left-3.5 top-3.5 text-gray-400" />
+              <User size={16} className="absolute left-3.5 top-3.5 text-gray-400 dark:text-slate-500" />
               <input
                 type="text"
                 value={name}
                 onChange={e => setName(e.target.value)}
                 placeholder="Dr. Aryan Sen"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#0E9E83]"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 dark:border-slate-800 text-sm focus:outline-none focus:border-[#0E9E83]"
                 required
               />
             </div>
@@ -315,30 +315,30 @@ export default function SignupPage() {
               Email Address
             </label>
             <div className="relative">
-              <Mail size={16} className="absolute left-3.5 top-3.5 text-gray-400" />
+              <Mail size={16} className="absolute left-3.5 top-3.5 text-gray-400 dark:text-slate-500" />
               <input
                 type="email"
                 value={email}
                 onChange={e => setEmail(e.target.value)}
                 placeholder="aryan@university.edu"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#0E9E83]"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 dark:border-slate-800 text-sm focus:outline-none focus:border-[#0E9E83]"
                 required
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-slate-300 mb-1.5">
               Password (Min. 6 characters)
             </label>
             <div className="relative">
-              <Lock size={16} className="absolute left-3.5 top-3.5 text-gray-400" />
+              <Lock size={16} className="absolute left-3.5 top-3.5 text-gray-400 dark:text-slate-500" />
               <input
                 type="password"
                 value={password}
                 onChange={e => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#0E9E83]"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 dark:border-slate-800 text-sm focus:outline-none focus:border-[#0E9E83]"
                 required
               />
             </div>
@@ -355,7 +355,7 @@ export default function SignupPage() {
           </button>
         </form>
 
-        <div className="mt-8 pt-6 border-t border-gray-100 text-center text-xs text-gray-500">
+        <div className="mt-8 pt-6 border-t border-gray-100 dark:border-slate-800 text-center text-xs text-gray-500 dark:text-slate-400">
           Already registered?{' '}
           <Link href="/login" className="font-bold hover:underline" style={{ color: '#0E9E83' }}>
             Log in to account

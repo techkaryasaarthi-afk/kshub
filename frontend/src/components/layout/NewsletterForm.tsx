@@ -56,7 +56,7 @@ export default function NewsletterForm() {
 
   return (
     <form onSubmit={handleSubmit} noValidate>
-      <div className="bg-white/95 rounded-xl p-1.5 shadow-inner flex items-center gap-1.5 max-w-md w-full">
+      <div className="bg-white/95 dark:bg-slate-800/80 rounded-xl p-1.5 shadow-inner flex items-center gap-1.5 max-w-md w-full">
         <input
           type="email"
           value={email}
@@ -65,7 +65,7 @@ export default function NewsletterForm() {
             if (status !== 'idle') setStatus('idle')
           }}
           placeholder="Enter your email"
-          className="flex-1 min-w-0 bg-transparent px-3 py-2 text-sm text-slate-900 placeholder:text-slate-500 outline-none"
+          className="flex-1 min-w-0 bg-transparent px-3 py-2 text-sm text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 outline-none"
           aria-label="Email address for newsletter"
         />
         <button

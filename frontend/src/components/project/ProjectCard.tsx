@@ -55,7 +55,7 @@ export default function ProjectCard({
   const { t, formatNumber } = useLanguage()
 
   return (
-    <div className="group bg-slate-900/70 dark:bg-slate-900/70 rounded-2xl border border-slate-700/80 overflow-hidden shadow-sm hover:border-teal-500/60 hover:shadow-xl hover:shadow-teal-500/15 hover:-translate-y-2 active:translate-y-0 active:scale-[0.99] cursor-pointer transition-all duration-300 ease-out flex flex-col justify-between">
+    <div className="card-anim-border group bg-white dark:bg-slate-900/85 dark:backdrop-blur-xl rounded-2xl border border-slate-200/90 dark:border-slate-800 overflow-hidden shadow-[0_10px_30px_-10px_rgba(15,23,42,0.08)] dark:shadow-xl hover:border-teal-500/60 hover:shadow-xl hover:shadow-teal-500/15 hover:-translate-y-2 active:translate-y-0 active:scale-[0.99] cursor-pointer transition-all duration-300 ease-out flex flex-col justify-between">
       {/* 1. Card Media Thumbnail */}
       <Link
         href={`/project/${project.slug}`}
@@ -107,7 +107,7 @@ export default function ProjectCard({
             <div className="flex items-center justify-between mb-2">
               <Link
                 href={project.creator?.id ? `/creator/${project.creator.id}` : '#'}
-                className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-teal-400 transition-colors"
+                className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 transition-colors"
               >
                 <div className="w-5 h-5 rounded-full bg-[#0D9488] text-white flex items-center justify-center text-[9px] font-bold overflow-hidden shrink-0">
                   {project.creator?.name ? project.creator.name.slice(0, 2).toUpperCase() : 'KS'}
@@ -126,29 +126,29 @@ export default function ProjectCard({
 
           {/* Title */}
           <Link href={`/project/${project.slug}`}>
-            <h3 className="font-bold text-white group-hover:text-teal-400 transition-colors text-sm sm:text-[15px] leading-snug line-clamp-2 mb-1.5">
+            <h3 className="font-bold text-slate-900 dark:text-white group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors text-sm sm:text-[15px] leading-snug line-clamp-2 mb-1.5">
               {project.title}
             </h3>
           </Link>
 
           {/* Description */}
           {project.shortDescription && !compact && (
-            <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed mb-3">
+            <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed mb-3">
               {project.shortDescription}
             </p>
           )}
         </div>
 
         {/* 3. Card Pricing & Buy Trigger */}
-        <div className="pt-3.5 border-t border-slate-700/70 mt-3.5 flex items-center justify-between">
+        <div className="pt-3.5 border-t border-slate-100 dark:border-slate-800/80 mt-3.5 flex items-center justify-between">
           <div>
             <span className="text-[10px] text-slate-400 uppercase tracking-wider block font-semibold leading-none mb-0.5">
               {project.isFree ? t('card.license', 'License') : t('card.price', 'Price')}
             </span>
             <div className="flex items-baseline gap-1.5">
-              <span className="text-base sm:text-lg font-black text-white">
+              <span className="text-base sm:text-lg font-black text-slate-900 dark:text-white tabular-nums">
                 {project.isFree ? (
-                  <span className="text-teal-400 font-black">{t('card.free', 'FREE')}</span>
+                  <span className="text-teal-600 dark:text-teal-400 font-black">{t('card.free', 'FREE')}</span>
                 ) : (
                   formatPrice(project.price || 0)
                 )}
@@ -158,7 +158,7 @@ export default function ProjectCard({
 
           <Link
             href={`/project/${project.slug}`}
-            className="px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-white/10 hover:bg-emerald-500 hover:text-slate-950 transition-all"
+            className="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-teal-600 hover:text-white dark:hover:bg-teal-500 dark:hover:text-slate-950 transition-all"
           >
             {t('cat.browse', 'Details')} <span className="inline-block group-hover:translate-x-1 transition-transform">→</span>
           </Link>
