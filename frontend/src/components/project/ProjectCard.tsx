@@ -55,7 +55,7 @@ export default function ProjectCard({
   const { t, formatNumber } = useLanguage()
 
   return (
-    <div className="group bg-white dark:bg-[#07172C] rounded-2xl border border-gray-100 dark:border-white/10 overflow-hidden shadow-sm hover:shadow-xl hover:border-[#0E9E83]/40 dark:hover:border-[#0E9E83]/50 transition-all duration-300 flex flex-col justify-between">
+    <div className="group bg-slate-900/70 dark:bg-slate-900/70 rounded-2xl border border-slate-700/80 overflow-hidden shadow-sm hover:border-teal-500/60 hover:shadow-lg hover:shadow-teal-500/10 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
       {/* 1. Card Media Thumbnail */}
       <Link
         href={`/project/${project.slug}`}
@@ -75,7 +75,7 @@ export default function ProjectCard({
 
         {/* Top Badges: Category */}
         <div className="absolute top-2.5 left-2.5 z-10 pointer-events-none">
-          <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-white/95 dark:bg-slate-800/90 backdrop-blur-sm text-slate-800 border border-slate-200/80 dark:border-slate-700 shadow-xs">
+          <span className="text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-slate-950/80 backdrop-blur-md border border-slate-700/70 text-slate-200">
             {project.category?.name || 'Knowledge Asset'}
           </span>
         </div>
@@ -92,8 +92,8 @@ export default function ProjectCard({
         </div>
 
         {/* Hover Quick Action Indicator */}
-        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40 backdrop-blur-[1px]">
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold text-white bg-[#0E9E83] shadow-lg transform -translate-y-1 group-hover:translate-y-0 transition-transform">
+        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-200 bg-black/40 group-hover:brightness-75">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-950 bg-emerald-500 group-hover:bg-emerald-400 px-4 py-2 rounded-full shadow-lg transform -translate-y-1 group-hover:translate-y-0 transition-transform">
             View Deliverable <ArrowUpRight size={13} />
           </span>
         </div>
@@ -107,7 +107,7 @@ export default function ProjectCard({
             <div className="flex items-center justify-between mb-2">
               <Link
                 href={project.creator?.id ? `/creator/${project.creator.id}` : '#'}
-                className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400 hover:text-[#0E9E83] dark:hover:text-[#0E9E83] transition-colors"
+                className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-teal-400 transition-colors"
               >
                 <div className="w-5 h-5 rounded-full bg-[#0D9488] text-white flex items-center justify-center text-[9px] font-bold overflow-hidden shrink-0">
                   {project.creator?.name ? project.creator.name.slice(0, 2).toUpperCase() : 'KS'}
@@ -126,29 +126,29 @@ export default function ProjectCard({
 
           {/* Title */}
           <Link href={`/project/${project.slug}`}>
-            <h3 className="font-bold text-gray-900 dark:text-white group-hover:text-[#0E9E83] dark:group-hover:text-[#0E9E83] transition-colors text-sm sm:text-[15px] leading-snug line-clamp-2 mb-1.5">
+            <h3 className="font-bold text-white group-hover:text-teal-400 transition-colors text-sm sm:text-[15px] leading-snug line-clamp-2 mb-1.5">
               {project.title}
             </h3>
           </Link>
 
           {/* Description */}
           {project.shortDescription && !compact && (
-            <p className="text-xs text-gray-500 dark:text-gray-400 line-clamp-2 leading-relaxed mb-3">
+            <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed mb-3">
               {project.shortDescription}
             </p>
           )}
         </div>
 
         {/* 3. Card Pricing & Buy Trigger */}
-        <div className="pt-3 border-t border-gray-100 dark:border-white/10 mt-3 flex items-center justify-between">
+        <div className="pt-3.5 border-t border-slate-700/70 mt-3.5 flex items-center justify-between">
           <div>
-            <span className="text-[10px] text-gray-400 uppercase tracking-wider block font-semibold leading-none mb-0.5">
+            <span className="text-[10px] text-slate-400 uppercase tracking-wider block font-semibold leading-none mb-0.5">
               {project.isFree ? t('card.license', 'License') : t('card.price', 'Price')}
             </span>
             <div className="flex items-baseline gap-1.5">
-              <span className="text-base sm:text-lg font-black text-[#0B2545] dark:text-white">
+              <span className="text-base sm:text-lg font-black text-white">
                 {project.isFree ? (
-                  <span className="text-[#0E9E83] font-black">{t('card.free', 'FREE')}</span>
+                  <span className="text-teal-400 font-black">{t('card.free', 'FREE')}</span>
                 ) : (
                   formatPrice(project.price || 0)
                 )}
@@ -158,7 +158,7 @@ export default function ProjectCard({
 
           <Link
             href={`/project/${project.slug}`}
-            className="px-3 py-1.5 rounded-lg text-xs font-bold text-[#0B2545] dark:text-white bg-gray-100 dark:bg-white/10 hover:bg-[#0E9E83] hover:text-white dark:hover:bg-[#0E9E83] transition-all"
+            className="px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-white/10 hover:bg-emerald-500 hover:text-slate-950 transition-all"
           >
             {t('cat.browse', 'Details')} →
           </Link>
