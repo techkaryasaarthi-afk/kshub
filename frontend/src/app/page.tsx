@@ -394,31 +394,31 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Large feature tile (spans 1 col on mobile, 1 on md but taller) */}
-            <div className="card-elevated md:row-span-2 p-7 flex flex-col justify-between animate-fade-in-up">
-              <div className="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 p-3.5 flex items-center justify-center mb-5">
+            <div className="relative overflow-hidden md:row-span-2 p-6 sm:p-7 rounded-2xl border border-teal-500/40 bg-gradient-to-br from-[#0B2545] via-[#0B2545] to-[#0E3B36] shadow-xl flex flex-col justify-between animate-fade-in-up">
+              <div className="w-14 h-14 rounded-2xl bg-emerald-500/20 text-emerald-300 p-3.5 flex items-center justify-center mb-5 ring-1 ring-emerald-400/40">
                 <ShieldCheck size={28} />
               </div>
               <div>
-                <span className="inline-block bg-emerald-50 text-emerald-700 text-xs font-bold px-3 py-1 rounded-full mb-3">
+                <span className="inline-block bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full mb-3 shadow-sm">
                   100% VERIFIED QUALITY
                 </span>
-                <h3 className="text-xl font-bold text-slate-900 mb-2">
+                <h3 className="text-xl font-bold text-white mb-2">
                   100% Plagiarism-Checked &amp; Peer-Verified
                 </h3>
-                <p className="text-slate-600 text-sm leading-relaxed mb-5">
+                <p className="text-slate-200 text-sm leading-relaxed mb-5">
                   Every thesis, research paper, and codebase undergoes strict originality screening and technical validation before listing — ensuring zero duplicate or broken files.
                 </p>
                 <ul className="space-y-2.5">
-                  <li className="flex items-center gap-2 text-sm text-slate-700">
-                    <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
+                  <li className="flex items-center gap-2 text-sm text-slate-100">
+                    <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
                     Turnitin / Plagiarism Report Included
                   </li>
-                  <li className="flex items-center gap-2 text-sm text-slate-700">
-                    <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
+                  <li className="flex items-center gap-2 text-sm text-slate-100">
+                    <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
                     Compiled &amp; Tested Source Code
                   </li>
-                  <li className="flex items-center gap-2 text-sm text-slate-700">
-                    <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
+                  <li className="flex items-center gap-2 text-sm text-slate-100">
+                    <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
                     Instant Refund Guarantee
                   </li>
                 </ul>
