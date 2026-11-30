@@ -28,6 +28,12 @@ export default function Footer() {
   const { t } = useLanguage();
   const [copied, setCopied] = React.useState(false);
 
+  const trackFooterNav = () => {
+    if (typeof window !== 'undefined') {
+      sessionStorage.setItem('ks_nav_source', 'footer');
+    }
+  };
+
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText('support@karyasaarthi.com');
@@ -40,7 +46,7 @@ export default function Footer() {
 
   return (
     <footer className="w-full bg-white dark:bg-slate-950/60 text-slate-700 dark:text-slate-300 border-t border-slate-200 dark:border-slate-800 overflow-hidden">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-12 pb-8">
+      <div className="max-w-[1640px] mx-auto px-4 sm:px-8 lg:px-12 pt-10 sm:pt-12 pb-8">
 
         {/* ============================================================ */}
         {/* 0. Newsletter Banner Card                                    */}
@@ -80,7 +86,7 @@ export default function Footer() {
 
           {/* Brand Column (Span 4) */}
           <div className="sm:col-span-2 lg:col-span-4 space-y-4">
-            <Link href="/" className="inline-flex items-center gap-2.5 group">
+            <Link href="/" onClick={trackFooterNav} className="inline-flex items-center gap-2.5 group">
               <div className="relative w-11 h-11 rounded-full overflow-hidden ring-2 ring-teal-500/40 bg-white shadow-md shrink-0 transition-transform group-hover:scale-105">
                 <Image
                   src="/images/ks-hub-logo.jpg"
@@ -173,39 +179,39 @@ export default function Footer() {
             </div>
             <ul className="space-y-2.5">
               <li>
-                <Link href="/explore" className={linkClass}>
+                <Link href="/explore" onClick={trackFooterNav} className={linkClass}>
                   <span className="font-semibold text-slate-800 dark:text-slate-200">Explore All Resources</span>
                   <ArrowRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity text-teal-600 dark:text-teal-400" />
                 </Link>
               </li>
               <li>
-                <Link href="/categories" className={linkClass}>
+                <Link href="/categories" onClick={trackFooterNav} className={linkClass}>
                   <span>All Categories Overview</span>
                   <span className={`${pillBase} text-teal-700 bg-teal-100/70 dark:bg-teal-500/15 dark:text-teal-300`}>Directory</span>
                 </Link>
               </li>
               <li>
-                <Link href="/category/academic" className={linkClass}>
+                <Link href="/category/academic" onClick={trackFooterNav} className={linkClass}>
                   <span>Academic Theses &amp; Dissertations</span>
                 </Link>
               </li>
               <li>
-                <Link href="/category/tech-coding" className={linkClass}>
+                <Link href="/category/tech-coding" onClick={trackFooterNav} className={linkClass}>
                   <span>Software &amp; Code Repositories</span>
                 </Link>
               </li>
               <li>
-                <Link href="/category/business" className={linkClass}>
+                <Link href="/category/business" onClick={trackFooterNav} className={linkClass}>
                   <span>Business Models &amp; Pitch Decks</span>
                 </Link>
               </li>
               <li>
-                <Link href="/category/design" className={linkClass}>
+                <Link href="/category/design" onClick={trackFooterNav} className={linkClass}>
                   <span>UI/UX Kits &amp; Design Templates</span>
                 </Link>
               </li>
               <li>
-                <Link href="/trending" className={linkClass}>
+                <Link href="/trending" onClick={trackFooterNav} className={linkClass}>
                   <span>Trending Digital Assets</span>
                 </Link>
               </li>
@@ -220,19 +226,19 @@ export default function Footer() {
             </div>
             <ul className="space-y-2.5">
               <li>
-                <Link href="/become-a-seller" className={linkClass}>
+                <Link href="/become-a-seller" onClick={trackFooterNav} className={linkClass}>
                   <span className="font-semibold text-slate-800 dark:text-slate-200">Become a Creator / Seller</span>
                   <span className={`${pillBase} text-emerald-700 bg-emerald-100/70 dark:bg-emerald-500/15 dark:text-emerald-300`}>90% Payout</span>
                 </Link>
               </li>
               <li>
-                <Link href="/post-project" className={linkClass}>
+                <Link href="/post-project" onClick={trackFooterNav} className={linkClass}>
                   <span>Submit a Resource</span>
                   <span className={`${pillBase} text-amber-700 bg-amber-100/70 dark:bg-amber-500/15 dark:text-amber-300 uppercase`}>Fast Track</span>
                 </Link>
               </li>
               <li>
-                <Link href="/how-it-works" className={linkClass}>
+                <Link href="/how-it-works" onClick={trackFooterNav} className={linkClass}>
                   <span>How KS Hub Works (Guide)</span>
                 </Link>
               </li>
@@ -247,12 +253,12 @@ export default function Footer() {
                 </button>
               </li>
               <li>
-                <Link href="/how-it-works" className={linkClass}>
+                <Link href="/how-it-works" onClick={trackFooterNav} className={linkClass}>
                   <span>Buyer &amp; Creator Escrow Protection</span>
                 </Link>
               </li>
               <li>
-                <Link href="/help" className={linkClass}>
+                <Link href="/help" onClick={trackFooterNav} className={linkClass}>
                   <span>Help Center &amp; FAQs</span>
                 </Link>
               </li>
@@ -267,32 +273,32 @@ export default function Footer() {
             </div>
             <ul className="space-y-2.5">
               <li>
-                <Link href="/about" className={linkClass}>
+                <Link href="/about" onClick={trackFooterNav} className={linkClass}>
                   <span className="font-semibold text-slate-800 dark:text-slate-200">About Karya Saarthi</span>
                 </Link>
               </li>
               <li>
-                <Link href="/legal/terms" className={linkClass}>
+                <Link href="/legal/terms" onClick={trackFooterNav} className={linkClass}>
                   <span>{t('footer.terms', 'Terms of Service')}</span>
                 </Link>
               </li>
               <li>
-                <Link href="/legal/privacy" className={linkClass}>
+                <Link href="/legal/privacy" onClick={trackFooterNav} className={linkClass}>
                   <span>{t('footer.privacy', 'Privacy Policy')}</span>
                 </Link>
               </li>
               <li>
-                <Link href="/legal/terms#refunds" className={linkClass}>
+                <Link href="/legal/terms#refunds" onClick={trackFooterNav} className={linkClass}>
                   <span>Refund &amp; Dispute Policy</span>
                 </Link>
               </li>
               <li>
-                <Link href="/legal/terms#copyright" className={linkClass}>
+                <Link href="/legal/terms#copyright" onClick={trackFooterNav} className={linkClass}>
                   <span>Anti-Plagiarism &amp; IP Rules</span>
                 </Link>
               </li>
               <li>
-                <Link href="/help#contact" className={linkClass}>
+                <Link href="/help#contact" onClick={trackFooterNav} className={linkClass}>
                   <span>Support &amp; Escalations</span>
                 </Link>
               </li>

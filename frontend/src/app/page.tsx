@@ -25,6 +25,8 @@ import { ApiService } from '../services/api.service';
 import ProjectCard from '@/components/project/ProjectCard';
 import { useLanguage } from '@/context/LanguageContext';
 import AnimatedHeroBackdrop from '@/components/ui/AnimatedHeroBackdrop';
+import HeroGraphicBackground from '@/components/ui/HeroGraphicBackground';
+import HeroOrbitalGrid from '@/components/ui/HeroOrbitalGrid';
 
 const initialCategories = [
   { id: '1', name: 'Academic', slug: 'academic', description: 'Theses, college coursework, assignments, and curriculum resources', icon: 'BookOpen', count: 1 },
@@ -128,9 +130,11 @@ export default function HomePage() {
       {/* ============================================================ */}
       {/* 1. Hero Section: 2-Column with 3D/Visual Graphic Showcase   */}
       {/* ============================================================ */}
-      <section className="relative overflow-hidden py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden py-12 sm:py-14 lg:py-16 px-4 sm:px-6 lg:px-8">
         <AnimatedHeroBackdrop variant="default" className="absolute inset-0 -z-10" />
-        <div className="relative max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <HeroGraphicBackground className="absolute inset-0 -z-10" />
+        <HeroOrbitalGrid className="absolute inset-0 -z-10" />
+        <div className="relative max-w-[1640px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           
           {/* Left Column: Brand Endorsement & Value Proposition (Span 7) */}
           <div className="lg:col-span-7 text-left space-y-6">
@@ -215,42 +219,45 @@ export default function HomePage() {
               <div className="absolute -inset-4 bg-gradient-to-r from-[#14F195]/20 via-[#00E5FF]/20 to-[#3B82F6]/20 rounded-3xl blur-2xl opacity-70 -z-10" />
 
               {/* Central Marketplace Product Visual Card */}
-              <div className="bg-white dark:bg-[#081E37] rounded-3xl border border-gray-200/80 dark:border-white/10 shadow-2xl overflow-hidden transition-transform hover:scale-[1.01] duration-300">
+                <div className="bg-white dark:bg-[#081E37] rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-2xl overflow-hidden transition-transform hover:scale-[1.01] duration-300">
                 
-                {/* Visual Header / Mockup Banner */}
-                <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-slate-900">
-                  <video
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    preload="auto"
-                    poster="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=700&auto=format&fit=crop&q=80"
-                    className="h-full w-full object-cover"
-                  >
-                    <source src="/videos/hero-preview.mp4" type="video/mp4" />
-                  </video>
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
-                  
-                  {/* Top Badges */}
-                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
-                    <span className="px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-wider bg-white/95 dark:bg-slate-800/90 text-slate-800 backdrop-blur-sm border border-slate-200/80 dark:border-slate-700 shadow-xs">
-                      Academic Thesis &amp; Code
-                    </span>
+                  {/* Visual Header / Mockup Banner */}
+                  <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-slate-200 dark:bg-slate-900">
+                    <video
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      preload="auto"
+                      poster="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=700&auto=format&fit=crop&q=80"
+                      className="h-full w-full object-[78%_center] scale-[1.55] origin-right"
+                    >
+                      <source src="/videos/hero-preview.mp4" type="video/mp4" />
+                    </video>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+                    
+                    {/* Top Badges */}
+                    <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
+                      <span className="px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-wider bg-white/95 dark:bg-slate-800/90 text-slate-900 dark:text-white backdrop-blur-sm border border-slate-200/80 dark:border-slate-700 shadow-xs">
+                        Academic Thesis &amp; Code
+                      </span>
+                      <span className="px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-wider bg-white/95 dark:bg-slate-800/90 text-slate-900 dark:text-white backdrop-blur-sm border border-slate-200/80 dark:border-slate-700 shadow-xs">
+                        Sample Preview
+                      </span>
+                    </div>
+
+                    {/* Sample Preview Watermark */}
+                    <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white text-[10px] font-bold">
+                      <span className="bg-[#0E9E83]/90 px-2 py-0.5 rounded backdrop-blur-sm">
+                        PYTHON • PYTORCH • IEEE PDF
+                      </span>
+                      <span className="bg-white/95 dark:bg-slate-800/90 text-slate-800 px-2 py-0.5 rounded border border-slate-200/80 dark:border-slate-700 backdrop-blur-sm shadow-xs">
+                        SAMPLE PREVIEW
+                      </span>
+                    </div>
                   </div>
 
-                  {/* Sample Preview Watermark */}
-                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white text-[10px] font-bold">
-                    <span className="bg-[#0E9E83]/90 px-2 py-0.5 rounded backdrop-blur-sm">
-                      PYTHON • PYTORCH • IEEE PDF
-                    </span>
-                    <span className="bg-white/95 dark:bg-slate-800/90 text-slate-800 px-2 py-0.5 rounded border border-slate-200/80 dark:border-slate-700 backdrop-blur-sm shadow-xs">
-                      SAMPLE PREVIEW
-                    </span>
-                  </div>
-                </div>
-
-                {/* Card Body */}
+                  {/* Card Body */}
                 <div className="p-5 space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
@@ -311,7 +318,7 @@ export default function HomePage() {
       {/* ============================================================ */}
       {/* 2. Categories Grid                                           */}
       {/* ============================================================ */}
-      <section className="py-14 sm:py-16 px-4 max-w-screen-xl mx-auto w-full">
+      <section className="py-14 sm:py-16 px-4 max-w-[1640px] mx-auto w-full">
         <div className="flex justify-between items-end mb-8">
           <div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B2545] dark:text-white tracking-tight">
@@ -363,7 +370,7 @@ export default function HomePage() {
       {/* 3. Trending Digital Resources (Professional Marketplace Grid) */}
       {/* ============================================================ */}
       <section className="py-14 sm:py-16 px-4 bg-slate-50/60 dark:bg-[#061528]/60 bg-grid-animated w-full border-t border-gray-100 dark:border-white/5 transition-colors">
-        <div className="max-w-screen-xl mx-auto">
+          <div className="max-w-[1640px] mx-auto">
           <div className="flex flex-col sm:flex-row justify-between sm:items-end gap-4 mb-8">
             <div>
               <div className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#0E9E83] bg-teal-50 dark:bg-teal-950/60 px-2.5 py-1 rounded-md mb-2 border border-teal-200 dark:border-teal-800">
@@ -400,8 +407,8 @@ export default function HomePage() {
       {/* 4. Why KS Hub — Asymmetric Bento Grid                        */}
       {/* ============================================================ */}
       <section className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 w-full">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center max-w-2xl mx-auto mb-12">
+          <div className="max-w-[1640px] mx-auto">
+            <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="badge-pill bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-700 mb-3">
               <Sparkles size={12} /> The KS Hub Advantage
             </span>

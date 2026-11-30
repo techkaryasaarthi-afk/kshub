@@ -239,7 +239,7 @@ function ProjectDetailContent() {
 
   if (loading) {
     return (
-      <div className="max-w-7xl mx-auto px-4 py-24 text-center">
+      <div className="max-w-[1640px] mx-auto px-4 py-24 text-center">
         <div className="animate-spin w-10 h-10 border-4 border-[#0E9E83] border-t-transparent rounded-full mx-auto mb-4" />
         <p className="text-slate-500 dark:text-slate-400 text-sm font-medium">Loading project specifications...</p>
       </div>
@@ -248,7 +248,7 @@ function ProjectDetailContent() {
 
   if (!project) {
     return (
-      <div className="max-w-7xl mx-auto px-4 py-20 text-center">
+      <div className="max-w-[1640px] mx-auto px-4 py-20 text-center">
         <h2 className="text-2xl font-bold text-[#0B2545] dark:text-white mb-2">Project Not Found</h2>
         <p className="text-slate-500 dark:text-slate-400 text-sm mb-6">
           The project you are looking for does not exist or is pending moderation approval.
@@ -265,7 +265,7 @@ function ProjectDetailContent() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+    <div className="max-w-[1640px] mx-auto px-4 sm:px-6 py-10">
       <Link
         href="/explore"
         className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-[#0E9E83] dark:hover:text-teal-400 mb-6 transition-colors"
@@ -324,7 +324,7 @@ function ProjectDetailContent() {
           </div>
 
           {/* Large High-Res Watermarked Sample Preview Image */}
-          <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-3xl overflow-hidden bg-slate-100 border border-gray-100 dark:border-white/10 shadow-lg group">
+          <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-3xl overflow-hidden bg-slate-100 dark:bg-slate-800/40 border border-gray-100 dark:border-white/10 shadow-lg group">
             <Image
               src={getProjectThumbnail(project).imageUrl}
               alt={project.title}

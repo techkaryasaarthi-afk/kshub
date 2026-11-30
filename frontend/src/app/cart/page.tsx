@@ -174,7 +174,7 @@ export default function CartPage() {
   if (orderComplete) {
     return (
       <div className="container-page section-space text-center animate-fade-up">
-        <div className="max-w-2xl mx-auto">
+        <div className="max-w-[1640px] mx-auto">
           <div className="w-16 h-16 rounded-3xl flex items-center justify-center mx-auto mb-4 text-white shadow-xl bg-gradient-to-br from-emerald-500 to-teal-600">
             <CheckCircle2 size={36} />
           </div>

@@ -334,7 +334,7 @@ function DashboardContent() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+    <div className="max-w-[1640px] mx-auto px-4 sm:px-8 py-12">
       {/* Profile Header Bar */}
       <div className="bg-white dark:bg-[#081E37] rounded-3xl border border-gray-100 dark:border-white/10 p-6 sm:p-8 shadow-sm dark:shadow-xl mb-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div className="flex items-center gap-4">
@@ -800,16 +800,16 @@ function DashboardContent() {
                 value={panNumber}
                 onChange={(e) => setPanNumber(e.target.value.toUpperCase())}
                 placeholder="ABCDE1234F"
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm uppercase focus:outline-none focus:border-[#0E9E83] font-mono"
+                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 text-sm uppercase text-[#0B2545] dark:text-white bg-white dark:bg-white/5 focus:outline-none focus:border-[#0E9E83] font-mono"
               />
             </div>
 
-            <div className="border-t border-gray-100 pt-4">
-              <h3 className="text-sm font-bold text-[#0B2545] mb-3 flex items-center gap-1.5">
+             <div className="border-t border-gray-100 dark:border-gray-700 pt-4">
+              <h3 className="text-sm font-bold text-[#0B2545] dark:text-white mb-3 flex items-center gap-1.5">
                 <CreditCard size={16} className="text-[#0E9E83]" /> UPI Payout (Instant)
               </h3>
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">
+                <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-2">
                   UPI ID (VPA)
                 </label>
                 <input
@@ -817,19 +817,19 @@ function DashboardContent() {
                   value={upiId}
                   onChange={(e) => setUpiId(e.target.value)}
                   placeholder="username@okhdfcbank or 9876543210@paytm"
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#0E9E83]"
+                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 text-sm text-[#0B2545] dark:text-white bg-white dark:bg-white/5 focus:outline-none focus:border-[#0E9E83]"
                 />
               </div>
             </div>
 
-            <div className="border-t border-gray-100 pt-4 space-y-4">
-              <h3 className="text-sm font-bold text-[#0B2545] flex items-center gap-1.5">
-                <Building size={16} className="text-[#0B2545]" /> Direct Bank Account Details (NEFT/RTGS)
+             <div className="border-t border-gray-100 dark:border-gray-700 pt-4 space-y-4">
+              <h3 className="text-sm font-bold text-[#0B2545] dark:text-white flex items-center gap-1.5">
+                <Building size={16} className="text-[#0B2545] dark:text-cyan-400" /> Direct Bank Account Details (NEFT/RTGS)
               </h3>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-1">
                     Account Holder Name
                   </label>
                   <input
@@ -837,12 +837,12 @@ function DashboardContent() {
                     value={bankAccountName}
                     onChange={(e) => setBankAccountName(e.target.value)}
                     placeholder="Name as registered with bank"
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#0E9E83]"
+                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 text-sm text-[#0B2545] dark:text-white bg-white dark:bg-white/5 focus:outline-none focus:border-[#0E9E83]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-1">
                     Bank IFSC Code
                   </label>
                   <input
@@ -851,13 +851,13 @@ function DashboardContent() {
                     value={bankIfsc}
                     onChange={(e) => setBankIfsc(e.target.value.toUpperCase())}
                     placeholder="HDFC0001234"
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm uppercase focus:outline-none focus:border-[#0E9E83] font-mono"
+                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 text-sm uppercase text-[#0B2545] dark:text-white bg-white dark:bg-white/5 focus:outline-none focus:border-[#0E9E83] font-mono"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">
+                <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-1">
                   Bank Account Number
                 </label>
                 <input
@@ -865,12 +865,12 @@ function DashboardContent() {
                   value={bankAccountNumber}
                   onChange={(e) => setBankAccountNumber(e.target.value)}
                   placeholder="50100234567890"
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#0E9E83] font-mono"
+                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 text-sm text-[#0B2545] dark:text-white bg-white dark:bg-white/5 focus:outline-none focus:border-[#0E9E83] font-mono"
                 />
               </div>
             </div>
 
-            <div className="pt-4 border-t border-gray-100 flex justify-end">
+            <div className="pt-4 border-t border-gray-100 dark:border-gray-700 flex justify-end">
               <button
                 type="submit"
                 disabled={savingKyc}
@@ -887,9 +887,9 @@ function DashboardContent() {
       {/* Razorpay Wallet Top-up Modal */}
       {showTopupModal && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 animate-in fade-in zoom-in-95">
-            <div className="flex items-center justify-between border-b border-gray-100 pb-3">
-              <h3 className="text-base font-bold text-[#0B2545] flex items-center gap-2">
+          <div className="bg-white dark:bg-[#081E37] rounded-3xl max-w-md w-full p-6 shadow-2xl dark:shadow-xl space-y-4 animate-in fade-in zoom-in-95 border border-gray-200 dark:border-gray-700">
+            <div className="flex items-center justify-between border-b border-gray-100 dark:border-gray-700 pb-3">
+              <h3 className="text-base font-bold text-[#0B2545] dark:text-white flex items-center gap-2">
                 <Zap size={16} className="text-[#0E9E83]" />
                 Top Up Escrow Balance
               </h3>
@@ -985,7 +985,7 @@ function DashboardContent() {
                   max={user?.walletBalance || 0}
                   value={payoutAmount}
                   onChange={(e) => setPayoutAmount(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#0E9E83]"
+                  className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-700 text-sm text-[#0B2545] dark:text-white bg-white dark:bg-white/5 focus:outline-none focus:border-[#0E9E83]"
                   required
                 />
               </div>

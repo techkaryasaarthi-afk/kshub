@@ -73,7 +73,7 @@ function InvoiceContent() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+    <div className="max-w-[1640px] mx-auto px-4 sm:px-8 py-10">
       {/* Action Bar (Hidden in Print) */}
       <div className="print:hidden flex items-center justify-between mb-8">
         <Link

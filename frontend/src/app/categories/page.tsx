@@ -20,6 +20,8 @@ import { useLanguage } from '@/context/LanguageContext';
 import ProjectCard from '@/components/project/ProjectCard';
 import PageBackHeader from '@/components/layout/PageBackHeader';
 import AnimatedHeroBackdrop from '@/components/ui/AnimatedHeroBackdrop';
+import HeroGraphicBackground from '@/components/ui/HeroGraphicBackground';
+import HeroOrbitalGrid from '@/components/ui/HeroOrbitalGrid';
 
 type Group = 'all' | 'cs' | 'fullstack' | 'academic' | 'business' | 'engineering' | 'design';
 
@@ -195,6 +197,8 @@ export default function CategoriesPage() {
       {/* Hero with Animated Backdrop */}
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-b from-slate-50 via-white to-slate-50/50 dark:from-[#081E37] dark:via-[#0B2545] dark:to-[#081E37] border-b border-gray-100 dark:border-white/5 transition-colors py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 mb-10">
         <AnimatedHeroBackdrop variant="default" className="absolute inset-0 -z-10" />
+        <HeroGraphicBackground className="absolute inset-0 -z-10" />
+        <HeroOrbitalGrid className="absolute inset-0 -z-10" />
         <div className="relative max-w-2xl mx-auto text-center">
           {/* Animated Pill Badge */}
           <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3 bg-teal-500/12 text-teal-700 dark:text-teal-300 border border-teal-500/25 shadow-sm animate-in fade-in zoom-in-95 duration-300">

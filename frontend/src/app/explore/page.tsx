@@ -122,7 +122,7 @@ function ExploreContent() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+    <div className="max-w-[1640px] mx-auto px-4 sm:px-8 py-10">
       {/* Header Banner */}
       <div className="mb-8">
         <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0B2545] dark:text-white tracking-tight">

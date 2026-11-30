@@ -314,7 +314,7 @@ function AdminDashboardContent() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+    <div className="max-w-[1640px] mx-auto px-4 sm:px-8 py-10">
       {/* Header Banner */}
       <div className="bg-[#F1F5F9] border border-[#E2E8F0] rounded-3xl p-8 text-[#0F172A] shadow-sm mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
         <div>

@@ -50,6 +50,12 @@ function HeaderContent() {
   const [signInPressed, setSignInPressed] = useState(false);
   const [requestResourcePressed, setRequestResourcePressed] = useState(false);
 
+  const trackHeaderNav = () => {
+    if (typeof window !== 'undefined') {
+      sessionStorage.setItem('ks_nav_source', 'header');
+    }
+  };
+
   useEffect(() => {
     const readCart = () => {
       try {
@@ -142,7 +148,7 @@ function HeaderContent() {
       {/* TIER 1: Slim Announcement & Utility Bar (36px)               */}
       {/* ============================================================ */}
       <div className="bg-teal-50/80 text-teal-800 border-b border-teal-200/60 dark:bg-slate-900/90 dark:text-teal-300 dark:border-slate-800">
-        <div className="max-w-7xl mx-auto h-9 px-3 sm:px-6 flex items-center justify-between gap-3 text-[11px] sm:text-xs">
+        <div className="max-w-[1640px] mx-auto h-9 px-3 sm:px-8 flex items-center justify-between gap-3 text-[11px] sm:text-xs">
           {/* Left: Refer & Earn */}
           <button
             onClick={() => setIsReferModalOpen(true)}
@@ -170,14 +176,16 @@ function HeaderContent() {
           {/* Right: Global selector */}
           <button
             onClick={() => setIsCountryModalOpen(true)}
-            className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/70 hover:bg-white border border-slate-200 hover:border-emerald-400/60 text-slate-700 dark:bg-white/5 dark:hover:bg-white/10 dark:border-white/10 dark:hover:border-emerald-400/50 dark:text-slate-100 font-medium transition-all whitespace-nowrap"
+            className="inline-flex items-center gap-2 rounded-full border border-teal-500/30 bg-teal-500/10 hover:bg-teal-500/20 hover:border-teal-400/60 px-3.5 py-1 text-xs font-semibold text-slate-800 dark:text-slate-100 shadow-2xs transition-all duration-200 cursor-pointer"
             aria-label="Select country and currency"
           >
-            <Globe size={13} className="text-emerald-600 dark:text-emerald-400" />
+            <Globe size={13} className="text-teal-600 dark:text-teal-400" />
             <span className="font-bold">{selectedCountry.code} {selectedCountry.name}</span>
-            <span className="text-amber-600 dark:text-[#FBBF24] font-mono font-bold">({selectedCurrency.symbol} {selectedCurrency.code})</span>
-            <span className="hidden lg:inline text-emerald-600 dark:text-emerald-300 text-[10px] font-semibold">• 195 Countries</span>
-            <ChevronDown size={12} />
+            <span className="text-slate-500 dark:text-slate-500">•</span>
+            <span className="rounded-full bg-teal-600/15 dark:bg-teal-400/15 text-teal-700 dark:text-teal-300 px-2 py-0.5 text-[11px] font-bold">
+              195+ Countries
+            </span>
+            <ChevronDown size={12} className="transition-transform duration-200" />
           </button>
         </div>
       </div>
@@ -195,9 +203,9 @@ function HeaderContent() {
       <header
         className={`sticky top-0 z-50 backdrop-blur-xl bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/70 dark:border-slate-800/80 shadow-sm transition-all duration-300 ${scrolled ? 'shadow-md' : ''}`}
       >
-        <div className="max-w-7xl mx-auto h-[72px] px-3 sm:px-6 flex items-center justify-between gap-2 lg:gap-4">
+        <div className="max-w-[1640px] mx-auto h-[72px] px-3 sm:px-8 flex items-center justify-between gap-2 lg:gap-4">
           {/* Left: Brand */}
-          <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
+          <Link href="/" onClick={trackHeaderNav} className="flex items-center gap-2.5 shrink-0 group">
             <div className="relative w-10 h-10 rounded-full overflow-hidden ring-2 ring-emerald-500/30 bg-white shadow-sm transition-transform group-hover:scale-105">
               <Image src="/images/ks-hub-logo.jpg" alt="KS Hub Logo" fill sizes="40px" className="object-cover" />
             </div>
@@ -213,6 +221,7 @@ function HeaderContent() {
               <div key={l.href} className="flex items-center relative">
                 <Link
                   href={l.href}
+                  onClick={trackHeaderNav}
                   className={`relative px-3.5 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
                     isActive(l.href)
                       ? 'bg-teal-500/12 text-teal-700 dark:text-teal-300 font-semibold border border-teal-500/25 shadow-sm shadow-teal-500/10'
@@ -253,6 +262,7 @@ function HeaderContent() {
 
             <Link
               href="/wishlist"
+              onClick={trackHeaderNav}
               className="hidden sm:flex w-9 h-9 rounded-full items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10 hover:text-rose-500 transition-colors"
               aria-label="Wishlist"
               title="Wishlist"
@@ -262,6 +272,7 @@ function HeaderContent() {
 
             <Link
               href="/cart"
+              onClick={trackHeaderNav}
               className="relative w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
               aria-label={`Cart with ${itemCount} items`}
               title="Cart"
@@ -287,11 +298,7 @@ function HeaderContent() {
               onMouseDown={handleRequestResourceMouseDown}
               onMouseUp={handleRequestResourceMouseUp}
               onMouseLeave={handleRequestResourceMouseLeave}
-              className={`ml-1 hidden sm:flex items-center gap-1.5 font-semibold text-xs sm:text-sm rounded-full px-4 lg:px-5 py-2.5 shadow-md transition-all duration-200 whitespace-nowrap relative overflow-hidden ${
-                isRequestResourceActive || requestResourcePressed
-                  ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-bold shadow-amber-500/30 scale-[0.98]'
-                  : 'bg-gradient-to-r from-teal-600 via-emerald-600 to-teal-500 text-white shadow-teal-500/20 hover:from-emerald-500 hover:via-teal-500 hover:to-emerald-500 hover:shadow-lg hover:shadow-emerald-500/30'
-              }`}
+              className={`ml-1 hidden sm:flex items-center gap-1.5 font-semibold text-xs sm:text-sm rounded-full px-4 lg:px-5 py-2.5 shadow-sm transition-all duration-200 whitespace-nowrap relative overflow-hidden ${isRequestResourceActive || requestResourcePressed ? 'bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-950 font-bold shadow-teal-500/25 scale-[0.98]' : 'bg-gradient-to-r from-teal-500 to-emerald-500 text-slate-950 hover:from-amber-400 hover:to-yellow-500 hover:shadow-teal-500/25 hover:-translate-y-0.5'}`}
             >
               <Zap size={15} className="fill-current" />
               <span className="whitespace-nowrap">{t('nav.estimate', 'Request Resource')}</span>
@@ -304,10 +311,11 @@ function HeaderContent() {
             {!user && (
               <Link
                 href="/login"
+                onClick={trackHeaderNav}
                 className={`hidden sm:flex items-center gap-1.5 px-4 lg:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 whitespace-nowrap border-2 ${
                   isSignInActive || signInPressed
                     ? 'bg-gradient-to-r from-teal-600 to-emerald-600 text-white border-transparent shadow-md shadow-teal-500/25 scale-[0.98]'
-                    : 'bg-transparent text-teal-700 dark:text-teal-300 border-teal-500/30 hover:bg-teal-500/12 hover:border-teal-500 hover:text-teal-600 dark:hover:text-teal-300'
+                    : 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 hover:border-teal-500 hover:bg-teal-50 hover:text-teal-700 dark:hover:border-teal-400 dark:hover:bg-teal-950/70 dark:hover:text-teal-300'
                 }`}
                 onMouseDown={handleSignInMouseDown}
                 onMouseUp={handleSignInMouseUp}
@@ -356,7 +364,7 @@ function HeaderContent() {
                   <Link
                     key={r.href}
                     href={r.href}
-                    onClick={() => { setSearchOpen(false); setSearchQuery(''); }}
+                    onClick={() => { setSearchOpen(false); setSearchQuery(''); trackHeaderNav(); }}
                     className="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-teal-50 dark:hover:bg-white/5 transition-colors group"
                   >
                     <span className="text-sm font-medium text-slate-700 dark:text-slate-200 group-hover:text-teal-600 dark:group-hover:text-teal-300">{r.label}</span>
@@ -413,7 +421,7 @@ function HeaderContent() {
                   <Link
                     key={l.href}
                     href={l.href}
-                    onClick={() => setMobileOpen(false)}
+                    onClick={() => { trackHeaderNav(); setMobileOpen(false); }}
                     className={`px-3 py-2.5 rounded-xl text-sm font-medium ${
                       isActive(l.href)
                         ? 'bg-teal-500/12 text-teal-700 dark:text-teal-300 font-semibold border border-teal-500/25'
@@ -428,7 +436,7 @@ function HeaderContent() {
                   <div className="flex items-center">
                     <Link
                       href="/categories"
-                      onClick={() => setMobileOpen(false)}
+                      onClick={() => { trackHeaderNav(); setMobileOpen(false); }}
                       className="flex-1 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5"
                     >
                       Categories
@@ -458,7 +466,7 @@ function HeaderContent() {
                         <Link
                           key={c.href}
                           href={c.href}
-                          onClick={() => setMobileOpen(false)}
+                          onClick={() => { trackHeaderNav(); setMobileOpen(false); }}
                           className="px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5"
                         >
                           {c.label}
@@ -466,7 +474,7 @@ function HeaderContent() {
                       ))}
                       <Link
                         href="/categories"
-                        onClick={() => setMobileOpen(false)}
+                        onClick={() => { trackHeaderNav(); setMobileOpen(false); }}
                         className="px-3 py-2 rounded-lg text-sm font-semibold text-teal-600 dark:text-teal-300 hover:bg-teal-50 dark:hover:bg-teal-500/10"
                       >
                         View All Categories &rarr;
@@ -474,10 +482,10 @@ function HeaderContent() {
                     </div>
                   )}
                 </div>
-                <Link href="/wishlist" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5">
+                <Link href="/wishlist" onClick={() => { trackHeaderNav(); setMobileOpen(false); }} className="px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5">
                   Wishlist
                 </Link>
-                <Link href="/cart" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5">
+                <Link href="/cart" onClick={() => { trackHeaderNav(); setMobileOpen(false); }} className="px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5">
                   Cart ({itemCount})
                 </Link>
               </nav>
@@ -493,7 +501,7 @@ function HeaderContent() {
                 {!user && (
                   <Link
                     href="/login"
-                    onClick={() => setMobileOpen(false)}
+                    onClick={() => { trackHeaderNav(); setMobileOpen(false); }}
                     className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-full bg-white border border-slate-300 text-slate-900 dark:bg-white/10 dark:border-white/15 dark:text-slate-100 font-bold text-sm active:bg-teal-600 active:border-teal-600 active:text-white active:scale-[0.98] transition-all"
                   >
                     <LogIn size={14} className="fill-current" />

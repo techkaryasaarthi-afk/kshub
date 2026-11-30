@@ -69,17 +69,17 @@ body {
 
 /* Standardized page container + vertical section rhythm */
 .container-page {
-  max-width: 80rem; /* max-w-7xl */
+  max-width: 102.5rem; /* max-w-[1640px] */
   margin-left: auto;
   margin-right: auto;
   padding-left: 1rem;
   padding-right: 1rem;
 }
 @media (min-width: 640px) {
-  .container-page { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .container-page { padding-left: 2rem; padding-right: 2rem; }
 }
 @media (min-width: 1024px) {
-  .container-page { padding-left: 2rem; padding-right: 2rem; }
+  .container-page { padding-left: 3rem; padding-right: 3rem; }
 }
 .section-space {
   padding-top: 3.5rem;   /* py-14 */
@@ -384,4 +384,60 @@ textarea {
   background-size: 200% 100%;
   animation: shimmer-sweep 2.5s linear infinite;
   pointer-events: none;
+}
+
+/* ============================================================ */
+/* HeroGraphicBackground: Slow Rotating 3D Orbital Rings        */
+/* ============================================================ */
+@keyframes spin-35s-inverse {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+@keyframes spin-25s-infinite {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes spin-20s-infinite {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes orbit-12s-infinite {
+  0% { transform: translate(-50%, -50%) rotate(0deg) translateX(140px) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg) translateX(140px) rotate(-360deg); }
+}
+@keyframes orbit-18s-infinite-reverse {
+  0% { transform: translate(-50%, -50%) rotate(0deg) translateX(100px) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(-360deg) translateX(100px) rotate(360deg); }
+}
+
+@keyframes spin-40s-infinite {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes spin-28s-infinite-reverse {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+.animate-\[spin_40s_linear_infinite\] {
+  animation: spin-40s-infinite 40s linear infinite;
+}
+.animate-\[spin_28s_linear_infinite_reverse\] {
+  animation: spin-28s-infinite-reverse 28s linear infinite;
+}
+
+.animate-\[spin_35s_linear_inverse\] {
+  animation: spin-35s-inverse 35s linear infinite;
+}
+.animate-\[spin_25s_linear_infinite\] {
+  animation: spin-25s-infinite 25s linear infinite;
+}
+.animate-\[spin_20s_linear_infinite\] {
+  animation: spin-20s-infinite 20s linear infinite;
+}
+.animate-\[orbit_12s_linear_infinite\] {
+  animation: orbit-12s-infinite 12s linear infinite;
+}
+.animate-\[orbit_18s_linear_infinite_reverse\] {
+  animation: orbit-18s-infinite-reverse 18s linear infinite;
 }

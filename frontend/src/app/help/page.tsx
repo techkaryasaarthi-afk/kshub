@@ -40,7 +40,7 @@ export default function HelpPage() {
 
   return (
     <div className="min-h-screen py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-[1640px] mx-auto">
         
         {/* Back Link */}
         <div className="mb-6">

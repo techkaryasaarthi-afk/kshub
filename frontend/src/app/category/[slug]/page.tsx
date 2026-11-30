@@ -22,6 +22,8 @@ import ProjectCard from '@/components/project/ProjectCard';
 import { useCountry } from '@/context/CountryContext';
 import { useLanguage } from '@/context/LanguageContext';
 import AnimatedHeroBackdrop from '@/components/ui/AnimatedHeroBackdrop';
+import HeroGraphicBackground from '@/components/ui/HeroGraphicBackground';
+import HeroOrbitalGrid from '@/components/ui/HeroOrbitalGrid';
 
 const categoryTitles: Record<string, string> = {
   academic: 'Academic Projects & Coursework',
@@ -244,7 +246,7 @@ function CategoryDetailContent() {
   const variant = variantMap[slug] || 'default';
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+    <div className="max-w-[1640px] mx-auto px-4 sm:px-6 py-10">
       <Link
         href="/categories"
         className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-[#0E9E83] mb-6 transition-colors"
@@ -255,6 +257,8 @@ function CategoryDetailContent() {
       {/* Hero Category Banner with Animated Backdrop */}
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-teal-50 via-slate-50 to-emerald-50 dark:from-slate-900 dark:via-slate-900 dark:to-slate-900 border border-[#E2E8F0] dark:border-slate-800 p-8 sm:p-12 text-[#0F172A] dark:text-slate-100 mb-8 shadow-sm">
         <AnimatedHeroBackdrop variant={variant} className="absolute inset-0 -z-10" />
+        <HeroGraphicBackground className="absolute inset-0 -z-10" />
+        <HeroOrbitalGrid className="absolute inset-0 -z-10" />
         <div className="relative">
           <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-4 inline-block bg-teal-500/12 text-teal-700 dark:text-teal-300 border border-teal-500/25 shadow-sm animate-in fade-in zoom-in-95 duration-300">
             Verified Marketplace Category
