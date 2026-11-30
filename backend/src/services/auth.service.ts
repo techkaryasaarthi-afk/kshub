@@ -338,9 +338,9 @@ export class AuthService {
       throw new Error('Creator profile not found');
     }
 
-    const totalDownloads = creator.projects.reduce((acc, p) => acc + p.downloadsCount, 0);
+    const totalDownloads = (creator.projects as any[]).reduce((acc: number, p: any) => acc + (Number(p?.downloadsCount) || 0), 0);
     const avgRating = creator.projects.length > 0
-      ? (creator.projects.reduce((acc, p) => acc + p.rating, 0) / creator.projects.length).toFixed(1)
+      ? ((creator.projects as any[]).reduce((acc: number, p: any) => acc + (Number(p?.rating) || 0), 0) / creator.projects.length).toFixed(1)
       : '5.0';
 
     return {

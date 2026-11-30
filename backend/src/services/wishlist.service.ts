@@ -17,7 +17,7 @@ export class WishlistService {
       orderBy: { createdAt: 'desc' },
     });
 
-    return items.map(item => item.project);
+    return (items as any[]).map((item: any) => item.project);
   }
 
   static async toggle(userId: string, projectId: string) {
