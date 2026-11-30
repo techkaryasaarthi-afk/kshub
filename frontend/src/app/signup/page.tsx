@@ -4,7 +4,6 @@ import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import NextScript from 'next/script';
 import { User, Mail, Lock, ArrowRight, AlertCircle, Sparkles } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { supabase } from '@/lib/supabase';
@@ -23,6 +22,20 @@ export default function SignupPage() {
   const gisInitializedRef = useRef(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+
+  // Load Google Identity Services script on mount (replaces next/script to avoid TS2322)
+  useEffect(() => {
+    const src = 'https://accounts.google.com/gsi/client';
+    if (document.querySelector(`script[src="${src}"]`)) return;
+    const script = document.createElement('script');
+    script.src = src;
+    script.async = true;
+    script.defer = true;
+    document.body.appendChild(script);
+    return () => {
+      script.remove();
+    };
+  }, []);
 
   // Initialize native Google Sign-In button if Google GIS Client ID is present
   useEffect(() => {
@@ -182,7 +195,6 @@ export default function SignupPage() {
 
   return (
     <div className="max-w-md mx-auto px-4 py-16">
-      <NextScript src="https://accounts.google.com/gsi/client" strategy="afterInteractive" />
       <div className="bg-white dark:bg-[#07172C] rounded-3xl border border-gray-100 dark:border-white/10 p-8 sm:p-10 shadow-xl">
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex flex-col items-center gap-2 mb-3 group">
