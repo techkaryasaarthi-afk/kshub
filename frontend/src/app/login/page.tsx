@@ -4,7 +4,7 @@ import { useState, useEffect, useRef, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import Script from 'next/script';
+import NextScript from 'next/script';
 import { Lock, Mail, ArrowRight, AlertCircle, Sparkles, KeyRound, ShieldCheck, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { supabase } from '@/lib/supabase';
@@ -219,7 +219,7 @@ function LoginContent() {
 
   return (
     <div className="max-w-md mx-auto px-4 py-16">
-      <Script src="https://accounts.google.com/gsi/client" strategy="afterInteractive" />
+      <NextScript src="https://accounts.google.com/gsi/client" strategy="afterInteractive" />
       <div className="bg-white dark:bg-[#07172C] rounded-3xl border border-gray-100 dark:border-white/10 p-8 sm:p-10 shadow-xl">
         <div className="text-center mb-6">
           <Link href="/" className="inline-flex flex-col items-center gap-2 mb-3 group">
