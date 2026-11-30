@@ -199,16 +199,18 @@ export default function HomePage() {
               <div className="bg-white dark:bg-[#081E37] rounded-3xl border border-gray-200/80 dark:border-white/10 shadow-2xl overflow-hidden transition-transform hover:scale-[1.01] duration-300">
                 
                 {/* Visual Header / Mockup Banner */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-slate-900">
                   <video
-                    src="/videos/hero-preview.mp4"
                     autoPlay
                     loop
                     muted
                     playsInline
-                    preload="metadata"
-                    className="h-full w-full object-cover rounded-xl"
-                  />
+                    preload="auto"
+                    poster="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=700&auto=format&fit=crop&q=80"
+                    className="h-full w-full object-cover"
+                  >
+                    <source src="/videos/hero-preview.mp4" type="video/mp4" />
+                  </video>
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
                   
                   {/* Top Badges */}
