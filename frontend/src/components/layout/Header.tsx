@@ -1,432 +1,339 @@
-// KS Hub header & Saarthi 2.0 integration verified
-'use client'
+'use client';
 
-import { useState, useEffect, useCallback, Suspense } from 'react'
-import Link from 'next/link'
-import Image from 'next/image'
-import { usePathname } from 'next/navigation'
+import { useState, useEffect, Suspense } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import {
-  Mail,
-  Globe,
-  Heart,
-  ShoppingBag,
-  Bell,
   Menu,
   X,
-  ChevronDown,
-  Zap,
+  Heart,
+  ShoppingBag,
   Sun,
   Moon,
-} from 'lucide-react'
-import SearchBar from './SearchBar'
-import CategoryDropdown from './CategoryDropdown'
-import ProfileDropdown from './ProfileDropdown'
-import EstimateModal from './EstimateModal'
-import { useCountry } from '@/context/CountryContext'
-import { useAuth } from '@/context/AuthContext'
-import { useTheme } from '@/context/ThemeContext'
-import { useLanguage } from '@/context/LanguageContext'
+  Globe,
+  ChevronDown,
+  Gift,
+  ArrowRight,
+  Zap,
+  Search,
+} from 'lucide-react';
+import { useAuth } from '@/context/AuthContext';
+import { useTheme } from '@/context/ThemeContext';
+import { useCountry } from '@/context/CountryContext';
+import { useLanguage } from '@/context/LanguageContext';
+import SearchBar from './SearchBar';
+import CategoryDropdown from './CategoryDropdown';
+import ProfileDropdown from './ProfileDropdown';
+import CountrySelectorModal from './CountrySelectorModal';
+import EstimateModal from './EstimateModal';
+import ReferEarnModal from './ReferEarnModal';
 
-function RouteWatcher({ onClose, onPathChange }: { onClose: () => void; onPathChange: (p: string) => void }) {
-  const pathname = usePathname()
-  useEffect(() => {
-    onClose()
-    if (pathname) onPathChange(pathname)
-  }, [pathname, onClose, onPathChange])
-  return null
-}
+function HeaderContent() {
+  const pathname = usePathname();
+  const { user } = useAuth();
+  const { theme, toggleTheme } = useTheme();
+  const { selectedCountry, selectedCurrency, setIsCountryModalOpen, setIsReferModalOpen } = useCountry();
+  const { t } = useLanguage();
 
-const mainNavLinks = [
-  { label: 'Home', href: '/' },
-  { label: 'About Us', href: '/about' },
-  { label: 'How It Works', href: '/how-it-works' },
-]
-
-export default function Header() {
-  const [currentPath, setCurrentPath] = useState('/')
-  const [scrolled, setScrolled] = useState(false)
-  const [mobileOpen, setMobileOpen] = useState(false)
-  const [estimateOpen, setEstimateOpen] = useState(false)
-  const [toastMessage, setToastMessage] = useState('')
-
-  const {
-    selectedCountry,
-    selectedCurrency,
-    setIsCountryModalOpen,
-    setIsReferModalOpen,
-    claimDiscount,
-    isDiscountClaimed,
-  } = useCountry()
-  const { user, isLoggedIn } = useAuth()
-  const { theme, toggleTheme } = useTheme()
-  const { t } = useLanguage()
-
-  const handleCloseMobile = useCallback(() => {
-    setMobileOpen(false)
-  }, [])
+  const [itemCount, setItemCount] = useState(0);
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [estimateOpen, setEstimateOpen] = useState(false);
+  const [isDiscountClaimed, setIsDiscountClaimed] = useState(false);
+  const [toastMessage, setToastMessage] = useState('');
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    const readCart = () => {
+      try {
+        const stored = localStorage.getItem('ks_cart');
+        const arr = stored ? JSON.parse(stored) : [];
+        setItemCount(Array.isArray(arr) ? arr.length : 0);
+      } catch {
+        setItemCount(0);
+      }
+    };
+    readCart();
+    window.addEventListener('storage', readCart);
+    window.addEventListener('ks_cart_change', readCart);
+    return () => {
+      window.removeEventListener('storage', readCart);
+      window.removeEventListener('ks_cart_change', readCart);
+    };
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (toastMessage) {
+      const id = setTimeout(() => setToastMessage(''), 3500);
+      return () => clearTimeout(id);
+    }
+  }, [toastMessage]);
 
   const handleClaimOffer = () => {
-    const code = claimDiscount()
-    setToastMessage(`✓ 20% OFF coupon ${code} applied! Copied to clipboard.`)
-    setTimeout(() => setToastMessage(''), 3500)
-  }
+    setIsDiscountClaimed(true);
+    setToastMessage('🎉 Offer Claimed! Use code KSHUB20 at checkout for 20% OFF.');
+  };
+
+  const navLinks = [
+    { href: '/', label: 'Home' },
+    { href: '/about', label: 'About Us' },
+    { href: '/how-it-works', label: 'How It Works' },
+  ];
+
+  const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
 
   return (
     <>
-      <Suspense fallback={null}>
-        <RouteWatcher onClose={handleCloseMobile} onPathChange={setCurrentPath} />
-      </Suspense>
+      {/* ============================================================ */}
+      {/* TIER 1: Slim Announcement & Utility Bar (36px)               */}
+      {/* ============================================================ */}
+      <div className="bg-[#0F172A] text-slate-100 border-b border-slate-200/60">
+        <div className="max-w-7xl mx-auto h-9 px-3 sm:px-6 flex items-center justify-between gap-3 text-[11px] sm:text-xs">
+          {/* Left: Refer & Earn */}
+          <button
+            onClick={() => setIsReferModalOpen(true)}
+            className="group flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 hover:bg-emerald-500/15 border border-white/10 hover:border-emerald-400/50 text-emerald-300 hover:text-emerald-200 font-bold tracking-wide transition-all whitespace-nowrap"
+          >
+            <Gift size={13} className="text-emerald-400 group-hover:rotate-12 transition-transform" />
+            <span className="uppercase text-[10px] sm:text-[11px] font-black">Refer &amp; Earn Program</span>
+            <ArrowRight size={12} className="transition-transform group-hover:translate-x-0.5" />
+          </button>
 
+          {/* Center: Promo ticker */}
+          <div className="hidden md:flex items-center gap-2.5 min-w-0">
+            <span className="w-2 h-2 rounded-full bg-[#F59E0B] animate-pulse shrink-0" />
+            <span className="text-slate-300 truncate">
+              Festive Offer: <strong className="text-[#FBBF24] font-black">Flat 20% OFF</strong> on Premium Research Papers, Codebases &amp; Templates
+            </span>
+            <button
+              onClick={handleClaimOffer}
+              className="shrink-0 bg-[#F59E0B] hover:bg-[#D97706] text-white font-extrabold text-[10px] sm:text-[11px] px-3 py-1 rounded-full shadow-sm transition-transform hover:-translate-y-0.5"
+            >
+              {isDiscountClaimed ? 'CLAIMED ✓' : 'CLAIM 20% OFF →'}
+            </button>
+          </div>
+
+          {/* Right: Global selector */}
+          <button
+            onClick={() => setIsCountryModalOpen(true)}
+            className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-emerald-400/50 text-slate-100 font-medium transition-all whitespace-nowrap"
+            aria-label="Select country and currency"
+          >
+            <Globe size={13} className="text-emerald-400" />
+            <span className="font-bold">{selectedCountry.code} {selectedCountry.name}</span>
+            <span className="text-[#FBBF24] font-mono font-bold">({selectedCurrency.symbol} {selectedCurrency.code})</span>
+            <span className="hidden lg:inline text-emerald-300 text-[10px] font-semibold">• 195 Countries</span>
+            <ChevronDown size={12} />
+          </button>
+        </div>
+      </div>
+
+      {/* Claim toast */}
+      {toastMessage && (
+        <div className="bg-emerald-600 text-white text-xs font-bold py-1.5 px-4 text-center animate-in fade-in slide-in-from-top-1 duration-150">
+          {toastMessage}
+        </div>
+      )}
+
+      {/* ============================================================ */}
+      {/* TIER 2: Sticky Glassmorphic Main Navbar (72px)               */}
+      {/* ============================================================ */}
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-200 ${
-          scrolled ? 'shadow-lg shadow-black/10' : ''
+        className={`sticky top-0 z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-slate-200/60 dark:border-slate-700/60 transition-shadow duration-200 ${
+          scrolled ? 'shadow-md' : 'shadow-sm'
         }`}
       >
-        {/* ============================================================ */}
-        {/* TIER 1: Top Notification Bar (Refer & Earn + 20% OFF Promo) */}
-        {/* ============================================================ */}
-        <div className="bg-[#F0FDF4] text-[#0F172A] dark:bg-[#0B1D36] dark:text-slate-100 border-b border-[#E2E8F0] dark:border-white/10 py-1.5 px-3 sm:px-6">
-          <div className="max-w-[1440px] mx-auto flex items-center justify-between text-[11px] sm:text-xs">
-            {/* Left: Refer & Earn Pill */}
+        <div className="max-w-7xl mx-auto h-[72px] px-3 sm:px-6 flex items-center justify-between gap-2 lg:gap-4">
+          {/* Left: Brand */}
+          <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
+            <div className="relative w-10 h-10 rounded-full overflow-hidden ring-2 ring-emerald-500/30 bg-white shadow-sm transition-transform group-hover:scale-105">
+              <Image src="/images/ks-hub-logo.jpg" alt="KS Hub Logo" fill sizes="40px" className="object-cover" />
+            </div>
+            <div className="leading-tight">
+              <span className="block text-base font-black text-[#0F172A] dark:text-white tracking-tight">KS Hub</span>
+              <span className="block text-[10px] text-slate-500 dark:text-slate-400 font-medium">A product by Karya Saarthi</span>
+            </div>
+          </Link>
+
+          {/* Center-Left: Nav links */}
+          <nav className="hidden lg:flex items-center gap-1 shrink-0">
+            {navLinks.map(l => (
+              <Link
+                key={l.href}
+                href={l.href}
+                className={`px-3.5 py-2 rounded-full text-sm font-medium transition-colors ${
+                  isActive(l.href)
+                    ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 font-semibold'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-emerald-700 hover:bg-slate-100/80 dark:hover:bg-white/5'
+                }`}
+              >
+                {l.label}
+              </Link>
+            ))}
+            <CategoryDropdown variant="light" label="Categories" />
+          </nav>
+
+          {/* Center-Right: Command search */}
+          <div className="hidden md:flex flex-1 min-w-0 items-center justify-center px-1 lg:px-2">
+            <div className="relative w-full max-w-[220px] lg:max-w-[300px]">
+              <SearchBar compact={true} />
+              <kbd className="hidden lg:flex absolute top-1/2 -translate-y-1/2 right-2 items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-[10px] font-semibold text-slate-500 dark:text-slate-300 pointer-events-none">
+                ⌘K
+              </kbd>
+            </div>
+          </div>
+
+          {/* Right: Actions */}
+          <div className="flex items-center gap-0.5 sm:gap-1 shrink-0">
             <button
-              onClick={() => setIsReferModalOpen(true)}
-              className="flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white border border-teal-200 text-teal-700 dark:bg-white/10 dark:border-teal-700 dark:text-teal-300 dark:hover:bg-white/20 font-bold tracking-wide transition-all group shadow-sm text-left"
+              type="button"
+              onClick={toggleTheme}
+              className="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-amber-300 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
+              title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
             >
-              <span>⭐</span>
-              <span className="uppercase text-[11px] font-black">REFER &amp; EARN PROGRAM &rarr;</span>
+              {theme === 'dark' ? <Sun size={17} className="text-amber-400" /> : <Moon size={17} />}
             </button>
 
-            {/* Right: Festive Offer Promo */}
-            <div className="flex items-center gap-2.5">
-              <span className="w-2 h-2 rounded-full bg-[#F59E0B] animate-pulse"></span>
-              <span
-                onClick={handleClaimOffer}
-                className="text-[#0F172A]/90 dark:text-slate-200 text-xs hover:text-[#0F172A] dark:hover:text-white cursor-pointer hidden sm:inline"
-              >
-                Festive Offer: <strong className="text-[#B45309] font-black">Flat 20% OFF</strong> on Premium Research Papers, Codebases &amp; Templates
-              </span>
+            <Link
+              href="/wishlist"
+              className="hidden sm:flex w-9 h-9 rounded-full items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10 hover:text-rose-500 transition-colors"
+              aria-label="Wishlist"
+              title="Wishlist"
+            >
+              <Heart size={18} />
+            </Link>
 
-              <button
-                onClick={handleClaimOffer}
-                className="bg-[#F59E0B] hover:bg-[#D97706] text-white font-extrabold text-[10px] sm:text-[11px] px-3 py-1 rounded-full shadow-sm transition-transform hover:scale-105"
-              >
-                {isDiscountClaimed ? 'CLAIMED 20% OFF ✓' : 'CLAIM 20% OFF →'}
-              </button>
+            <Link
+              href="/cart"
+              className="relative w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
+              aria-label={`Cart with ${itemCount} items`}
+              title="Cart"
+            >
+              <ShoppingBag size={18} />
+              {itemCount > 0 && (
+                <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-[16px] px-1 rounded-full bg-emerald-600 text-white text-[9px] font-black flex items-center justify-center ring-2 ring-white dark:ring-slate-900">
+                  {itemCount > 9 ? '9+' : itemCount}
+                </span>
+              )}
+            </Link>
+
+            <div className="hidden sm:block">
+              <ProfileDropdown variant="light" />
             </div>
+
+            <button
+              onClick={() => setEstimateOpen(true)}
+              className="ml-1 hidden sm:flex items-center gap-1.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-semibold text-xs sm:text-sm rounded-full px-4 lg:px-5 py-2.5 shadow-md shadow-emerald-600/20 hover:shadow-lg hover:shadow-emerald-600/30 transition-all duration-200 whitespace-nowrap"
+            >
+              <Zap size={15} className="fill-white" />
+              <span className="whitespace-nowrap">{t('nav.estimate', 'Request Resource')}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen(true)}
+              className="lg:hidden w-9 h-9 rounded-full flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
+              aria-label="Open menu"
+            >
+              <Menu size={20} />
+            </button>
           </div>
         </div>
+      </header>
 
-        {/* Claim Toast Notice */}
-        {toastMessage && (
-          <div className="bg-teal-600 text-white text-xs font-bold py-1.5 px-4 text-center animate-in fade-in slide-in-from-top-1 duration-150">
-            {toastMessage}
-          </div>
-        )}
-
-        {/* ============================================================ */}
-        {/* TIER 2: Sub-top Utility Bar (Contacts + 195 Countries Selector) */}
-        {/* ============================================================ */}
-        <div className="bg-[#F8FAFC] text-[#0F172A] dark:bg-[#0B1D36] dark:text-slate-100 border-b border-[#E2E8F0] dark:border-white/10 py-1.5 px-3 sm:px-6">
-          <div className="max-w-[1440px] mx-auto flex items-center justify-end flex-wrap gap-2">
-            {/* Right: 195 Country & Currency & Language Dropdown */}
-            <div className="flex items-center gap-2">
+      {/* ============================================================ */}
+      {/* Mobile Drawer                                                 */}
+      {/* ============================================================ */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-[60] lg:hidden">
+          <div className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
+          <div className="absolute top-0 right-0 h-full w-[86%] max-w-sm bg-white dark:bg-slate-900 shadow-2xl animate-in slide-in-from-right duration-200 flex flex-col">
+            <div className="flex items-center justify-between px-4 h-16 border-b border-slate-200 dark:border-slate-700">
+              <span className="text-sm font-black text-[#0F172A] dark:text-white">Menu</span>
               <button
-                onClick={() => setIsCountryModalOpen(true)}
-                className="flex items-center gap-2 bg-white hover:bg-slate-50 border border-[#CBD5E1] px-3 py-1 rounded-full text-xs font-medium text-[#0F172A] dark:bg-white/10 dark:hover:bg-white/20 dark:border-white/15 dark:text-slate-100 transition-all hover:border-teal-500 dark:hover:border-teal-500 shadow-xs"
-                aria-label="Select Country and Currency"
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                className="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10"
+                aria-label="Close menu"
               >
-                <Globe size={13} className="text-teal-600" />
-                <span className="font-bold">{selectedCountry.code} {selectedCountry.name}</span>
-                <span className="text-[#B45309] font-mono font-bold">
-                  ({selectedCurrency.symbol} {selectedCurrency.code})
-                </span>
-                <span className="text-teal-700 text-[11px] font-semibold underline underline-offset-1 flex items-center gap-0.5">
-                  195 Countries
-                  <ChevronDown size={11} />
-                </span>
+                <X size={20} />
               </button>
             </div>
-          </div>
-        </div>
 
-        {/* ============================================================ */}
-        {/* TIER 3: Main Navbar (Light / Dark Mode Adaptive)             */}
-        {/* ============================================================ */}
-        <div className="bg-white dark:bg-[#0B1D36] border-b border-gray-100 dark:border-white/10 shadow-sm transition-colors duration-200">
-          <div className="max-w-[1440px] mx-auto px-3 sm:px-6">
-            <div className="flex items-center justify-between gap-2 lg:gap-4 h-16">
-              
-              {/* Left: Brand Logo & Links */}
-              <div className="flex items-center gap-4 lg:gap-6 shrink-0">
-                <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
-                  <div className="relative w-10 h-10 rounded-full overflow-hidden ring-2 ring-[#00E5FF]/30 bg-white shadow-sm shrink-0 transition-transform group-hover:scale-105">
-                    <Image
-                      src="/images/ks-hub-logo.jpg"
-                      alt="KS Hub Official Logo"
-                      fill
-                      className="object-cover"
-                      sizes="40px"
-                      priority
-                    />
-                  </div>
-                  <div className="flex flex-col leading-tight">
-                    <div className="flex items-baseline">
-                      <span className="text-[#0B2545] dark:text-white font-black text-xl tracking-tight">KS</span>
-                      <span className="text-[#D9A62E] font-black text-xl tracking-tight ml-1">Hub</span>
-                    </div>
-                    <span className="text-[10px] text-gray-500 dark:text-gray-400 font-medium tracking-normal">
-                      A product by Karya Saarthi
-                    </span>
-                  </div>
-                </Link>
-
-                {/* Primary Desktop Nav Links with Glowing Cyan Pill for Active Link */}
-                <nav className="hidden lg:flex items-center gap-1.5 xl:gap-2">
-                  <Link
-                    href="/"
-                    className={`text-xs lg:text-[13px] px-3.5 py-1.5 rounded-full transition-all whitespace-nowrap ${
-                      currentPath === '/'
-                        ? 'bg-[#00E5FF]/15 text-[#00E5FF] border border-[#00E5FF]/30 font-bold shadow-[0_0_12px_rgba(0,229,255,0.2)]'
-                        : 'text-gray-700 dark:text-gray-200 hover:text-[#0B2545] dark:hover:text-white hover:bg-gray-100/70 dark:hover:bg-white/10 font-semibold'
-                    }`}
-                  >
-                    {t('nav.home', 'Home')}
-                  </Link>
-                  <Link
-                    href="/about"
-                    className={`text-xs lg:text-[13px] px-3.5 py-1.5 rounded-full transition-all whitespace-nowrap ${
-                      currentPath === '/about'
-                        ? 'bg-[#00E5FF]/15 text-[#00E5FF] border border-[#00E5FF]/30 font-bold shadow-[0_0_12px_rgba(0,229,255,0.2)]'
-                        : 'text-gray-700 dark:text-gray-200 hover:text-[#0B2545] dark:hover:text-white hover:bg-gray-100/70 dark:hover:bg-white/10 font-semibold'
-                    }`}
-                  >
-                    {t('nav.about', 'About Us')}
-                  </Link>
-                  <Link
-                    href="/how-it-works"
-                    className={`text-xs lg:text-[13px] px-3.5 py-1.5 rounded-full transition-all whitespace-nowrap ${
-                      currentPath === '/how-it-works'
-                        ? 'bg-[#00E5FF]/15 text-[#00E5FF] border border-[#00E5FF]/30 font-bold shadow-[0_0_12px_rgba(0,229,255,0.2)]'
-                        : 'text-gray-700 dark:text-gray-200 hover:text-[#0B2545] dark:hover:text-white hover:bg-gray-100/70 dark:hover:bg-white/10 font-semibold'
-                    }`}
-                  >
-                    {t('nav.how_it_works', 'How It Works')}
-                  </Link>
-                  <CategoryDropdown variant="light" label={t('nav.categories', 'Categories')} />
-                </nav>
-              </div>
-
-              {/* Center / Space: Compact Search Bar */}
-              <div className="hidden md:flex flex-1 min-w-0 items-center justify-center px-1 lg:px-3">
+            <div className="p-4 space-y-4 overflow-y-auto flex-1">
+              <div className="md:hidden">
                 <SearchBar compact={true} />
               </div>
 
-              {/* Right: Theme Toggle, Auth & Request Resource */}
-              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                {/* Theme Toggle Button (Desktop & Tablet) */}
-                <button
-                  type="button"
-                  onClick={toggleTheme}
-                  className="w-9 h-9 rounded-full flex items-center justify-center border border-gray-200 dark:border-white/15 bg-gray-50 dark:bg-white/10 text-gray-700 dark:text-amber-300 hover:bg-gray-100 dark:hover:bg-white/20 transition-all shadow-sm"
-                  title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-                  aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-                >
-                  {theme === 'dark' ? (
-                    <Sun size={17} className="text-amber-400" />
-                  ) : (
-                    <Moon size={16} className="text-gray-700" />
-                  )}
-                </button>
-
-                {/* Cart Icon with Counter */}
-                <Link
-                  href="/cart"
-                  className="relative p-2 text-gray-700 dark:text-gray-200 hover:text-[#0B2545] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10 rounded-full transition-colors"
-                  aria-label="Shopping Cart"
-                >
-                  <ShoppingBag size={18} />
+              <nav className="flex flex-col gap-1">
+                {navLinks.map(l => (
+                  <Link
+                    key={l.href}
+                    href={l.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={`px-3 py-2.5 rounded-xl text-sm font-medium ${
+                      isActive(l.href)
+                        ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300'
+                        : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5'
+                    }`}
+                  >
+                    {l.label}
+                  </Link>
+                ))}
+                <Link href="/categories" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5">
+                  Categories
                 </Link>
-
-                {/* Wishlist */}
-                <Link
-                  href="/wishlist"
-                  className="hidden sm:flex relative p-2 text-gray-700 dark:text-gray-200 hover:text-[#0B2545] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10 rounded-full transition-colors"
-                  aria-label="Wishlist"
-                >
-                  <Heart size={18} />
+                <Link href="/wishlist" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5">
+                  Wishlist
                 </Link>
+                <Link href="/cart" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5">
+                  Cart ({itemCount})
+                </Link>
+              </nav>
 
-                {/* Sign In / Profile Dropdown */}
-                <ProfileDropdown variant="light" />
-
-                {/* Request Resource Primary CTA */}
+              <div className="grid grid-cols-1 gap-2 pt-2">
                 <button
-                  onClick={() => setEstimateOpen(true)}
-                  className="hidden sm:flex items-center gap-1.5 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-full transition-all shadow-md hover:shadow-lg shrink-0 hover:opacity-95 whitespace-nowrap"
-                  style={{ background: '#0E9E83' }}
+                  onClick={() => { setMobileOpen(false); setEstimateOpen(true); }}
+                  className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-full text-white font-bold text-sm bg-gradient-to-r from-emerald-600 to-teal-600"
                 >
-                  <span className="whitespace-nowrap">{t('nav.estimate', 'Request Resource')}</span>
+                  <Zap size={15} className="fill-white" />
+                  <span>Request Resource</span>
                 </button>
-
-                {/* Mobile Menu Hamburger */}
-                <button
-                  onClick={() => setMobileOpen(prev => !prev)}
-                  className="lg:hidden p-2 text-gray-700 dark:text-gray-200 hover:text-black dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10 rounded-lg transition-colors ml-1"
-                  aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-                >
-                  {mobileOpen ? <X size={22} /> : <Menu size={22} />}
-                </button>
+                {!user && (
+                  <Link
+                    href="/login"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-full bg-white border border-slate-300 text-slate-900 font-bold text-sm"
+                  >
+                    Sign In
+                  </Link>
+                )}
               </div>
-            </div>
-
-            {/* Mobile Search Bar Row (<768px) */}
-            <div className="md:hidden pb-3 pt-1">
-              <SearchBar compact={true} />
             </div>
           </div>
         </div>
+      )}
 
-        {/* Mobile Navigation Drawer */}
-        {mobileOpen && (
-          <div className="lg:hidden border-t border-gray-100 dark:border-white/10 bg-white dark:bg-[#07172C] shadow-2xl animate-in slide-in-from-top-2 duration-150 max-h-[85vh] overflow-y-auto">
-            <nav className="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-2">
-              
-              {/* Promo Banner Mobile Shortcut */}
-              <div
-                onClick={handleClaimOffer}
-                className="p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-center cursor-pointer mb-1"
-              >
-                <span className="text-[10px] font-black uppercase tracking-wider text-black bg-[#FFB800] px-2 py-0.5 rounded-full inline-block mb-1">
-                  Special Offer
-                </span>
-                <p className="text-xs font-bold text-gray-900 dark:text-white">
-                  Flat 20% OFF on Research Papers, Codebases &amp; Templates
-                </p>
-                <p className="text-[11px] text-[#0E9E83] dark:text-[#00E5FF] font-semibold mt-0.5">
-                  Tap to copy code: KARYA20
-                </p>
-              </div>
-
-              {/* Saarthi Xpress Mobile CTA */}
-              <button
-                onClick={() => {
-                  setMobileOpen(false)
-                  setEstimateOpen(true)
-                }}
-                className="w-full py-2.5 px-4 rounded-xl font-black text-xs text-black flex items-center justify-center gap-2 shadow-sm"
-                style={{ background: '#FFB800' }}
-              >
-                <Zap size={14} className="fill-black" />
-                <span>Request a Resource (Saarthi Xpress)</span>
-              </button>
-
-              {/* Main Links */}
-              <div className="py-2 space-y-1">
-                <Link
-                  href="/"
-                  onClick={() => setMobileOpen(false)}
-                  className="block text-sm font-semibold text-gray-700 dark:text-gray-200 hover:text-black dark:hover:text-white px-3 py-2 rounded-lg hover:bg-gray-50 dark:hover:bg-white/10 transition-colors"
-                >
-                  {t('nav.home', 'Home')}
-                </Link>
-                <Link
-                  href="/about"
-                  onClick={() => setMobileOpen(false)}
-                  className="block text-sm font-semibold text-gray-700 dark:text-gray-200 hover:text-black dark:hover:text-white px-3 py-2 rounded-lg hover:bg-gray-50 dark:hover:bg-white/10 transition-colors"
-                >
-                  {t('nav.about', 'About Us')}
-                </Link>
-                <Link
-                  href="/how-it-works"
-                  onClick={() => setMobileOpen(false)}
-                  className="block text-sm font-semibold text-gray-700 dark:text-gray-200 hover:text-black dark:hover:text-white px-3 py-2 rounded-lg hover:bg-gray-50 dark:hover:bg-white/10 transition-colors"
-                >
-                  {t('nav.how_it_works', 'How It Works')}
-                </Link>
-                <Link
-                  href="/categories"
-                  onClick={() => setMobileOpen(false)}
-                  className="block text-sm font-semibold text-gray-700 dark:text-gray-200 hover:text-black dark:hover:text-white px-3 py-2 rounded-lg hover:bg-gray-50 dark:hover:bg-white/10 transition-colors"
-                >
-                  {t('nav.categories', 'Categories')}
-                </Link>
-                <Link
-                  href="/post-project"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center gap-2 text-sm font-bold text-white px-3 py-2.5 rounded-xl mt-2 shadow"
-                  style={{ background: '#0E9E83' }}
-                >
-                  <span>Submit a Resource</span>
-                </Link>
-              </div>
-
-              {/* Country & Support Contact Details in Mobile Menu */}
-              <div className="pt-3 border-t border-gray-100 dark:border-white/10 flex flex-col gap-2">
-                {/* Theme Mode Toggle Row in Mobile */}
-                <button
-                  onClick={toggleTheme}
-                  className="w-full flex items-center justify-between p-3 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-xs font-semibold text-gray-800 dark:text-gray-200"
-                >
-                  <span className="flex items-center gap-2">
-                    {theme === 'dark' ? (
-                      <Sun size={15} className="text-amber-400" />
-                    ) : (
-                      <Moon size={15} className="text-gray-600" />
-                    )}
-                    <span>Appearance:</span>
-                  </span>
-                  <span className="font-bold text-[#0B2545] dark:text-white capitalize">
-                    {theme} Mode ({theme === 'dark' ? '☀️ Switch to Light' : '🌙 Switch to Dark'})
-                  </span>
-                </button>
-
-                <button
-                  onClick={() => {
-                    setMobileOpen(false)
-                    setIsCountryModalOpen(true)
-                  }}
-                  className="w-full flex items-center justify-between p-3 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-xs font-semibold text-gray-800 dark:text-gray-200"
-                >
-                  <span className="flex items-center gap-2">
-                    <Globe size={15} className="text-[#0E9E83]" />
-                    <span>Country &amp; Currency:</span>
-                  </span>
-                  <span className="font-bold text-[#0B2545] dark:text-white">
-                    {selectedCountry.name} ({selectedCurrency.symbol} {selectedCurrency.code})
-                  </span>
-                </button>
-
-                <div className="grid grid-cols-1 gap-2 pt-1">
-                  <a
-                    href="mailto:support@karyasaarthi.com"
-                    className="flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-white font-bold text-xs shadow-sm"
-                    style={{ background: '#0D9488' }}
-                  >
-                    <Mail size={13} />
-                    <span>Email Us</span>
-                  </a>
-                </div>
-              </div>
-
-            </nav>
-          </div>
-        )}
-      </header>
-
-      {/* Responsive Spacer so page content starts cleanly below 3-tier header */}
-      <div className="h-[156px] md:h-[148px]" aria-hidden="true" />
-
-      {/* Estimate Modal */}
-      <EstimateModal
-        isOpen={estimateOpen}
-        onClose={() => setEstimateOpen(false)}
-      />
+      {/* Modals */}
+      <CountrySelectorModal />
+      <ReferEarnModal />
+      <EstimateModal isOpen={estimateOpen} onClose={() => setEstimateOpen(false)} />
     </>
-  )
+  );
+}
+
+export default function Header() {
+  return (
+    <Suspense fallback={null}>
+      <HeaderContent />
+    </Suspense>
+  );
 }

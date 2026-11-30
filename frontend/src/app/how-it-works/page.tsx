@@ -7,7 +7,7 @@ import { useLanguage } from '@/context/LanguageContext';
 export default function HowItWorksPage() {
   const { t, formatNumber } = useLanguage();
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-28 pb-16 scroll-mt-28">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 scroll-mt-28">
       <div className="text-center max-w-3xl mx-auto mb-16">
         <span
           className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3 inline-block"
