@@ -46,7 +46,7 @@ export default function EstimateModal({ isOpen, onClose }: EstimateModalProps) {
       <div className="relative w-full max-w-lg bg-white dark:bg-[#081E37] rounded-3xl shadow-2xl border border-gray-100 dark:border-white/10 overflow-hidden">
         
         {/* Header */}
-        <div className="p-6 pb-4 border-b border-gray-100 flex items-center justify-between" style={{ background: '#0B2545' }}>
+        <div className="p-6 pb-4 border-b border-gray-100 flex items-center justify-between" style={{ background: '#0D9488' }}>
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-[#0E9E83] text-white flex items-center justify-center shadow-md font-bold">
               <Calculator size={22} />
@@ -160,7 +160,7 @@ export default function EstimateModal({ isOpen, onClose }: EstimateModalProps) {
             <a
               href={`mailto:support@karyasaarthi.com?subject=Resource%20Request&body=${whatsappMessage}`}
               className="py-2.5 px-3 rounded-full font-bold text-xs text-white shadow flex items-center justify-center gap-2 transition-transform hover:-translate-y-0.5"
-              style={{ background: '#0B2545' }}
+              style={{ background: '#0D9488' }}
             >
               <Mail size={15} />
               <span>Email Request</span>

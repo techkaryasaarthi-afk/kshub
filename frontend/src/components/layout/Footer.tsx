@@ -22,25 +22,22 @@ export default function Footer() {
   const { t } = useLanguage();
 
   return (
-    <footer className="w-full bg-slate-50 dark:bg-[#0B2545] text-gray-700 dark:text-gray-300 border-t border-gray-200/80 dark:border-white/10 transition-colors duration-200 overflow-hidden">
+    <footer className="w-full bg-slate-50 dark:bg-[#0B1D36] text-gray-700 dark:text-gray-300 border-t border-gray-200/80 dark:border-white/10 transition-colors duration-200 overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-8">
         
         {/* ============================================================ */}
         {/* 0. Top Lead Capture: Knowledge Newsletter Strip              */}
         {/* ============================================================ */}
-        <div className="mb-12 p-6 sm:p-8 lg:p-10 rounded-3xl bg-gradient-to-br from-[#0B2545] via-[#081E37] to-[#041628] dark:from-[#081E37] dark:via-[#061528] dark:to-[#081E37] text-white flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xl border border-gray-200/20 dark:border-[#00E5FF]/20 relative overflow-hidden">
-          {/* Subtle Ambient Glow in Dark Mode */}
-          <div className="absolute -right-16 -top-16 w-64 h-64 bg-[#00E5FF]/10 rounded-full blur-3xl pointer-events-none" />
-          
+        <div className="mb-12 p-6 sm:p-8 lg:p-10 rounded-3xl bg-gradient-to-r from-teal-50 to-emerald-50 text-[#0F172A] dark:from-slate-900 dark:to-slate-900 dark:text-slate-100 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-sm border border-[#E2E8F0] dark:border-slate-800 relative overflow-hidden">
           <div className="space-y-1.5 text-center lg:text-left relative z-10 max-w-xl">
-            <div className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-[#FFB800] bg-white/10 dark:bg-[#00E5FF]/10 dark:text-[#00E5FF] px-3 py-0.5 rounded-full mb-1 border border-white/10 dark:border-[#00E5FF]/30">
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-amber-800 bg-amber-100 border border-amber-200 px-3 py-0.5 rounded-full mb-1">
               <Zap size={12} className="fill-current" />
               <span>VIP Knowledge Briefing</span>
             </div>
-            <h3 className="text-xl sm:text-2xl font-black tracking-tight text-white">
+            <h3 className="text-xl sm:text-2xl font-black tracking-tight text-[#0F172A] dark:text-white">
               Subscribe to our Knowledge Newsletter
             </h3>
-            <p className="text-xs sm:text-sm text-gray-300 dark:text-gray-300/80 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#475569] dark:text-slate-300 leading-relaxed">
               Receive curated academic research preprints, verified source code drops, and exclusive 20% discount offers directly in your inbox.
             </p>
           </div>

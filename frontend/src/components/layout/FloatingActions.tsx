@@ -148,10 +148,9 @@ export default function FloatingActions() {
         <div className="fixed bottom-6 right-6 z-40 flex flex-col items-center gap-3">
           <button
             onClick={scrollToTop}
-            className={`w-12 h-12 rounded-full flex items-center justify-center text-white shadow-xl transition-all duration-300 hover:scale-110 active:scale-95 ${
+            className={`w-12 h-12 rounded-full flex items-center justify-center bg-white border border-[#E2E8F0] text-[#0F172A] dark:bg-slate-800 dark:border-slate-700 dark:text-slate-100 shadow-lg transition-all duration-300 hover:scale-110 active:scale-95 ${
               showScrollTop ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-4 pointer-events-none'
             }`}
-            style={{ background: '#0B2545' }}
             title="Back to Top"
             aria-label="Scroll to top of page"
           >
@@ -160,12 +159,11 @@ export default function FloatingActions() {
 
           <button
             onClick={() => setIsChatOpen(prev => !prev)}
-            className="w-12 h-12 rounded-full flex items-center justify-center text-white shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none focus:ring-4 focus:ring-[#0E9E83]/30"
-            style={{ background: '#0B2545' }}
+            className="w-12 h-12 rounded-full flex items-center justify-center bg-white border border-[#E2E8F0] text-teal-600 dark:bg-slate-800 dark:border-slate-700 dark:text-teal-400 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none focus:ring-4 focus:ring-teal-500/20"
             title="Saarthi 2.0 AI Assistant"
             aria-label={isChatOpen ? 'Close AI assistant' : 'Open AI assistant'}
           >
-            {isChatOpen ? <X size={22} /> : <MessageSquare size={22} className="fill-white" />}
+            {isChatOpen ? <X size={22} /> : <MessageSquare size={22} className="fill-teal-50" />}
           </button>
         </div>
       </aside>
@@ -176,7 +174,7 @@ export default function FloatingActions() {
       {isChatOpen && (
         <div className="fixed bottom-24 right-6 z-50 w-[calc(100vw-3rem)] max-w-sm sm:w-96 bg-white dark:bg-[#07172C] rounded-3xl shadow-2xl border border-gray-100 dark:border-white/10 overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200 flex flex-col max-h-[80vh]">
           {/* Header */}
-          <div className="p-4 pb-3 flex items-center justify-between text-white shrink-0" style={{ background: '#0B2545' }}>
+          <div className="p-4 pb-3 flex items-center justify-between text-white shrink-0" style={{ background: '#0D9488' }}>
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="w-10 h-10 rounded-full bg-white overflow-hidden ring-2 ring-[#00E5FF]/40 flex items-center justify-center shrink-0">
                 {/* eslint-disable-next-line @next/next/no-img-element */}

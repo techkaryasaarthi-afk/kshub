@@ -30,7 +30,7 @@ export default function ProfileDropdown({ variant = 'dark' }: ProfileDropdownPro
         <div className="flex items-center gap-2 shrink-0">
           <Link
             href="/login"
-            className="text-xs sm:text-sm font-bold bg-[#0B2545] dark:bg-white dark:text-[#0B2545] hover:bg-[#07172C] dark:hover:bg-white/90 text-white py-2 px-5 rounded-full shadow-sm hover:shadow transition-all"
+            className="text-xs sm:text-sm font-bold bg-white border border-[#CBD5E1] text-[#0F172A] hover:bg-slate-50 dark:bg-white/10 dark:border-white/15 dark:text-slate-100 dark:hover:bg-white/20 py-2 px-5 rounded-full shadow-sm hover:shadow transition-all"
           >
             Sign In
           </Link>
@@ -111,7 +111,7 @@ export default function ProfileDropdown({ variant = 'dark' }: ProfileDropdownPro
                 href="/admin"
                 onClick={() => setOpen(false)}
                 className="flex items-center gap-3 px-3 py-2 text-sm font-bold text-white rounded-xl shadow-sm transition-colors"
-                style={{ background: '#0B2545' }}
+                style={{ background: '#0D9488' }}
               >
                 <ShieldCheck size={16} className="text-[#0E9E83]" />
                 Admin Moderation Portal

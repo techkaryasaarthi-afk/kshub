@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import {
   BookOpen,
   Code2,
@@ -19,6 +18,7 @@ import {
   FileText,
   Terminal,
   Cpu,
+  Globe,
 } from 'lucide-react';
 import { ApiService } from '../services/api.service';
 import ProjectCard from '@/components/project/ProjectCard';
@@ -199,20 +199,23 @@ export default function HomePage() {
               <div className="bg-white dark:bg-[#081E37] rounded-3xl border border-gray-200/80 dark:border-white/10 shadow-2xl overflow-hidden transition-transform hover:scale-[1.01] duration-300">
                 
                 {/* Visual Header / Mockup Banner */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900">
-                  <Image
-                    src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=700&auto=format&fit=crop&q=80"
-                    alt="Code & Research Preview Mockup"
-                    fill
-                    className="object-cover"
-                    sizes="450px"
-                    priority
-                  />
+                <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-slate-900">
+                  <video
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    preload="auto"
+                    poster="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=700&auto=format&fit=crop&q=80"
+                    className="h-full w-full object-cover"
+                  >
+                    <source src="/videos/hero-preview.mp4" type="video/mp4" />
+                  </video>
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
                   
                   {/* Top Badges */}
                   <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
-                    <span className="px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-wider bg-black/60 text-white backdrop-blur-md border border-white/20">
+                    <span className="px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-wider bg-white/95 dark:bg-slate-800/90 text-slate-800 backdrop-blur-sm border border-slate-200/80 dark:border-slate-700 shadow-xs">
                       Academic Thesis &amp; Code
                     </span>
                   </div>
@@ -222,7 +225,7 @@ export default function HomePage() {
                     <span className="bg-[#0E9E83]/90 px-2 py-0.5 rounded backdrop-blur-sm">
                       PYTHON • PYTORCH • IEEE PDF
                     </span>
-                    <span className="bg-black/60 px-2 py-0.5 rounded border border-white/20">
+                    <span className="bg-white/95 dark:bg-slate-800/90 text-slate-800 px-2 py-0.5 rounded border border-slate-200/80 dark:border-slate-700 backdrop-blur-sm shadow-xs">
                       SAMPLE PREVIEW
                     </span>
                   </div>
@@ -232,7 +235,7 @@ export default function HomePage() {
                 <div className="p-5 space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <div className="w-6 h-6 rounded-full bg-[#0B2545] text-white flex items-center justify-center text-[10px] font-bold">
+                      <div className="w-6 h-6 rounded-full bg-[#0D9488] text-white flex items-center justify-center text-[10px] font-bold">
                         RS
                       </div>
                       <span className="text-xs font-bold text-gray-700 dark:text-gray-300">
@@ -275,7 +278,7 @@ export default function HomePage() {
               </div>
 
               {/* Floating Pill 2: Plagiarism Free Guarantee */}
-              <div className="absolute -bottom-4 -left-3 hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-[#0B2545] text-white border border-white/20 shadow-2xl text-xs font-bold">
+              <div className="absolute -bottom-4 -left-3 hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-[#0D9488] text-white border border-white/20 shadow-2xl text-xs font-bold">
                 <ShieldCheck size={16} className="text-[#00E5FF]" />
                 <span>100% Plagiarism Free Guarantee</span>
               </div>
@@ -315,7 +318,7 @@ export default function HomePage() {
               <Link
                 key={cat.id || cat.slug}
                 href={`/category/${cat.slug}`}
-                className="p-5 rounded-2xl border border-gray-100 dark:border-white/10 bg-white dark:bg-[#07172C] hover:border-[#0E9E83]/40 hover:shadow-lg transition-all group text-left"
+                className="card-elevated p-5 group text-left h-full flex flex-col justify-between"
               >
                 <div
                   className="w-11 h-11 rounded-xl flex items-center justify-center mb-4 transition-colors"
@@ -367,10 +370,94 @@ export default function HomePage() {
           </div>
 
           {/* Cards Grid with Professional Thumbnail Images */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {trending.map((project: any) => (
               <ProjectCard key={project.id} project={project} />
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================ */}
+      {/* 4. Why KS Hub — Asymmetric Bento Grid                        */}
+      {/* ============================================================ */}
+      <section className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 w-full">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="badge-pill bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-700 mb-3">
+              <Sparkles size={12} /> The KS Hub Advantage
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] dark:text-white tracking-tight">
+              Why creators &amp; buyers trust KS Hub
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {/* Large feature tile (spans 1 col on mobile, 1 on md but taller) */}
+            <div className="card-elevated md:row-span-2 p-7 flex flex-col justify-between animate-fade-in-up">
+              <div className="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 p-3.5 flex items-center justify-center mb-5">
+                <ShieldCheck size={28} />
+              </div>
+              <div>
+                <span className="inline-block bg-emerald-50 text-emerald-700 text-xs font-bold px-3 py-1 rounded-full mb-3">
+                  100% VERIFIED QUALITY
+                </span>
+                <h3 className="text-xl font-bold text-slate-900 mb-2">
+                  100% Plagiarism-Checked &amp; Peer-Verified
+                </h3>
+                <p className="text-slate-600 text-sm leading-relaxed mb-5">
+                  Every thesis, research paper, and codebase undergoes strict originality screening and technical validation before listing — ensuring zero duplicate or broken files.
+                </p>
+                <ul className="space-y-2.5">
+                  <li className="flex items-center gap-2 text-sm text-slate-700">
+                    <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
+                    Turnitin / Plagiarism Report Included
+                  </li>
+                  <li className="flex items-center gap-2 text-sm text-slate-700">
+                    <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
+                    Compiled &amp; Tested Source Code
+                  </li>
+                  <li className="flex items-center gap-2 text-sm text-slate-700">
+                    <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
+                    Instant Refund Guarantee
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="card-elevated p-7 animate-fade-in-up">
+              <div className="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-500/10 flex items-center justify-center text-[#F59E0B] mb-5">
+                <Zap size={26} />
+              </div>
+              <h3 className="text-lg font-bold text-[#0F172A] dark:text-white mb-2">Instant Source Downloads</h3>
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Get clean ZIP archives, PDFs, and Figma files the second checkout completes.
+              </p>
+            </div>
+
+            <div className="card-elevated p-7 animate-fade-in-up">
+              <div className="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-500/10 flex items-center justify-center text-blue-600 dark:text-blue-300 mb-5">
+                <CheckCircle2 size={26} />
+              </div>
+              <h3 className="text-lg font-bold text-[#0F172A] dark:text-white mb-2">KYC Verified Creators</h3>
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Real, identity-verified authors — no anonymous or unverified sellers.
+              </p>
+            </div>
+
+            <div className="card-elevated p-7 md:col-span-2 animate-fade-in-up">
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-2xl bg-violet-50 dark:bg-violet-500/10 flex items-center justify-center text-violet-600 dark:text-violet-300 shrink-0">
+                  <Globe size={26} />
+                </div>
+                <div>
+                  <h3 className="text-lg font-bold text-[#0F172A] dark:text-white mb-1">Global 195-Country Payouts</h3>
+                  <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    Multi-currency checkout and international creator payouts across 195+ countries with real-time conversion.
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>

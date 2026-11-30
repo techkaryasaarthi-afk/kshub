@@ -4,7 +4,6 @@ import { useState, useEffect, useRef, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import Script from 'next/script';
 import { Lock, Mail, ArrowRight, AlertCircle, Sparkles, KeyRound, ShieldCheck, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { supabase } from '@/lib/supabase';
@@ -28,6 +27,20 @@ function LoginContent() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
+
+  // Load Google Identity Services script on mount (replaces next/script to avoid TS2322)
+  useEffect(() => {
+    const src = 'https://accounts.google.com/gsi/client';
+    if (document.querySelector(`script[src="${src}"]`)) return;
+    const script = document.createElement('script');
+    script.src = src;
+    script.async = true;
+    script.defer = true;
+    document.body.appendChild(script);
+    return () => {
+      script.remove();
+    };
+  }, []);
 
   const handlePasswordSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -218,9 +231,8 @@ function LoginContent() {
   };
 
   return (
-    <div className="max-w-md mx-auto px-4 py-16">
-      <Script src="https://accounts.google.com/gsi/client" strategy="afterInteractive" />
-      <div className="bg-white dark:bg-[#07172C] rounded-3xl border border-gray-100 dark:border-white/10 p-8 sm:p-10 shadow-xl">
+    <div className="max-w-md mx-auto px-4 section-space">
+      <div className="card-elevated shadow-xl p-8 sm:p-10">
         <div className="text-center mb-6">
           <Link href="/" className="inline-flex flex-col items-center gap-2 mb-3 group">
             <div className="relative w-14 h-14 rounded-full overflow-hidden shadow-md ring-2 ring-[#0E9E83]/30 bg-white transition-transform group-hover:scale-105">
@@ -375,7 +387,7 @@ function LoginContent() {
                   type="submit"
                   disabled={loading}
                   className="w-full py-3 rounded-full font-bold text-white text-sm shadow flex items-center justify-center gap-2"
-                  style={{ background: '#0B2545' }}
+                  style={{ background: '#0D9488' }}
                 >
                   <KeyRound size={15} />
                   <span>{loading ? 'Sending Code...' : 'Send 6-Digit OTP'}</span>

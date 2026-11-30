@@ -59,7 +59,7 @@ export default function ProjectCard({
       {/* 1. Card Media Thumbnail */}
       <Link
         href={`/project/${project.slug}`}
-        className="relative block aspect-[16/10] w-full overflow-hidden bg-slate-900 select-none"
+        className="relative block aspect-[16/10] w-full overflow-hidden bg-slate-100 select-none"
       >
         <Image
           src={imgError ? 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=700&auto=format&fit=crop&q=80' : thumb.imageUrl}
@@ -75,7 +75,7 @@ export default function ProjectCard({
 
         {/* Top Badges: Category */}
         <div className="absolute top-2.5 left-2.5 z-10 pointer-events-none">
-          <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-black/60 backdrop-blur-md text-white border border-white/20 shadow-sm">
+          <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-white/95 dark:bg-slate-800/90 backdrop-blur-sm text-slate-800 border border-slate-200/80 dark:border-slate-700 shadow-xs">
             {project.category?.name || 'Knowledge Asset'}
           </span>
         </div>
@@ -86,7 +86,7 @@ export default function ProjectCard({
             {thumb.fileBadge}
           </span>
 
-          <span className="text-[9px] font-semibold text-white/80 bg-black/50 px-1.5 py-0.5 rounded backdrop-blur-xs">
+          <span className="text-[9px] font-semibold text-slate-800 bg-white/95 dark:bg-slate-800/90 px-1.5 py-0.5 rounded backdrop-blur-sm border border-slate-200/80 dark:border-slate-700 shadow-xs">
             {project.fileSize || 'Verified File'}
           </span>
         </div>
@@ -109,7 +109,7 @@ export default function ProjectCard({
                 href={project.creator?.id ? `/creator/${project.creator.id}` : '#'}
                 className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400 hover:text-[#0E9E83] dark:hover:text-[#0E9E83] transition-colors"
               >
-                <div className="w-5 h-5 rounded-full bg-[#0B2545] text-white flex items-center justify-center text-[9px] font-bold overflow-hidden shrink-0">
+                <div className="w-5 h-5 rounded-full bg-[#0D9488] text-white flex items-center justify-center text-[9px] font-bold overflow-hidden shrink-0">
                   {project.creator?.name ? project.creator.name.slice(0, 2).toUpperCase() : 'KS'}
                 </div>
                 <span className="font-semibold truncate max-w-[140px]">

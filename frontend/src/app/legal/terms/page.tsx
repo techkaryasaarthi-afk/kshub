@@ -65,7 +65,7 @@ export default function TermsPage() {
             >
               Privacy Policy
             </Link>
-            <span className="px-3.5 py-1.5 rounded-lg bg-white dark:bg-[#0B2545] text-[#0B2545] dark:text-[#00E5FF] shadow-xs">
+            <span className="px-3.5 py-1.5 rounded-lg bg-white dark:bg-[#0B1D36] text-[#0B2545] dark:text-[#00E5FF] shadow-xs">
               Terms of Service
             </span>
             <Link
@@ -83,7 +83,7 @@ export default function TermsPage() {
         <div className="bg-white dark:bg-[#081E37] rounded-3xl border border-gray-200/80 dark:border-white/10 p-6 sm:p-12 shadow-xl space-y-10 text-gray-700 dark:text-gray-300">
           
           {/* Executive Overview Highlight Card */}
-          <div className="p-5 sm:p-6 rounded-2xl bg-teal-50/60 dark:bg-[#0B2545]/60 border border-teal-200/60 dark:border-[#00E5FF]/20 flex items-start gap-4">
+          <div className="p-5 sm:p-6 rounded-2xl bg-teal-50/60 dark:bg-[#0B1D36]/60 border border-teal-200/60 dark:border-[#00E5FF]/20 flex items-start gap-4">
             <div className="w-10 h-10 rounded-xl bg-[#0E9E83]/15 dark:bg-[#00E5FF]/20 text-[#0E9E83] dark:text-[#00E5FF] flex items-center justify-center shrink-0 mt-0.5">
               <Scale size={20} />
             </div>
@@ -204,10 +204,10 @@ export default function TermsPage() {
 
           {/* Direct Assistance Contact Card */}
           <div className="border-t border-gray-100 dark:border-white/10 pt-8">
-            <div className="p-6 rounded-2xl bg-gradient-to-r from-[#0B2545] to-[#041628] text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg border border-white/10">
+            <div className="p-6 rounded-2xl bg-[#F1F5F9] text-[#0F172A] flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm border border-[#E2E8F0]">
               <div className="space-y-1 text-center sm:text-left">
                 <h4 className="font-bold text-sm sm:text-base">Need Legal Clarifications or Custom Licensing?</h4>
-                <p className="text-xs text-white/70">Connect with our corporate solutions desk for academic partnerships or enterprise terms.</p>
+                <p className="text-xs text-[#475569]">Connect with our corporate solutions desk for academic partnerships or enterprise terms.</p>
               </div>
               <a
                 href="mailto:support@karyasaarthi.com"

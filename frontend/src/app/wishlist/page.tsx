@@ -90,7 +90,7 @@ export default function WishlistPage() {
               <ProjectCard project={project} />
               <button
                 onClick={() => handleRemove(project.id)}
-                className="absolute top-2 right-2 z-20 w-7 h-7 rounded-full bg-black/60 hover:bg-red-600 text-white flex items-center justify-center transition-colors shadow-sm"
+                className="absolute top-2 right-2 z-20 w-7 h-7 rounded-full bg-white/95 dark:bg-slate-800/90 border border-slate-200 text-slate-700 hover:bg-red-600 hover:text-white hover:border-red-600 flex items-center justify-center transition-colors shadow-sm"
                 title="Remove from wishlist"
               >
                 <Trash2 size={13} />

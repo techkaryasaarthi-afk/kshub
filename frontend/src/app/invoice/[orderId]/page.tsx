@@ -86,7 +86,7 @@ function InvoiceContent() {
         <button
           onClick={() => window.print()}
           className="px-5 py-2.5 rounded-full text-xs font-bold text-white shadow flex items-center gap-2 hover:opacity-95 transition-opacity"
-          style={{ background: '#0B2545' }}
+          style={{ background: '#0D9488' }}
         >
           <Printer size={15} /> Print / Save as PDF
         </button>

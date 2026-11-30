@@ -181,7 +181,7 @@ export function GoogleAuthModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
       <div className="relative w-full max-w-md bg-white dark:bg-[#081E37] rounded-3xl shadow-2xl border border-gray-100 dark:border-white/10 overflow-hidden">
         {/* Top Header */}
-        <div className="p-6 pb-4 border-b border-gray-100 flex items-center justify-between" style={{ background: '#0B2545' }}>
+        <div className="p-6 pb-4 border-b border-gray-100 flex items-center justify-between" style={{ background: '#0D9488' }}>
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-white flex items-center justify-center shadow-md shrink-0">
               <svg className="w-5 h-5" viewBox="0 0 24 24">
@@ -387,7 +387,7 @@ export function GoogleAuthModal({
                 onClick={handleLaunchGoogleGis}
                 disabled={loading}
                 className="w-full py-2.5 rounded-full font-bold text-white text-xs shadow"
-                style={{ background: '#0B2545' }}
+                style={{ background: '#0D9488' }}
               >
                 {loading ? 'Verifying with Google...' : 'Launch Google One-Tap Popup'}
               </button>

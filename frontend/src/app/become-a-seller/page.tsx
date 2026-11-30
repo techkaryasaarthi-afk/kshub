@@ -3,7 +3,7 @@ import { DollarSign, Shield, Zap, CheckCircle2, TrendingUp, Users, ArrowRight } 
 
 export default function BecomeASellerPage() {
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14">
+    <div className="container-page section-space">
       {/* Hero Section */}
       <div className="text-center max-w-3xl mx-auto mb-16">
         <span
@@ -30,7 +30,7 @@ export default function BecomeASellerPage() {
 
       {/* Value Proposition Cards */}
       <div id="fees" className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
-        <div className="bg-white dark:bg-[#081E37] rounded-3xl border border-gray-100 dark:border-white/10 p-8 shadow-sm hover:shadow-lg transition-all">
+        <div className="card-elevated p-8 animate-fade-in-up">
           <div
             className="w-14 h-14 rounded-2xl flex items-center justify-center font-bold mb-6 bg-teal-50 dark:bg-white/5"
             style={{ color: '#0E9E83' }}
@@ -43,7 +43,7 @@ export default function BecomeASellerPage() {
           </p>
         </div>
 
-        <div id="guidelines" className="bg-white dark:bg-[#081E37] rounded-3xl border border-gray-100 dark:border-white/10 p-8 shadow-sm hover:shadow-lg transition-all">
+        <div id="guidelines" className="card-elevated p-8 animate-fade-in-up">
           <div
             className="w-14 h-14 rounded-2xl flex items-center justify-center font-bold mb-6 bg-amber-50 dark:bg-white/5"
             style={{ color: '#D9A62E' }}
@@ -56,7 +56,7 @@ export default function BecomeASellerPage() {
           </p>
         </div>
 
-        <div id="payouts" className="bg-white dark:bg-[#081E37] rounded-3xl border border-gray-100 dark:border-white/10 p-8 shadow-sm hover:shadow-lg transition-all">
+        <div id="payouts" className="card-elevated p-8 animate-fade-in-up">
           <div
             className="w-14 h-14 rounded-2xl flex items-center justify-center font-bold mb-6 bg-blue-50 dark:bg-white/5 text-[#0B2545] dark:text-cyan-400"
           >
