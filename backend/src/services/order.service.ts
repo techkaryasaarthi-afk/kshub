@@ -17,7 +17,7 @@ export class OrderService {
       throw new Error('Selected projects not found');
     }
 
-    const totalAmount = projects.reduce((sum, p) => sum + p.price, 0);
+    const totalAmount = (projects as any[]).reduce((sum: number, p: any) => sum + (Number(p?.price) || 0), 0);
     const platformFee = totalAmount * 0.1;
     const sellerEarnings = totalAmount * 0.9;
     const orderNumber = `KS-${Date.now().toString(36).toUpperCase()}-${Math.floor(1000 + Math.random() * 9000)}`;
@@ -39,7 +39,7 @@ export class OrderService {
         paymentMethod,
         paymentId: `PAY-${Date.now().toString(36).toUpperCase()}`,
         items: {
-          create: projects.map(p => ({
+          create: (projects as any[]).map((p: any) => ({
             projectId: p.id,
             price: p.price,
           })),
@@ -108,7 +108,7 @@ export class OrderService {
     if (!user) throw new Error('User not found');
     if (projects.length === 0) throw new Error('Selected projects not found');
 
-    const totalAmount = projects.reduce((sum, p) => sum + p.price, 0);
+    const totalAmount = (projects as any[]).reduce((sum: number, p: any) => sum + (Number(p?.price) || 0), 0);
     const platformFee = totalAmount * 0.1;
     const sellerEarnings = totalAmount * 0.9;
     const orderNumber = `KS-${Date.now().toString(36).toUpperCase()}-${Math.floor(1000 + Math.random() * 9000)}`;
@@ -150,7 +150,7 @@ export class OrderService {
         paymentMethod: 'RAZORPAY',
         razorpayOrderId,
         items: {
-          create: projects.map(p => ({
+          create: (projects as any[]).map((p: any) => ({
             projectId: p.id,
             price: p.price,
           })),
@@ -189,7 +189,7 @@ export class OrderService {
         email: user.email,
         phone: '9876543210',
       },
-      items: projects.map(p => ({ id: p.id, title: p.title, price: p.price })),
+      items: (projects as any[]).map((p: any) => ({ id: p.id, title: p.title, price: p.price })),
     };
   }
 
@@ -288,7 +288,7 @@ export class OrderService {
     await prisma.cartItem.deleteMany({
       where: {
         userId,
-        projectId: { in: order.items.map(i => i.projectId) },
+        projectId: { in: (order.items as any[]).map((i: any) => i.projectId) },
       },
     });
 
@@ -482,11 +482,11 @@ export class OrderService {
         status: order.status,
         escrowStatus: order.escrowStatus,
       },
-      items: order.items.map(item => ({
+      items: (order.items as any[]).map((item: any) => ({
         id: item.project.id,
         title: item.project.title,
         licenseType: item.project.licenseType || 'PERSONAL',
-        sellerName: item.project.creator.name,
+        sellerName: item.project.creator?.name || 'Seller',
         price: item.price,
       })),
       pricing: {
@@ -545,8 +545,8 @@ export class OrderService {
     });
 
     const projectMap = new Map();
-    orders.forEach(order => {
-      order.items.forEach(item => {
+    (orders as any[]).forEach((order: any) => {
+      ((order.items || []) as any[]).forEach((item: any) => {
         if (!projectMap.has(item.projectId)) {
           projectMap.set(item.projectId, {
             ...item.project,

@@ -17,10 +17,10 @@ export class CartService {
       orderBy: { createdAt: 'desc' },
     });
 
-    const total = items.reduce((acc, item) => acc + item.project.price, 0);
+    const total = (items as any[]).reduce((acc: number, item: any) => acc + (Number(item?.project?.price) || 0), 0);
 
     return {
-      items: items.map(i => i.project),
+      items: (items as any[]).map((i: any) => i.project),
       itemCount: items.length,
       totalAmount: total,
       currency: 'INR',

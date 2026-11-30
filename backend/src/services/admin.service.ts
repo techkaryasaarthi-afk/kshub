@@ -269,22 +269,22 @@ export class AdminService {
       }),
     ]);
 
-    const totalGMV = orders.reduce((sum, o) => sum + o.totalAmount, 0);
-    const platformRevenue = orders.reduce((sum, o) => sum + o.platformFee, 0);
-    const heldEscrow = orders.filter(o => o.escrowStatus === 'HELD').reduce((sum, o) => sum + o.totalAmount, 0);
+    const totalGMV = (orders as any[]).reduce((sum: number, o: any) => sum + (Number(o?.totalAmount) || 0), 0);
+    const platformRevenue = (orders as any[]).reduce((sum: number, o: any) => sum + (Number(o?.platformFee) || 0), 0);
+    const heldEscrow = (orders as any[]).filter((o: any) => o?.escrowStatus === 'HELD').reduce((sum: number, o: any) => sum + (Number(o?.totalAmount) || 0), 0);
 
-    const categoryStats = categories.map(cat => {
-      const downloads = cat.projects.reduce((acc, p) => acc + p.downloadsCount, 0);
-      const volume = cat.projects.reduce((acc, p) => acc + (p.downloadsCount * p.price), 0);
+    const categoryStats = (categories as any[]).map((cat: any) => {
+      const downloads = ((cat?.projects || []) as any[]).reduce((acc: number, p: any) => acc + (Number(p?.downloadsCount) || 0), 0);
+      const volume = ((cat?.projects || []) as any[]).reduce((acc: number, p: any) => acc + ((Number(p?.downloadsCount) || 0) * (Number(p?.price) || 0)), 0);
       return {
         id: cat.id,
         name: cat.name,
         slug: cat.slug,
-        projectCount: cat.projects.length,
+        projectCount: cat?.projects?.length || 0,
         totalDownloads: downloads,
         volume,
       };
-    }).sort((a, b) => b.totalDownloads - a.totalDownloads);
+    }).sort((a: any, b: any) => (Number(b?.totalDownloads) || 0) - (Number(a?.totalDownloads) || 0));
 
     return {
       overview: {
@@ -293,8 +293,8 @@ export class AdminService {
         heldEscrow,
         totalOrders: orders.length,
         totalUsers: totalUsers.length,
-        buyersCount: totalUsers.filter(u => u.role === 'BUYER' || u.role === 'BOTH').length,
-        sellersCount: totalUsers.filter(u => u.role === 'SELLER' || u.role === 'BOTH').length,
+        buyersCount: (totalUsers as any[]).filter((u: any) => u?.role === 'BUYER' || u?.role === 'BOTH').length,
+        sellersCount: (totalUsers as any[]).filter((u: any) => u?.role === 'SELLER' || u?.role === 'BOTH').length,
         activeProjects: totalProjects,
         pendingModeration: pendingProjects,
       },

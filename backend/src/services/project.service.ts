@@ -199,8 +199,8 @@ export class ProjectService {
       },
     });
 
-    const totalSales = projects.reduce((acc, p) => acc + p.downloadsCount, 0);
-    const totalEarnings = projects.reduce((acc, p) => acc + (p.downloadsCount * (p.price * 0.9)), 0);
+    const totalSales = (projects as any[]).reduce((acc: number, p: any) => acc + (Number(p?.downloadsCount) || 0), 0);
+    const totalEarnings = (projects as any[]).reduce((acc: number, p: any) => acc + ((Number(p?.downloadsCount) || 0) * ((Number(p?.price) || 0) * 0.9)), 0);
 
     return {
       projects,
@@ -208,8 +208,8 @@ export class ProjectService {
         totalListings: projects.length,
         totalSales,
         totalEarnings,
-        pendingReviewCount: projects.filter(p => p.status === 'PENDING_REVIEW').length,
-        activeCount: projects.filter(p => p.status === 'PUBLISHED').length,
+        pendingReviewCount: (projects as any[]).filter((p: any) => p?.status === 'PENDING_REVIEW').length,
+        activeCount: (projects as any[]).filter((p: any) => p?.status === 'PUBLISHED').length,
       },
     };
   }
@@ -256,7 +256,9 @@ export class ProjectService {
 
     // Recalculate average rating
     const allReviews = await prisma.review.findMany({ where: { projectId } });
-    const avg = allReviews.reduce((acc, r) => acc + r.rating, 0) / allReviews.length;
+    const avg = allReviews.length > 0 
+      ? (allReviews as any[]).reduce((acc: number, r: any) => acc + (Number(r?.rating) || 0), 0) / allReviews.length
+      : 5.0;
 
     await prisma.project.update({
       where: { id: projectId },
