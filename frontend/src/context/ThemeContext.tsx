@@ -17,33 +17,40 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    // KS Hub is a strict 100% light-theme application.
-    applyTheme('light');
+    try {
+      const saved = localStorage.getItem('ks_theme');
+      const initial: Theme = saved === 'dark' ? 'dark' : 'light';
+      setThemeState(initial);
+      applyTheme(initial);
+    } catch {
+      applyTheme('light');
+    }
     setMounted(true);
   }, []);
 
   const applyTheme = (t: Theme) => {
     if (typeof document !== 'undefined') {
       const root = document.documentElement;
-      // Force light regardless of OS preference or saved value.
-      root.classList.remove('dark');
-      root.style.colorScheme = 'light';
+      if (t === 'dark') {
+        root.classList.add('dark');
+        root.style.colorScheme = 'dark';
+      } else {
+        root.classList.remove('dark');
+        root.style.colorScheme = 'light';
+      }
     }
   };
 
   const setTheme = (newTheme: Theme) => {
-    // Always resolve to light theme.
-    void newTheme;
-    setThemeState('light');
-    applyTheme('light');
+    setThemeState(newTheme);
+    applyTheme(newTheme);
     try {
-      localStorage.setItem('ks_theme', 'light');
+      localStorage.setItem('ks_theme', newTheme);
     } catch {}
   };
 
   const toggleTheme = () => {
-    // No-op: light theme is always enforced.
-    setTheme('light');
+    setTheme(theme === 'dark' ? 'light' : 'dark');
   };
 
   return (

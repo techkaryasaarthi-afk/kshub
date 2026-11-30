@@ -91,12 +91,12 @@ export default function Header() {
         {/* ============================================================ */}
         {/* TIER 1: Top Notification Bar (Refer & Earn + 20% OFF Promo) */}
         {/* ============================================================ */}
-        <div className="bg-[#F0FDF4] text-[#0F172A] border-b border-[#E2E8F0] py-1.5 px-3 sm:px-6">
+        <div className="bg-[#F0FDF4] text-[#0F172A] dark:bg-[#0B1D36] dark:text-slate-100 border-b border-[#E2E8F0] dark:border-white/10 py-1.5 px-3 sm:px-6">
           <div className="max-w-[1440px] mx-auto flex items-center justify-between text-[11px] sm:text-xs">
             {/* Left: Refer & Earn Pill */}
             <button
               onClick={() => setIsReferModalOpen(true)}
-              className="flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white border border-teal-200 text-teal-700 hover:bg-teal-50 font-bold tracking-wide transition-all group shadow-sm text-left"
+              className="flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white border border-teal-200 text-teal-700 dark:bg-white/10 dark:border-teal-700 dark:text-teal-300 dark:hover:bg-white/20 font-bold tracking-wide transition-all group shadow-sm text-left"
             >
               <span>⭐</span>
               <span className="uppercase text-[11px] font-black">REFER &amp; EARN PROGRAM &rarr;</span>
@@ -107,7 +107,7 @@ export default function Header() {
               <span className="w-2 h-2 rounded-full bg-[#F59E0B] animate-pulse"></span>
               <span
                 onClick={handleClaimOffer}
-                className="text-[#0F172A]/90 text-xs hover:text-[#0F172A] cursor-pointer hidden sm:inline"
+                className="text-[#0F172A]/90 dark:text-slate-200 text-xs hover:text-[#0F172A] dark:hover:text-white cursor-pointer hidden sm:inline"
               >
                 Festive Offer: <strong className="text-[#B45309] font-black">Flat 20% OFF</strong> on Premium Research Papers, Codebases &amp; Templates
               </span>
@@ -132,13 +132,13 @@ export default function Header() {
         {/* ============================================================ */}
         {/* TIER 2: Sub-top Utility Bar (Contacts + 195 Countries Selector) */}
         {/* ============================================================ */}
-        <div className="bg-[#F8FAFC] text-[#0F172A] border-b border-[#E2E8F0] py-1.5 px-3 sm:px-6">
+        <div className="bg-[#F8FAFC] text-[#0F172A] dark:bg-[#0B1D36] dark:text-slate-100 border-b border-[#E2E8F0] dark:border-white/10 py-1.5 px-3 sm:px-6">
           <div className="max-w-[1440px] mx-auto flex items-center justify-end flex-wrap gap-2">
             {/* Right: 195 Country & Currency & Language Dropdown */}
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setIsCountryModalOpen(true)}
-                className="flex items-center gap-2 bg-white hover:bg-slate-50 border border-[#CBD5E1] px-3 py-1 rounded-full text-xs font-medium text-[#0F172A] transition-all hover:border-teal-500 shadow-xs"
+                className="flex items-center gap-2 bg-white hover:bg-slate-50 border border-[#CBD5E1] px-3 py-1 rounded-full text-xs font-medium text-[#0F172A] dark:bg-white/10 dark:hover:bg-white/20 dark:border-white/15 dark:text-slate-100 transition-all hover:border-teal-500 dark:hover:border-teal-500 shadow-xs"
                 aria-label="Select Country and Currency"
               >
                 <Globe size={13} className="text-teal-600" />
