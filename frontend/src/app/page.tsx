@@ -392,15 +392,34 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Large feature tile (spans 1 col on mobile, 1 on md but taller) */}
-            <div className="card-elevated md:row-span-2 p-7 flex flex-col justify-between bg-gradient-to-br from-emerald-500 to-teal-600 text-white border-none animate-fade-in-up">
-              <div className="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center mb-5">
-                <ShieldCheck size={26} className="text-white" />
+            <div className="card-elevated md:row-span-2 p-7 flex flex-col justify-between animate-fade-in-up">
+              <div className="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 p-3.5 flex items-center justify-center mb-5">
+                <ShieldCheck size={28} />
               </div>
               <div>
-                <h3 className="text-xl font-bold mb-2">100% Plagiarism Checked</h3>
-                <p className="text-sm text-white/85 leading-relaxed">
-                  Every thesis, paper, and codebase passes an automated originality + quality audit before it ever goes live.
+                <span className="inline-block bg-emerald-50 text-emerald-700 text-xs font-bold px-3 py-1 rounded-full mb-3">
+                  100% VERIFIED QUALITY
+                </span>
+                <h3 className="text-xl font-bold text-slate-900 mb-2">
+                  100% Plagiarism-Checked &amp; Peer-Verified
+                </h3>
+                <p className="text-slate-600 text-sm leading-relaxed mb-5">
+                  Every thesis, research paper, and codebase undergoes strict originality screening and technical validation before listing — ensuring zero duplicate or broken files.
                 </p>
+                <ul className="space-y-2.5">
+                  <li className="flex items-center gap-2 text-sm text-slate-700">
+                    <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
+                    Turnitin / Plagiarism Report Included
+                  </li>
+                  <li className="flex items-center gap-2 text-sm text-slate-700">
+                    <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
+                    Compiled &amp; Tested Source Code
+                  </li>
+                  <li className="flex items-center gap-2 text-sm text-slate-700">
+                    <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
+                    Instant Refund Guarantee
+                  </li>
+                </ul>
               </div>
             </div>
 
