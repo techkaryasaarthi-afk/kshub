@@ -86,8 +86,8 @@ export default function SearchBar({ compact = false }: SearchBarProps) {
           onSubmit={handleSearch}
           className={`flex items-center w-full h-9 rounded-full border transition-all duration-200 overflow-hidden shadow-sm ${
             focused
-              ? 'border-teal-600 bg-white ring-2 ring-teal-500/20 shadow-md'
-              : 'border-[#CBD5E1] bg-white hover:border-slate-300'
+              ? 'border-teal-600 bg-white dark:bg-slate-800 dark:border-teal-500 ring-2 ring-teal-500/20 shadow-md'
+              : 'border-[#CBD5E1] bg-white dark:bg-slate-800 dark:border-slate-600 hover:border-slate-300'
           }`}
         >
           <div className={`pl-3 pr-1 ${focused ? 'text-teal-600' : 'text-[#64748B]'}`}>

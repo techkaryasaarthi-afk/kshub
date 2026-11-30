@@ -158,7 +158,7 @@ export default function Header() {
         {/* ============================================================ */}
         {/* TIER 3: Main Navbar (Light / Dark Mode Adaptive)             */}
         {/* ============================================================ */}
-        <div className="bg-white dark:bg-[#0D9488] border-b border-gray-100 dark:border-white/10 shadow-sm transition-colors duration-200">
+        <div className="bg-white dark:bg-[#0B1D36] border-b border-gray-100 dark:border-white/10 shadow-sm transition-colors duration-200">
           <div className="max-w-[1440px] mx-auto px-3 sm:px-6">
             <div className="flex items-center justify-between gap-2 lg:gap-4 h-16">
               

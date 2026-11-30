@@ -338,7 +338,7 @@ function ProjectDetailContent() {
             {/* Watermark Overlay Pattern & Controls */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/40 flex flex-col justify-between p-4 sm:p-6 select-none pointer-events-none">
               <div className="flex items-center justify-between">
-                <span className="bg-white/95 backdrop-blur-sm text-slate-800 text-[10px] sm:text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full border border-slate-200/80 shadow-xs">
+                <span className="bg-white/95 dark:bg-slate-800/90 backdrop-blur-sm text-slate-800 text-[10px] sm:text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full border border-slate-200/80 dark:border-slate-700 shadow-xs">
                   {getProjectThumbnail(project).fileBadge}
                 </span>
                 <span className="bg-[#FFB800] text-black text-[10px] sm:text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full shadow-md">

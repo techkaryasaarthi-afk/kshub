@@ -60,7 +60,7 @@ export default function PrivacyPage() {
 
           {/* Quick Legal Switcher Tabs */}
           <div className="inline-flex items-center p-1 rounded-xl bg-gray-100 dark:bg-[#081E37] border border-gray-200 dark:border-white/10 text-xs font-semibold">
-            <span className="px-3.5 py-1.5 rounded-lg bg-white dark:bg-[#0D9488] text-[#0B2545] dark:text-[#00E5FF] shadow-xs">
+            <span className="px-3.5 py-1.5 rounded-lg bg-white dark:bg-[#0B1D36] text-[#0B2545] dark:text-[#00E5FF] shadow-xs">
               Privacy Policy
             </span>
             <Link
@@ -84,7 +84,7 @@ export default function PrivacyPage() {
         <div className="bg-white dark:bg-[#081E37] rounded-3xl border border-gray-200/80 dark:border-white/10 p-6 sm:p-12 shadow-xl space-y-10 text-gray-700 dark:text-gray-300">
           
           {/* Executive Overview Highlight Card */}
-          <div className="p-5 sm:p-6 rounded-2xl bg-teal-50/60 dark:bg-[#0D9488]/60 border border-teal-200/60 dark:border-[#00E5FF]/20 flex items-start gap-4">
+          <div className="p-5 sm:p-6 rounded-2xl bg-teal-50/60 dark:bg-[#0B1D36]/60 border border-teal-200/60 dark:border-[#00E5FF]/20 flex items-start gap-4">
             <div className="w-10 h-10 rounded-xl bg-[#0E9E83]/15 dark:bg-[#00E5FF]/20 text-[#0E9E83] dark:text-[#00E5FF] flex items-center justify-center shrink-0 mt-0.5">
               <ShieldCheck size={20} />
             </div>

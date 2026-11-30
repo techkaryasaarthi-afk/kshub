@@ -148,7 +148,7 @@ export default function FloatingActions() {
         <div className="fixed bottom-6 right-6 z-40 flex flex-col items-center gap-3">
           <button
             onClick={scrollToTop}
-            className={`w-12 h-12 rounded-full flex items-center justify-center bg-white border border-[#E2E8F0] text-[#0F172A] shadow-lg transition-all duration-300 hover:scale-110 active:scale-95 ${
+            className={`w-12 h-12 rounded-full flex items-center justify-center bg-white border border-[#E2E8F0] text-[#0F172A] dark:bg-slate-800 dark:border-slate-700 dark:text-slate-100 shadow-lg transition-all duration-300 hover:scale-110 active:scale-95 ${
               showScrollTop ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-4 pointer-events-none'
             }`}
             title="Back to Top"
@@ -159,7 +159,7 @@ export default function FloatingActions() {
 
           <button
             onClick={() => setIsChatOpen(prev => !prev)}
-            className="w-12 h-12 rounded-full flex items-center justify-center bg-white border border-[#E2E8F0] text-teal-600 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none focus:ring-4 focus:ring-teal-500/20"
+            className="w-12 h-12 rounded-full flex items-center justify-center bg-white border border-[#E2E8F0] text-teal-600 dark:bg-slate-800 dark:border-slate-700 dark:text-teal-400 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none focus:ring-4 focus:ring-teal-500/20"
             title="Saarthi 2.0 AI Assistant"
             aria-label={isChatOpen ? 'Close AI assistant' : 'Open AI assistant'}
           >

@@ -30,7 +30,7 @@ export default function ProfileDropdown({ variant = 'dark' }: ProfileDropdownPro
         <div className="flex items-center gap-2 shrink-0">
           <Link
             href="/login"
-            className="text-xs sm:text-sm font-bold bg-white border border-[#CBD5E1] text-[#0F172A] hover:bg-slate-50 py-2 px-5 rounded-full shadow-sm hover:shadow transition-all"
+            className="text-xs sm:text-sm font-bold bg-white border border-[#CBD5E1] text-[#0F172A] hover:bg-slate-50 dark:bg-white/10 dark:border-white/15 dark:text-slate-100 dark:hover:bg-white/20 py-2 px-5 rounded-full shadow-sm hover:shadow transition-all"
           >
             Sign In
           </Link>

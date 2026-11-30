@@ -75,7 +75,7 @@ export default function ProjectCard({
 
         {/* Top Badges: Category */}
         <div className="absolute top-2.5 left-2.5 z-10 pointer-events-none">
-          <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-white/95 backdrop-blur-sm text-slate-800 border border-slate-200/80 shadow-xs">
+          <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-white/95 dark:bg-slate-800/90 backdrop-blur-sm text-slate-800 border border-slate-200/80 dark:border-slate-700 shadow-xs">
             {project.category?.name || 'Knowledge Asset'}
           </span>
         </div>
@@ -86,7 +86,7 @@ export default function ProjectCard({
             {thumb.fileBadge}
           </span>
 
-          <span className="text-[9px] font-semibold text-slate-800 bg-white/95 px-1.5 py-0.5 rounded backdrop-blur-sm border border-slate-200/80 shadow-xs">
+          <span className="text-[9px] font-semibold text-slate-800 bg-white/95 dark:bg-slate-800/90 px-1.5 py-0.5 rounded backdrop-blur-sm border border-slate-200/80 dark:border-slate-700 shadow-xs">
             {project.fileSize || 'Verified File'}
           </span>
         </div>

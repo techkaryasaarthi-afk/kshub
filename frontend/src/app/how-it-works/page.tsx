@@ -132,9 +132,9 @@ export default function HowItWorksPage() {
       </div>
 
       {/* Bottom CTA Banner */}
-      <div className="rounded-3xl p-8 sm:p-12 text-center text-[#0F172A] shadow-sm bg-[#F1F5F9] border border-[#E2E8F0]">
+      <div className="rounded-3xl p-8 sm:p-12 text-center text-[#0F172A] dark:text-slate-100 shadow-sm bg-[#F1F5F9] dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800">
         <h2 className="text-2xl sm:text-3xl font-extrabold mb-3">Ready to Join the Global Knowledge Exchange?</h2>
-        <p className="text-sm text-[#475569] max-w-xl mx-auto mb-8">
+        <p className="text-sm text-[#475569] dark:text-slate-300 max-w-xl mx-auto mb-8">
           Whether you want to explore groundbreaking thesis work or monetize your software projects, Karya Saarthi is your platform.
         </p>
         <div className="flex flex-wrap gap-4 justify-center">
