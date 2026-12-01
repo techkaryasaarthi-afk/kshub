@@ -24,6 +24,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import AnimatedHeroBackdrop from '@/components/ui/AnimatedHeroBackdrop';
 import HeroGraphicBackground from '@/components/ui/HeroGraphicBackground';
 import HeroOrbitalGrid from '@/components/ui/HeroOrbitalGrid';
+import { API_BASE_URL } from '@/lib/api';
 
 const categoryTitles: Record<string, string> = {
   academic: 'Academic Projects & Coursework',
@@ -168,8 +169,8 @@ function CategoryDetailContent() {
       setLoading(true);
       try {
         const [catRes, projRes] = await Promise.all([
-          fetch(`http://localhost:5000/api/categories/${slug}`),
-          fetch(`http://localhost:5000/api/projects?category=${slug}`),
+          fetch(`${API_BASE_URL}/categories/${slug}`),
+          fetch(`${API_BASE_URL}/projects?category=${slug}`),
         ]);
 
         const catData = await catRes.json();

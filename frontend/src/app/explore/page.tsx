@@ -6,6 +6,7 @@ import { useSearchParams } from 'next/navigation';
 import { Search, Filter, Star, Download, Sparkles, BookOpen, ArrowUpDown } from 'lucide-react';
 import ProjectCard from '@/components/project/ProjectCard';
 import HeroOrbitalGrid from '@/components/ui/HeroOrbitalGrid';
+import { API_BASE_URL } from '@/lib/api';
 
 const fallbackProjects = [
   {
@@ -92,7 +93,7 @@ function ExploreContent() {
   const fetchProjects = async () => {
     setLoading(true);
     try {
-      let url = `http://localhost:5000/api/projects?sort=${sortBy}`;
+      let url = `${API_BASE_URL}/projects?sort=${sortBy}`;
       if (selectedCategory !== 'all') {
         url += `&category=${selectedCategory}`;
       }

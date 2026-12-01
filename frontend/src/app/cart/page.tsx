@@ -21,6 +21,7 @@ import { openRazorpayCheckout } from '@/lib/razorpay';
 import { getProjectThumbnail } from '@/lib/thumbnails';
 import PageBackHeader from '@/components/layout/PageBackHeader';
 import HeroOrbitalGrid from '@/components/ui/HeroOrbitalGrid';
+import { API_BASE_URL } from '@/lib/api';
 
 const TRENDING = [
   { id: 't1', slug: 'deep-learning-lung-cancer-detection', title: 'Deep Learning CT Scan Thesis', price: 1499, category: { name: 'Academic' } },
@@ -82,7 +83,7 @@ export default function CartPage() {
 
   const releaseCheckoutReservation = async (orderId: string) => {
     try {
-      const response = await fetch('http://localhost:5000/api/orders/cancel-pending-razorpay-order', {
+      const response = await fetch(`${API_BASE_URL}/orders/cancel-pending-razorpay-order`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify({ orderId }),
@@ -108,7 +109,7 @@ export default function CartPage() {
     setCheckoutLoading(true);
     setErrorMsg('');
     try {
-      const res = await fetch('http://localhost:5000/api/orders/create-razorpay-order', {
+      const res = await fetch(`${API_BASE_URL}/orders/create-razorpay-order`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify({ projectIds: cartItems.map((i) => i.id) }),
@@ -169,7 +170,7 @@ export default function CartPage() {
 
   const finalizePayment = async (orderId: string, razorpayOrderId: string, razorpayPaymentId: string, razorpaySignature: string) => {
     try {
-      const verifyRes = await fetch('http://localhost:5000/api/orders/verify-razorpay-payment', {
+      const verifyRes = await fetch(`${API_BASE_URL}/orders/verify-razorpay-payment`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify({ orderId, razorpayOrderId, razorpayPaymentId, razorpaySignature }),

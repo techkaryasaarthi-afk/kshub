@@ -6,6 +6,7 @@ import { Heart, Trash2 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import ProjectCard from '@/components/project/ProjectCard';
 import HeroOrbitalGrid from '@/components/ui/HeroOrbitalGrid';
+import { API_BASE_URL } from '@/lib/api';
 
 export default function WishlistPage() {
   const { isLoggedIn, token } = useAuth();
@@ -17,7 +18,7 @@ export default function WishlistPage() {
       return;
     }
 
-    fetch('http://localhost:5000/api/wishlist', {
+    fetch(`${API_BASE_URL}/wishlist`, {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then(res => res.json())
@@ -33,7 +34,7 @@ export default function WishlistPage() {
   const handleRemove = async (projectId: string) => {
     setItems(items.filter(item => item.id !== projectId));
     if (token) {
-      fetch('http://localhost:5000/api/wishlist/toggle', {
+      fetch(`${API_BASE_URL}/wishlist/toggle`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

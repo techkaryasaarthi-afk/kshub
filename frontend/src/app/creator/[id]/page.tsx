@@ -20,6 +20,7 @@ import {
   MessageSquare,
 } from 'lucide-react';
 import ProjectCard from '@/components/project/ProjectCard';
+import { API_BASE_URL } from '@/lib/api';
 
 const fallbackCreatorProjects = [
   {
@@ -88,7 +89,7 @@ function CreatorProfileContent() {
   useEffect(() => {
     if (!id) return;
     setLoading(true);
-    fetch(`http://localhost:5000/api/auth/creators/${id}`)
+    fetch(`${API_BASE_URL}/auth/creators/${id}`)
       .then(res => res.json())
       .then(data => {
         if (data.success && data.data) {

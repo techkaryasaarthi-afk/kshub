@@ -26,6 +26,7 @@ import {
   Building,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
+import { API_BASE_URL } from '@/lib/api';
 
 function AdminDashboardContent() {
   const router = useRouter();
@@ -57,7 +58,7 @@ function AdminDashboardContent() {
   const fetchModeration = async () => {
     if (!token) return;
     try {
-      const res = await fetch('http://localhost:5000/api/admin/projects/pending', {
+      const res = await fetch(`${API_BASE_URL}/admin/projects/pending`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await res.json();
@@ -73,7 +74,7 @@ function AdminDashboardContent() {
       const query = new URLSearchParams();
       if (userSearch) query.append('search', userSearch);
       if (roleFilter !== 'ALL') query.append('role', roleFilter);
-      const res = await fetch(`http://localhost:5000/api/admin/users?${query.toString()}`, {
+      const res = await fetch(`${API_BASE_URL}/admin/users?${query.toString()}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await res.json();
@@ -87,10 +88,10 @@ function AdminDashboardContent() {
     if (!token) return;
     try {
       const [resEscrow, resPayouts] = await Promise.all([
-        fetch('http://localhost:5000/api/admin/escrow/orders', {
+        fetch(`${API_BASE_URL}/admin/escrow/orders`, {
           headers: { Authorization: `Bearer ${token}` },
         }),
-        fetch('http://localhost:5000/api/admin/payouts', {
+        fetch(`${API_BASE_URL}/admin/payouts`, {
           headers: { Authorization: `Bearer ${token}` },
         }),
       ]);
@@ -106,7 +107,7 @@ function AdminDashboardContent() {
   const fetchAnalytics = async () => {
     if (!token) return;
     try {
-      const res = await fetch('http://localhost:5000/api/admin/analytics', {
+      const res = await fetch(`${API_BASE_URL}/admin/analytics`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await res.json();
@@ -132,7 +133,7 @@ function AdminDashboardContent() {
   const handleApproveProject = async (id: string) => {
     setLoading(true);
     try {
-      const res = await fetch(`http://localhost:5000/api/admin/projects/${id}/approve`, {
+      const res = await fetch(`${API_BASE_URL}/admin/projects/${id}/approve`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -153,7 +154,7 @@ function AdminDashboardContent() {
     if (!rejectModalProject) return;
     setLoading(true);
     try {
-      const res = await fetch(`http://localhost:5000/api/admin/projects/${rejectModalProject.id}/reject`, {
+      const res = await fetch(`${API_BASE_URL}/admin/projects/${rejectModalProject.id}/reject`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -179,7 +180,7 @@ function AdminDashboardContent() {
   const handleToggleUserStatus = async (userId: string, currentStatus: string) => {
     const nextStatus = currentStatus === 'ACTIVE' ? 'SUSPENDED' : 'ACTIVE';
     try {
-      const res = await fetch(`http://localhost:5000/api/admin/users/${userId}/status`, {
+      const res = await fetch(`${API_BASE_URL}/admin/users/${userId}/status`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -201,7 +202,7 @@ function AdminDashboardContent() {
 
   const handleUpdateKycStatus = async (userId: string, kycStatus: string) => {
     try {
-      const res = await fetch(`http://localhost:5000/api/admin/users/${userId}/kyc`, {
+      const res = await fetch(`${API_BASE_URL}/admin/users/${userId}/kyc`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -224,7 +225,7 @@ function AdminDashboardContent() {
   const handleForceReleaseEscrow = async (orderId: string) => {
     if (!confirm('Force release escrow? This will instantly credit 90% to the seller wallet.')) return;
     try {
-      const res = await fetch(`http://localhost:5000/api/admin/escrow/${orderId}/release`, {
+      const res = await fetch(`${API_BASE_URL}/admin/escrow/${orderId}/release`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -244,7 +245,7 @@ function AdminDashboardContent() {
     if (!payoutProcessModal) return;
     setLoading(true);
     try {
-      const res = await fetch(`http://localhost:5000/api/admin/payouts/${payoutProcessModal.id}/process`, {
+      const res = await fetch(`${API_BASE_URL}/admin/payouts/${payoutProcessModal.id}/process`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

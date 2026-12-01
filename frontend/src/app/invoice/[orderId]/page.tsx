@@ -15,6 +15,7 @@ import {
   Scale,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
+import { API_BASE_URL } from '@/lib/api';
 
 function InvoiceContent() {
   const params = useParams();
@@ -29,7 +30,7 @@ function InvoiceContent() {
   useEffect(() => {
     if (!orderId || !token) return;
 
-    fetch(`http://localhost:5000/api/orders/${orderId}/invoice`, {
+    fetch(`${API_BASE_URL}/orders/${orderId}/invoice`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },

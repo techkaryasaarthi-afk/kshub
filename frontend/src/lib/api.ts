@@ -1,5 +1,7 @@
-const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+export const API_BASE_URL =
+  (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api').replace(/\/+$/, '');
+
+export const BACKEND_URL = API_BASE_URL.replace(/\/api$/, '');
 
 export interface ApiResponse<T = any> {
   success: boolean;

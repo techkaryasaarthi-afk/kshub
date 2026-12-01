@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Star, Download, Sparkles, ArrowRight, Flame } from 'lucide-react';
 import ProjectCard from '@/components/project/ProjectCard';
 import HeroOrbitalGrid from '@/components/ui/HeroOrbitalGrid';
+import { API_BASE_URL } from '@/lib/api';
 
 const fallbackTrending = [
   {
@@ -66,7 +67,7 @@ export default function TrendingPage() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/projects/trending')
+    fetch(`${API_BASE_URL}/projects/trending`)
       .then(res => res.json())
       .then(data => {
         if (data.success && Array.isArray(data.data) && data.data.length > 0) {

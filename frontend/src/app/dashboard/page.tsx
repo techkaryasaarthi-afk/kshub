@@ -31,6 +31,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { openRazorpayCheckout } from '@/lib/razorpay';
+import { API_BASE_URL, BACKEND_URL } from '@/lib/api';
 
 function DashboardContent() {
   const router = useRouter();
@@ -76,13 +77,13 @@ function DashboardContent() {
     if (!token) return;
 
     Promise.all([
-      fetch('http://localhost:5000/api/orders/purchases', {
+      fetch(`${API_BASE_URL}/orders/purchases`, {
         headers: { Authorization: `Bearer ${token}` },
       }).then((r) => r.json()),
-      fetch('http://localhost:5000/api/orders', {
+      fetch(`${API_BASE_URL}/orders`, {
         headers: { Authorization: `Bearer ${token}` },
       }).then((r) => r.json()),
-      fetch('http://localhost:5000/api/projects/my/listings', {
+      fetch(`${API_BASE_URL}/projects/my/listings`, {
         headers: { Authorization: `Bearer ${token}` },
       }).then((r) => r.json()),
     ])
@@ -109,12 +110,12 @@ function DashboardContent() {
   const handleDownload = async (orderId: string, projectId: string, title: string) => {
     try {
       setNotification(`Generating secure 15-minute expiring link for "${title}"...`);
-      const res = await fetch(`http://localhost:5000/api/orders/${orderId}/download-token/${projectId}`, {
+      const res = await fetch(`${API_BASE_URL}/orders/${orderId}/download-token/${projectId}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await res.json();
       if (data.success && data.data?.downloadUrl) {
-        window.open(`http://localhost:5000${data.data.downloadUrl}`, '_blank');
+        window.open(`${BACKEND_URL}${data.data.downloadUrl}`, '_blank');
         setNotification(`✓ Download link initiated. Valid for 15 minutes.`);
       } else {
         setNotification(data.message || 'Unable to retrieve download token.');
@@ -129,7 +130,7 @@ function DashboardContent() {
   const handleConfirmDelivery = async (orderId: string) => {
     if (!confirm('Confirm successful download? This will release escrow funds to the creator.')) return;
     try {
-      const res = await fetch(`http://localhost:5000/api/orders/${orderId}/confirm-delivery`, {
+      const res = await fetch(`${API_BASE_URL}/orders/${orderId}/confirm-delivery`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -168,7 +169,7 @@ function DashboardContent() {
   const handleDeleteListing = async (id: string, title: string) => {
     if (!confirm(`Are you sure you want to delete listing: "${title}"?`)) return;
     try {
-      const res = await fetch(`http://localhost:5000/api/projects/${id}`, {
+      const res = await fetch(`${API_BASE_URL}/projects/${id}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -202,7 +203,7 @@ function DashboardContent() {
 
     setRequestingPayout(true);
     try {
-      const res = await fetch('http://localhost:5000/api/admin/payouts/request', {
+      const res = await fetch(`${API_BASE_URL}/admin/payouts/request`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -240,7 +241,7 @@ function DashboardContent() {
 
     setTopupLoading(true);
     try {
-      const res = await fetch('http://localhost:5000/api/orders/wallet/create-topup', {
+      const res = await fetch(`${API_BASE_URL}/orders/wallet/create-topup`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -268,7 +269,7 @@ function DashboardContent() {
         },
         onSuccess: async (rzpRes) => {
           try {
-            const verifyRes = await fetch('http://localhost:5000/api/orders/wallet/verify-topup', {
+            const verifyRes = await fetch(`${API_BASE_URL}/orders/wallet/verify-topup`, {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
