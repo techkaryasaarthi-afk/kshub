@@ -1,5 +1,7 @@
 'use client';
 
+// KS Hub Orbital Grid & Animated Backdrop - Synced for Production Deployment
+
 interface HeroOrbitalGridProps {
   className?: string;
 }
