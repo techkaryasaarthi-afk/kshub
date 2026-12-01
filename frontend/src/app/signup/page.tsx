@@ -1,13 +1,13 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { User, Mail, Lock, ArrowRight, AlertCircle, Sparkles } from 'lucide-react';
+import { User, Mail, Lock, ArrowRight, AlertCircle, Sparkles, Eye, EyeOff, ShieldCheck, Download, BadgePercent } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
-import { supabase } from '@/lib/supabase';
 import { GoogleAuthModal } from '@/components/auth/GoogleAuthModal';
+import HeroOrbitalGrid from '@/components/ui/HeroOrbitalGrid';
 
 export default function SignupPage() {
   const router = useRouter();
@@ -16,12 +16,19 @@ export default function SignupPage() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [passwordVisible, setPasswordVisible] = useState(false);
   const [role, setRole] = useState<'BUYER' | 'SELLER' | 'BOTH'>('BUYER');
+  const [modalReferralCode, setModalReferralCode] = useState('');
   const [googleModalOpen, setGoogleModalOpen] = useState(false);
   const [gisActive, setGisActive] = useState(false);
   const gisInitializedRef = useRef(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+
+  const getReferralCode = useCallback(() => {
+    if (typeof window === 'undefined') return '';
+    return new URLSearchParams(window.location.search).get('ref')?.trim().toUpperCase() || '';
+  }, []);
 
   // Load Google Identity Services script on mount (replaces next/script to avoid TS2322)
   useEffect(() => {
@@ -57,7 +64,7 @@ export default function SignupPage() {
                 callback: async (response: any) => {
                   if (response.credential) {
                     setLoading(true);
-                    const res = await googleLogin(response.credential, 'Google User', '', role);
+                    const res = await googleLogin(response.credential, 'Google User', '', role, getReferralCode());
                     setLoading(false);
                     if (res.success) router.push('/dashboard');
                     else setError(res.message);
@@ -80,7 +87,7 @@ export default function SignupPage() {
       }, 250);
       return () => clearInterval(checkGis);
     }
-  }, [googleLogin, role, router]);
+  }, [getReferralCode, googleLogin, role, router]);
 
   const handleGoogleSignup = async () => {
     setError('');
@@ -112,7 +119,7 @@ export default function SignupPage() {
                 }).then((r) => r.json());
 
                 if (userInfo.email) {
-                  const res = await googleLogin(userInfo.email, userInfo.name, userInfo.picture, role);
+                  const res = await googleLogin(userInfo.email, userInfo.name, userInfo.picture, role, getReferralCode());
                   setLoading(false);
                   if (res.success) router.push('/dashboard');
                   else setError(res.message);
@@ -143,7 +150,7 @@ export default function SignupPage() {
           use_fedcm_for_prompt: false,
           callback: async (response: any) => {
             if (response.credential) {
-              const res = await googleLogin(response.credential, 'Google User', '', role);
+              const res = await googleLogin(response.credential, 'Google User', '', role, getReferralCode());
               setLoading(false);
               if (res.success) router.push('/dashboard');
               else setError(res.message);
@@ -165,6 +172,7 @@ export default function SignupPage() {
 
     // 3. Fallback modal if Google script is blocked or client ID is missing
     setLoading(false);
+    setModalReferralCode(getReferralCode());
     setGoogleModalOpen(true);
   };
 
@@ -183,7 +191,7 @@ export default function SignupPage() {
     setLoading(true);
     setError('');
 
-    const res = await register(name, email, password, role);
+    const res = await register(name, email, password, role, getReferralCode() || undefined);
     setLoading(false);
 
     if (res.success) {
@@ -194,8 +202,49 @@ export default function SignupPage() {
   };
 
   return (
-    <div className="max-w-md mx-auto px-4 section-space">
-      <div className="card-elevated shadow-xl dark:shadow-2xl p-8 sm:p-10">
+    <main className="relative isolate overflow-hidden py-10 sm:py-14 px-4 sm:px-8">
+      <HeroOrbitalGrid />
+      <div className="relative z-10 w-full max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+        <aside className="relative overflow-hidden rounded-3xl border border-teal-500/20 bg-white/75 dark:bg-slate-900/75 backdrop-blur-xl p-7 sm:p-9 shadow-xl flex flex-col justify-between min-h-[360px]">
+          <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full border border-teal-500/20 animate-[spin_40s_linear_infinite]" />
+          <div className="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full border border-dashed border-amber-500/25 animate-[spin_28s_linear_infinite_reverse]" />
+          <div className="relative">
+            <Link href="/" className="inline-flex items-center gap-3 group mb-10">
+              <div className="relative w-12 h-12 rounded-full overflow-hidden shadow-md ring-2 ring-teal-500/30 bg-white">
+                <Image src="/images/ks-hub-logo.jpg" alt="KS Hub Logo" fill sizes="48px" className="object-cover" />
+              </div>
+              <span className="text-xl font-black text-slate-900 dark:text-white">KS <span className="text-amber-500">Hub</span></span>
+            </Link>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-500/20 bg-teal-500/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-300">
+              <Sparkles size={13} /> Built for knowledge makers
+            </span>
+            <h1 className="mt-5 text-3xl sm:text-4xl font-black leading-tight text-slate-900 dark:text-white">
+              Welcome to India&apos;s Knowledge &amp; Code Marketplace
+            </h1>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              Discover trusted research, production-ready code, and design assets from creators around the world.
+            </p>
+          </div>
+          <ul className="relative mt-8 space-y-4">
+            {[
+              { icon: ShieldCheck, title: 'Escrow-protected purchases', detail: 'Funds release only when you confirm delivery.' },
+              { icon: Download, title: 'Instant source & thesis downloads', detail: 'Get verified deliverables after checkout.' },
+              { icon: BadgePercent, title: '90% creator revenue share', detail: 'Creators keep the majority of every sale.' },
+            ].map(({ icon: Icon, title, detail }) => (
+              <li key={title} className="flex items-start gap-3">
+                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-teal-500/20 bg-teal-500/10 text-teal-700 dark:text-teal-300">
+                  <Icon size={17} />
+                </span>
+                <span>
+                  <strong className="block text-sm text-slate-900 dark:text-white">{title}</strong>
+                  <small className="text-xs text-slate-500 dark:text-slate-400">{detail}</small>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </aside>
+        <div className="min-w-0">
+        <div className="card-elevated shadow-xl dark:shadow-2xl p-6 sm:p-8">
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex flex-col items-center gap-2 mb-3 group">
             <div className="relative w-14 h-14 rounded-full overflow-hidden shadow-md ring-2 ring-[#0E9E83]/30 bg-white dark:bg-[#081E37] transition-transform group-hover:scale-105">
@@ -304,7 +353,7 @@ export default function SignupPage() {
                 value={name}
                 onChange={e => setName(e.target.value)}
                 placeholder="Dr. Aryan Sen"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 dark:border-slate-800 text-sm focus:outline-none focus:border-[#0E9E83]"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 text-slate-900 dark:text-white text-sm outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20"
                 required
               />
             </div>
@@ -321,7 +370,7 @@ export default function SignupPage() {
                 value={email}
                 onChange={e => setEmail(e.target.value)}
                 placeholder="aryan@university.edu"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 dark:border-slate-800 text-sm focus:outline-none focus:border-[#0E9E83]"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 text-slate-900 dark:text-white text-sm outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20"
                 required
               />
             </div>
@@ -334,13 +383,21 @@ export default function SignupPage() {
             <div className="relative">
               <Lock size={16} className="absolute left-3.5 top-3.5 text-gray-400 dark:text-slate-500" />
               <input
-                type="password"
+                type={passwordVisible ? 'text' : 'password'}
                 value={password}
                 onChange={e => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 dark:border-slate-800 text-sm focus:outline-none focus:border-[#0E9E83]"
+                className="w-full pl-10 pr-11 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 text-slate-900 dark:text-white text-sm outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20"
                 required
               />
+              <button
+                type="button"
+                onClick={() => setPasswordVisible((visible) => !visible)}
+                aria-label={passwordVisible ? 'Hide password' : 'Show password'}
+                className="absolute right-3 top-3 text-gray-400 hover:text-teal-600 dark:hover:text-teal-300"
+              >
+                {passwordVisible ? <EyeOff size={16} /> : <Eye size={16} />}
+              </button>
             </div>
           </div>
 
@@ -367,9 +424,12 @@ export default function SignupPage() {
         isOpen={googleModalOpen}
         onClose={() => setGoogleModalOpen(false)}
         defaultRole={role}
+        referralCode={modalReferralCode || undefined}
         onSuccess={() => router.push('/dashboard')}
       />
-    </div>
+      </div>
+      </div>
+    </main>
   );
 }
 

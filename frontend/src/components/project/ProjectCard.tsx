@@ -5,7 +5,6 @@ import Link from 'next/link'
 import Image from 'next/image'
 import {
   CheckCircle2,
-  Sparkles,
   ArrowUpRight,
   ShoppingCart,
   Heart,
@@ -98,7 +97,7 @@ export default function ProjectCard({
 
         {/* Bottom Thumbnail Strip: File Type / Watermark Pill */}
         <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-start text-white/90 z-10 pointer-events-none">
-          <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-[#0E9E83]/90 text-white backdrop-blur-sm shadow-xs">
+          <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-teal-500 text-slate-950 shadow-sm">
             {thumb.fileBadge}
           </span>
         </div>

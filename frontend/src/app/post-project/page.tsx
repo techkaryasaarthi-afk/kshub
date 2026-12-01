@@ -18,12 +18,35 @@ import {
   Layers
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
+import HeroOrbitalGrid from '@/components/ui/HeroOrbitalGrid';
+import { fetchApi } from '@/lib/api';
+
+type ProjectCategory = {
+  id: string;
+  name: string;
+};
+
+type ProjectSubmission = {
+  title: string;
+  categoryId: string;
+  price: number;
+  shortDescription: string;
+  description: string;
+  tags: string;
+  techStack: string;
+  licenseType: string;
+  previewPages: string;
+  fileType: string;
+  fileSize: string;
+  isFree: boolean;
+  githubRepoUrl?: string;
+};
 
 export default function PostProjectPage() {
   const router = useRouter();
-  const { user, isLoggedIn, token } = useAuth();
+  const { isLoggedIn, token } = useAuth();
 
-  const [categories, setCategories] = useState<any[]>([]);
+  const [categories, setCategories] = useState<ProjectCategory[]>([]);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState('');
@@ -46,17 +69,25 @@ export default function PostProjectPage() {
   });
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/categories')
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.success && data.data) {
-          setCategories(data.data);
-          if (data.data.length > 0) {
-            setFormData((prev) => ({ ...prev, categoryId: data.data[0].id }));
-          }
+    let active = true;
+    fetchApi<ProjectCategory[]>('/categories')
+      .then((response) => {
+        if (!active) return;
+        if (!response.success || !Array.isArray(response.data)) {
+          setError(response.message || 'Unable to load project categories. Please try again.');
+          return;
+        }
+        setCategories(response.data);
+        if (response.data.length > 0) {
+          setFormData((prev) => ({ ...prev, categoryId: response.data[0].id }));
         }
       })
-      .catch(console.error);
+      .catch(() => {
+        if (active) setError('Unable to load project categories. Please try again.');
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const handleFileSimulate = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -78,8 +109,12 @@ export default function PostProjectPage() {
       return;
     }
 
-    if (!formData.title || !formData.shortDescription || !formData.description) {
+    if (!formData.title.trim() || !formData.categoryId || !formData.shortDescription.trim() || !formData.description.trim()) {
       setError('Please fill in all required project fields.');
+      return;
+    }
+    if (!formData.isFree && (!Number.isFinite(Number(formData.price)) || Number(formData.price) < 0)) {
+      setError('Enter a valid non-negative price, or select Free Resource.');
       return;
     }
 
@@ -87,7 +122,7 @@ export default function PostProjectPage() {
     setError('');
 
     try {
-      const payload: any = {
+      const payload: ProjectSubmission = {
         title: formData.title,
         categoryId: formData.categoryId,
         price: formData.isFree ? 0 : parseFloat(formData.price || '0'),
@@ -106,23 +141,18 @@ export default function PostProjectPage() {
         payload.githubRepoUrl = formData.githubRepoUrl.trim();
       }
 
-      const res = await fetch('http://localhost:5000/api/projects', {
+      const res = await fetchApi<{ id: string }>('/projects', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-        },
         body: JSON.stringify(payload),
       });
 
-      const data = await res.json();
-      if (data.success && data.data) {
+      if (res.success && res.data) {
         setSuccess(true);
         setTimeout(() => {
           router.push('/dashboard');
         }, 1800);
       } else {
-        setError(data.message || (data.errors ? data.errors[0]?.message : 'Failed to publish project.'));
+        setError(res.message || 'Failed to publish project.');
       }
     } catch {
       setError('Unable to reach server. Please try again.');
@@ -133,7 +163,9 @@ export default function PostProjectPage() {
 
   if (!isLoggedIn) {
     return (
-      <div className="max-w-xl mx-auto px-4 py-20 text-center">
+      <main className="relative isolate overflow-hidden">
+      <HeroOrbitalGrid />
+      <div className="relative z-10 max-w-xl mx-auto px-4 py-20 text-center">
         <div
           className="w-16 h-16 rounded-3xl flex items-center justify-center mx-auto mb-6 text-white shadow-lg"
           style={{ background: '#0D9488' }}
@@ -152,11 +184,14 @@ export default function PostProjectPage() {
           Sign in to Creator Studio
         </Link>
       </div>
+      </main>
     );
   }
 
   return (
-    <div className="max-w-[1640px] mx-auto px-4 sm:px-8 py-12">
+    <main className="relative isolate overflow-hidden">
+    <HeroOrbitalGrid />
+    <div className="relative z-10 max-w-[1640px] mx-auto px-4 sm:px-8 py-12">
       <Link
         href="/dashboard"
         className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-[#0E9E83] mb-6 transition-colors"
@@ -258,6 +293,7 @@ export default function PostProjectPage() {
                   <input
                     type="number"
                     disabled={formData.isFree}
+                    min="0"
                     value={formData.price}
                     onChange={(e) => setFormData({ ...formData, price: e.target.value })}
                     placeholder="999"
@@ -457,5 +493,6 @@ export default function PostProjectPage() {
         </form>
       </div>
     </div>
+    </main>
   );
 }

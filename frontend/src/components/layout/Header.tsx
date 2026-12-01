@@ -17,7 +17,6 @@ import {
   ArrowRight,
   Zap,
   Search,
-  User,
   LogIn,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
@@ -28,14 +27,14 @@ import SearchBar from './SearchBar';
 import CategoryDropdown from './CategoryDropdown';
 import ProfileDropdown from './ProfileDropdown';
 import CountrySelectorModal from './CountrySelectorModal';
-import EstimateModal from './EstimateModal';
 import ReferEarnModal from './ReferEarnModal';
+import { ApiService } from '@/services/api.service';
 
 function HeaderContent() {
   const pathname = usePathname();
   const { user } = useAuth();
   const { theme, toggleTheme } = useTheme();
-  const { selectedCountry, selectedCurrency, setIsCountryModalOpen, setIsReferModalOpen } = useCountry();
+  const { selectedCountry, selectedCurrency, isCountryModalOpen, setIsCountryModalOpen } = useCountry();
   const { t } = useLanguage();
 
   const [itemCount, setItemCount] = useState(0);
@@ -44,11 +43,12 @@ function HeaderContent() {
   const [mobileCatOpen, setMobileCatOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [estimateOpen, setEstimateOpen] = useState(false);
+  const [activeSearchFilter, setActiveSearchFilter] = useState<'all' | 'resources' | 'categories' | 'pages'>('all');
+  const [activeSearchIndex, setActiveSearchIndex] = useState(0);
+  const [resourceSearchResults, setResourceSearchResults] = useState<Array<{ label: string; href: string; group: string }>>([]);
   const [isDiscountClaimed, setIsDiscountClaimed] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
   const [signInPressed, setSignInPressed] = useState(false);
-  const [requestResourcePressed, setRequestResourcePressed] = useState(false);
 
   const trackHeaderNav = () => {
     if (typeof window !== 'undefined') {
@@ -115,6 +115,33 @@ function HeaderContent() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
+  useEffect(() => {
+    if (!searchOpen || searchQuery.trim().length < 2) {
+      return;
+    }
+    let active = true;
+    const timer = window.setTimeout(() => {
+      ApiService.getSearchSuggestions(searchQuery)
+        .then((projects) => {
+          if (active) {
+            setResourceSearchResults(projects.map((project) => ({
+              label: project.title,
+              href: `/project/${project.slug}`,
+              group: project.category?.name || 'Resource',
+            })));
+          }
+        })
+        .catch((error) => {
+          console.error('Resource search failed:', error);
+          if (active) setResourceSearchResults([]);
+        });
+    }, 160);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
+  }, [searchOpen, searchQuery]);
+
   const SEARCH_LINKS = [
     { label: 'Explore All Resources', href: '/explore', group: 'Marketplace' },
     { label: 'All Categories', href: '/categories', group: 'Marketplace' },
@@ -127,20 +154,39 @@ function HeaderContent() {
     { label: 'How It Works', href: '/how-it-works', group: 'Help' },
     { label: 'About Karya Saarthi', href: '/about', group: 'Company' },
   ];
-  const searchResults = SEARCH_LINKS.filter((l) =>
-    l.label.toLowerCase().includes(searchQuery.toLowerCase())
+  const matchingLinks = SEARCH_LINKS.filter((link) =>
+    link.label.toLowerCase().includes(searchQuery.trim().toLowerCase())
   );
+  const allSearchResults = [
+    ...(searchQuery.trim().length >= 2 ? resourceSearchResults : []),
+    ...matchingLinks,
+  ];
+  const searchResults = allSearchResults.filter((result) => {
+    const matchesText = !searchQuery.trim() || result.label.toLowerCase().includes(searchQuery.trim().toLowerCase());
+    const matchesFilter = activeSearchFilter === 'all'
+      || (activeSearchFilter === 'resources' && resourceSearchResults.some((resource) => resource.href === result.href))
+      || (activeSearchFilter === 'categories' && result.group === 'Category')
+      || (activeSearchFilter === 'pages' && result.group !== 'Category' && !resourceSearchResults.some((resource) => resource.href === result.href));
+    return matchesText && matchesFilter;
+  });
+
+  const highlightSearchMatch = (label: string) => {
+    const query = searchQuery.trim();
+    if (!query) return label;
+    const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return label.split(new RegExp(`(${escaped})`, 'ig')).map((part, index) =>
+      part.toLowerCase() === query.toLowerCase()
+        ? <mark key={`${part}-${index}`} className="rounded bg-teal-200/70 text-teal-900 dark:bg-teal-400/20 dark:text-teal-200">{part}</mark>
+        : part
+    );
+  };
 
   const handleSignInMouseDown = () => setSignInPressed(true);
   const handleSignInMouseUp = () => setSignInPressed(false);
   const handleSignInMouseLeave = () => setSignInPressed(false);
 
-  const handleRequestResourceMouseDown = () => setRequestResourcePressed(true);
-  const handleRequestResourceMouseUp = () => setRequestResourcePressed(false);
-  const handleRequestResourceMouseLeave = () => setRequestResourcePressed(false);
-
   const isSignInActive = pathname === '/login' || pathname === '/signup';
-  const isRequestResourceActive = pathname === '/estimate' || estimateOpen;
+  const isRequestResourceActive = pathname === '/post-project';
 
   return (
     <>
@@ -148,16 +194,17 @@ function HeaderContent() {
       {/* TIER 1: Slim Announcement & Utility Bar (36px)               */}
       {/* ============================================================ */}
       <div className="bg-teal-50/80 text-teal-800 border-b border-teal-200/60 dark:bg-slate-900/90 dark:text-teal-300 dark:border-slate-800">
-        <div className="max-w-[1640px] mx-auto h-9 px-3 sm:px-8 flex items-center justify-between gap-3 text-[11px] sm:text-xs">
+        <div className="w-full max-w-[1640px] mx-auto min-h-9 px-3 sm:px-8 lg:px-12 py-1 flex items-center justify-between gap-2 sm:gap-3 text-[11px] sm:text-xs">
           {/* Left: Refer & Earn */}
-          <button
-            onClick={() => setIsReferModalOpen(true)}
+          <Link
+            href="/referral"
+            onClick={trackHeaderNav}
             className="group flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/70 hover:bg-emerald-500/10 border border-emerald-200 hover:border-emerald-400/60 text-emerald-700 hover:text-emerald-800 dark:bg-white/5 dark:hover:bg-emerald-500/15 dark:border-white/10 dark:hover:border-emerald-400/50 dark:text-emerald-300 dark:hover:text-emerald-200 font-bold tracking-wide transition-all whitespace-nowrap"
           >
             <Gift size={13} className="text-emerald-600 dark:text-emerald-400 group-hover:rotate-12 transition-transform" />
             <span className="uppercase text-[10px] sm:text-[11px] font-black">Refer & Earn Program</span>
             <ArrowRight size={12} className="transition-transform group-hover:translate-x-0.5" />
-          </button>
+          </Link>
 
           {/* Center: Promo ticker */}
           <div className="hidden md:flex items-center gap-2.5 min-w-0">
@@ -176,16 +223,16 @@ function HeaderContent() {
           {/* Right: Global selector */}
           <button
             onClick={() => setIsCountryModalOpen(true)}
-            className="inline-flex items-center gap-2 rounded-full border border-teal-500/30 bg-teal-500/10 hover:bg-teal-500/20 hover:border-teal-400/60 px-3.5 py-1 text-xs font-semibold text-slate-800 dark:text-slate-100 shadow-2xs transition-all duration-200 cursor-pointer"
+            className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-teal-500/30 bg-teal-500/10 hover:bg-teal-500/20 hover:border-teal-400/60 px-2.5 sm:px-3.5 py-1 text-[10px] sm:text-xs font-semibold text-slate-800 dark:text-slate-100 shadow-2xs transition-all duration-200 cursor-pointer"
             aria-label="Select country and currency"
+            aria-expanded={isCountryModalOpen}
           >
-            <Globe size={13} className="text-teal-600 dark:text-teal-400" />
-            <span className="font-bold">{selectedCountry.code} {selectedCountry.name}</span>
-            <span className="text-slate-500 dark:text-slate-500">•</span>
-            <span className="rounded-full bg-teal-600/15 dark:bg-teal-400/15 text-teal-700 dark:text-teal-300 px-2 py-0.5 text-[11px] font-bold">
+            <Globe size={14} className="text-teal-600 dark:text-teal-400 shrink-0" />
+            <span className="font-bold whitespace-nowrap">{selectedCountry.code} <span className="hidden sm:inline">•</span> {selectedCurrency.symbol} {selectedCurrency.code}</span>
+            <span className="hidden sm:inline-flex rounded-full bg-teal-600/15 dark:bg-teal-400/15 text-teal-700 dark:text-teal-300 px-2 py-0.5 text-[11px] font-bold whitespace-nowrap">
               195+ Countries
             </span>
-            <ChevronDown size={12} className="transition-transform duration-200" />
+            <ChevronDown size={12} className={`transition-transform duration-200 ${isCountryModalOpen ? 'rotate-180' : ''}`} />
           </button>
         </div>
       </div>
@@ -201,9 +248,9 @@ function HeaderContent() {
       {/* TIER 2: Sticky Glassmorphic Main Navbar (72px)               */}
       {/* ============================================================ */}
       <header
-        className={`sticky top-0 z-50 backdrop-blur-xl bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/70 dark:border-slate-800/80 shadow-sm transition-all duration-300 ${scrolled ? 'shadow-md' : ''}`}
+        className={`sticky top-0 z-50 backdrop-blur-xl bg-white/90 dark:bg-[#07111A]/90 border-b border-slate-200/80 dark:border-slate-800/80 shadow-sm transition-all duration-300 ${scrolled ? 'shadow-md' : ''}`}
       >
-        <div className="max-w-[1640px] mx-auto h-[72px] px-3 sm:px-8 flex items-center justify-between gap-2 lg:gap-4">
+        <div className="w-full max-w-[1640px] mx-auto h-[72px] px-3 sm:px-8 lg:px-12 flex items-center justify-between gap-2 lg:gap-4">
           {/* Left: Brand */}
           <Link href="/" onClick={trackHeaderNav} className="flex items-center gap-2.5 shrink-0 group">
             <div className="relative w-10 h-10 rounded-full overflow-hidden ring-2 ring-emerald-500/30 bg-white shadow-sm transition-transform group-hover:scale-105">
@@ -242,12 +289,14 @@ function HeaderContent() {
           <div className="flex items-center gap-0.5 sm:gap-1 shrink-0">
             <button
               type="button"
-              onClick={() => setSearchOpen(true)}
-              className="h-9 w-9 inline-flex items-center justify-center rounded-full border border-slate-200/80 bg-slate-50/80 text-slate-600 hover:border-teal-500/50 hover:bg-teal-50/60 hover:text-teal-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-teal-500/40 dark:hover:text-teal-400 transition-all"
+              onClick={() => { setSearchOpen(true); setActiveSearchFilter('all'); }}
+              className="inline-flex items-center gap-2.5 rounded-full border border-slate-200/90 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900/90 hover:border-teal-500/60 hover:bg-white dark:hover:bg-slate-800 px-3.5 py-1.5 text-xs text-slate-500 dark:text-slate-400 transition-all cursor-pointer"
               title="Search (⌘K)"
               aria-label="Open search"
             >
-              <Search size={17} />
+              <Search size={15} />
+              <span className="hidden md:inline whitespace-nowrap">Quick search...</span>
+              <kbd className="hidden sm:inline-flex items-center rounded border border-slate-300/80 dark:border-slate-700 bg-white/70 dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-semibold text-slate-500 dark:text-slate-400">⌘K</kbd>
             </button>
 
             <button
@@ -292,20 +341,16 @@ function HeaderContent() {
             )}
 
             {/* Request Resource Button - Dynamic gradient with hover/active states */}
-            <button
-              type="button"
-              onClick={() => setEstimateOpen(true)}
-              onMouseDown={handleRequestResourceMouseDown}
-              onMouseUp={handleRequestResourceMouseUp}
-              onMouseLeave={handleRequestResourceMouseLeave}
-              className={`ml-1 hidden sm:flex items-center gap-1.5 font-semibold text-xs sm:text-sm rounded-full px-4 lg:px-5 py-2.5 shadow-sm transition-all duration-200 whitespace-nowrap relative overflow-hidden ${isRequestResourceActive || requestResourcePressed ? 'bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-950 font-bold shadow-teal-500/25 scale-[0.98]' : 'bg-gradient-to-r from-teal-500 to-emerald-500 text-slate-950 hover:from-amber-400 hover:to-yellow-500 hover:shadow-teal-500/25 hover:-translate-y-0.5'}`}
+            <Link
+              href="/post-project"
+              onClick={trackHeaderNav}
+              aria-label="Request a resource"
+              title="Request a resource"
+              className={`ml-1 hidden sm:flex items-center gap-1.5 font-semibold text-xs sm:text-sm rounded-full px-4 lg:px-5 py-2.5 shadow-sm transition-all duration-200 whitespace-nowrap relative overflow-hidden ${isRequestResourceActive ? 'bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-950 font-bold shadow-teal-500/25' : 'bg-gradient-to-r from-teal-500 to-emerald-500 text-slate-950 hover:from-amber-400 hover:to-yellow-500 hover:shadow-teal-500/25 hover:-translate-y-0.5'}`}
             >
               <Zap size={15} className="fill-current" />
-              <span className="whitespace-nowrap">{t('nav.estimate', 'Request Resource')}</span>
-              {(isRequestResourceActive || requestResourcePressed) && (
-                <span className="absolute inset-0 bg-gradient-to-r from-amber-400 to-orange-400 opacity-30 animate-pulse" aria-hidden="true" />
-              )}
-            </button>
+              <span className="hidden xl:inline whitespace-nowrap">{t('nav.estimate', 'Request Resource')}</span>
+            </Link>
 
             {/* Sign In Button - Click/active state color transformation */}
             {!user && (
@@ -342,33 +387,84 @@ function HeaderContent() {
       {/* Command Palette Search Modal (⌘K)                            */}
       {/* ============================================================ */}
       {searchOpen && (
-        <div className="fixed inset-0 z-[70] flex items-start justify-center pt-24 px-4">
+        <div className="fixed inset-0 z-[70] flex items-start justify-center px-4 pt-16 sm:pt-24">
           <div className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onClick={() => setSearchOpen(false)} />
-          <div className="relative w-full max-w-xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-            <div className="flex items-center gap-3 px-4 py-3.5 border-b border-slate-200/80 dark:border-slate-700/80">
+          <div className="relative w-full max-w-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-3xl border border-teal-500/25 shadow-[0_24px_80px_-24px_rgba(13,148,136,0.35)] overflow-hidden animate-in fade-in zoom-in-95 duration-200 motion-reduce:animate-none">
+            <div className="flex items-center gap-3 px-5 sm:px-6 py-4 border-b border-slate-200/80 dark:border-slate-700/80">
               <Search size={18} className="text-slate-400 shrink-0" />
               <input
+                id="ks-command-search"
                 autoFocus
                 type="text"
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => { setSearchQuery(e.target.value); setActiveSearchIndex(0); }}
+                aria-label="Search resources, categories, and pages"
+                onKeyDown={(e) => {
+                  if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    setActiveSearchIndex((index) => searchResults.length ? Math.min(index + 1, searchResults.length - 1) : 0);
+                  } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    setActiveSearchIndex((index) => Math.max(index - 1, 0));
+                  } else if (e.key === 'Enter' && searchResults[activeSearchIndex]) {
+                    e.preventDefault();
+                    window.location.assign(searchResults[activeSearchIndex].href);
+                    setSearchOpen(false);
+                  }
+                }}
                 placeholder="Search resources, categories, pages..."
                 className="flex-1 bg-transparent outline-none text-sm text-slate-900 dark:text-white placeholder:text-slate-400"
+                aria-controls="ks-command-search-results"
+                aria-activedescendant={searchResults[activeSearchIndex] ? `ks-command-result-${activeSearchIndex}` : undefined}
               />
               <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[10px] font-semibold text-slate-500 dark:text-slate-300">ESC</kbd>
             </div>
 
-            <div className="max-h-[50vh] overflow-y-auto p-2">
+            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar px-5 sm:px-6 py-3 border-b border-slate-100 dark:border-slate-800">
+              <span className="text-[11px] font-semibold text-slate-400 shrink-0">Show</span>
+              {[
+                ['all', 'All'],
+                ['resources', 'Resources'],
+                ['categories', 'Categories'],
+                ['pages', 'Pages'],
+              ].map(([filter, label]) => (
+                <button
+                  key={filter}
+                  type="button"
+                  onClick={() => { setActiveSearchFilter(filter as typeof activeSearchFilter); setActiveSearchIndex(0); }}
+                  className={`shrink-0 rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-colors ${activeSearchFilter === filter ? 'border-teal-500 bg-teal-500/10 text-teal-700 dark:text-teal-300' : 'border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-300 hover:border-teal-400/60'}`}
+                >
+                  {label}
+                </button>
+              ))}
+              <span className="ml-1 text-[11px] font-semibold text-slate-400 shrink-0">Quick categories</span>
+              {['Academic', 'Tech & Coding', 'Business', 'Design', 'Research'].map((tag) => (
+                <button
+                  key={tag}
+                  type="button"
+                  onClick={() => { setSearchQuery(tag); setActiveSearchFilter('categories'); setActiveSearchIndex(0); }}
+                  className="shrink-0 rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:border-teal-400/60 hover:bg-teal-50 dark:hover:bg-teal-500/10 hover:text-teal-700 dark:hover:text-teal-300 transition-colors"
+                >
+                  {tag}
+                </button>
+              ))}
+            </div>
+
+            <div id="ks-command-search-results" role="listbox" aria-label="Search results" className="max-h-[50vh] overflow-y-auto p-3 sm:p-4">
               {searchResults.length > 0 ? (
-                searchResults.map((r) => (
+                searchResults.map((r, index) => (
                   <Link
                     key={r.href}
+                    id={`ks-command-result-${index}`}
                     href={r.href}
                     onClick={() => { setSearchOpen(false); setSearchQuery(''); trackHeaderNav(); }}
-                    className="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-teal-50 dark:hover:bg-white/5 transition-colors group"
+                    onMouseEnter={() => setActiveSearchIndex(index)}
+                    role="option"
+                    aria-selected={activeSearchIndex === index}
+                    className={`flex items-center justify-between gap-4 px-4 py-3 rounded-2xl border transition-all group ${activeSearchIndex === index ? 'bg-teal-50 border-teal-300/70 shadow-sm shadow-teal-500/10 dark:bg-teal-500/10 dark:border-teal-500/25' : 'border-transparent hover:bg-teal-50/70 dark:hover:bg-white/5'}`}
                   >
-                    <span className="text-sm font-medium text-slate-700 dark:text-slate-200 group-hover:text-teal-600 dark:group-hover:text-teal-300">{r.label}</span>
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">{r.group}</span>
+                    <span className={`text-sm font-semibold ${activeSearchIndex === index ? 'text-teal-700 dark:text-teal-300' : 'text-slate-700 dark:text-slate-200'}`}>{highlightSearchMatch(r.label)}</span>
+                    <span className="rounded-full bg-slate-100 dark:bg-slate-800 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">{r.group}</span>
                   </Link>
                 ))
               ) : (
@@ -376,17 +472,9 @@ function HeaderContent() {
               )}
             </div>
 
-            <div className="px-4 py-2.5 border-t border-slate-200/80 dark:border-slate-700/80 flex items-center gap-2 text-[11px] text-slate-400">
-              <span>Popular:</span>
-              {['Academic', 'Tech & Coding', 'Design'].map((tag) => (
-                <button
-                  key={tag}
-                  onClick={() => setSearchQuery(tag)}
-                  className="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 hover:bg-teal-500 hover:text-white transition-colors"
-                >
-                  {tag}
-                </button>
-              ))}
+            <div className="px-5 sm:px-6 py-3 border-t border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between gap-2 text-[11px] text-slate-400">
+              <span>Use ↑ ↓ to navigate</span>
+              <span><kbd className="rounded border border-slate-200 dark:border-slate-700 px-1.5 py-0.5">↵</kbd> to open <span className="mx-1.5">·</span> <kbd className="rounded border border-slate-200 dark:border-slate-700 px-1.5 py-0.5">ESC</kbd> to close</span>
             </div>
           </div>
         </div>
@@ -491,13 +579,14 @@ function HeaderContent() {
               </nav>
 
               <div className="grid grid-cols-1 gap-2 pt-2">
-                <button
-                  onClick={() => { setMobileOpen(false); setEstimateOpen(true); }}
+                <Link
+                  href="/post-project"
+                  onClick={() => { trackHeaderNav(); setMobileOpen(false); }}
                   className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-full text-white font-bold text-sm bg-gradient-to-r from-teal-600 to-teal-500 active:from-amber-500 active:to-orange-500 active:text-slate-950 active:scale-[0.98] transition-all"
                 >
                   <Zap size={15} className="fill-white" />
                   <span>Request Resource</span>
-                </button>
+                </Link>
                 {!user && (
                   <Link
                     href="/login"
@@ -517,7 +606,6 @@ function HeaderContent() {
       {/* Modals */}
       <CountrySelectorModal />
       <ReferEarnModal />
-      <EstimateModal isOpen={estimateOpen} onClose={() => setEstimateOpen(false)} />
     </>
   );
 }

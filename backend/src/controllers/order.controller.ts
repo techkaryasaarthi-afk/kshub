@@ -48,6 +48,18 @@ export class OrderController {
     }
   }
 
+  static async cancelPendingRazorpayOrder(req: AuthenticatedRequest, res: Response) {
+    try {
+      if (!req.user) return errorResponse(res, 'Unauthorized', 401);
+      const { orderId } = req.body;
+      if (!orderId) return errorResponse(res, 'orderId is required', 400);
+      const result = await OrderService.cancelPendingRazorpayOrder(req.user.userId, orderId);
+      return successResponse(res, result, result.message);
+    } catch (err: any) {
+      return errorResponse(res, err.message || 'Unable to cancel pending checkout', 400);
+    }
+  }
+
   static async getOrders(req: AuthenticatedRequest, res: Response) {
     try {
       if (!req.user) return errorResponse(res, 'Unauthorized', 401);

@@ -17,8 +17,8 @@ export default function HowItWorksPage() {
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-b from-slate-50 via-white to-slate-50/50 dark:from-[#081E37] dark:via-[#0B2545] dark:to-[#081E37] border-b border-gray-100 dark:border-white/5 transition-colors py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 mb-16">
         <AnimatedHeroBackdrop variant="tech" className="absolute inset-0 -z-10" />
         <HeroGraphicBackground className="absolute inset-0 -z-10" />
-        <HeroOrbitalGrid className="absolute inset-0 -z-10" />
-        <div className="relative max-w-3xl mx-auto text-center">
+        <HeroOrbitalGrid />
+        <div className="relative z-10 max-w-3xl mx-auto text-center">
           {/* Animated Pill Badge */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide bg-teal-500/12 text-teal-700 dark:text-teal-300 border border-teal-500/25 shadow-sm mb-4 animate-in fade-in zoom-in-95 duration-300">
             <Sparkles size={14} className="shrink-0" />
@@ -61,47 +61,56 @@ export default function HowItWorksPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="card-elevated p-6 h-full flex flex-col animate-fade-in-up">
+        <div className="relative grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div aria-hidden="true" className="hidden md:block absolute left-[16.7%] right-[16.7%] top-6 h-px bg-gradient-to-r from-teal-400/10 via-teal-500/45 to-amber-400/20 border-t border-dashed border-teal-500/30" />
+          <ArrowRight aria-hidden="true" size={15} className="hidden md:block absolute left-[calc(33.3%-8px)] top-[17px] z-10 rounded-full bg-white dark:bg-[#070D19] text-teal-600 dark:text-teal-300" />
+          <ArrowRight aria-hidden="true" size={15} className="hidden md:block absolute left-[calc(66.7%-8px)] top-[17px] z-10 rounded-full bg-white dark:bg-[#070D19] text-teal-600 dark:text-teal-300" />
+          <div className="group relative isolate overflow-hidden rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0B1624] p-6 h-full flex flex-col shadow-sm hover:shadow-xl hover:shadow-teal-500/10 hover:-translate-y-1.5 hover:border-teal-500/50 transition-all duration-300 animate-fade-in-up">
+            <span className="absolute right-4 top-0 text-[72px] leading-none font-black tracking-tighter text-teal-600/[0.08] dark:text-teal-300/[0.09] pointer-events-none">01</span>
             <div
-              className="w-12 h-12 rounded-2xl flex items-center justify-center font-bold text-white mb-6 shadow-sm"
-              style={{ background: '#0D9488' }}
+              className="relative z-10 w-12 h-12 rounded-2xl flex items-center justify-center font-bold text-white mb-6 shadow-md ring-2 ring-teal-400/30 ring-offset-2 ring-offset-white dark:ring-offset-[#0B1624] bg-gradient-to-br from-teal-500 to-emerald-600 transition-transform group-hover:-translate-y-1"
             >
               <Search size={22} className="text-white stroke-white" />
             </div>
-            <span className="text-xs font-bold text-[#0E9E83] dark:text-teal-400 uppercase tracking-wider">Step {formatNumber(1)}</span>
-            <h3 className="text-lg font-bold text-gray-900 dark:text-white mt-1 mb-2">Search &amp; Filter</h3>
-            <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-300 leading-relaxed">
-              Use our prominent search bar or explore curated categories to discover university theses, production Next.js repositories, or financial models.
-            </p>
+            <div className="relative z-10">
+              <span className="text-xs font-bold text-[#0E9E83] dark:text-teal-400 uppercase tracking-wider">Step {formatNumber(1)}</span>
+              <h3 className="text-lg font-bold text-gray-900 dark:text-white mt-1 mb-2">Search &amp; Filter</h3>
+              <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-300 leading-relaxed">
+                Use our prominent search bar or explore curated categories to discover university theses, production Next.js repositories, or financial models.
+              </p>
+            </div>
           </div>
 
-          <div className="card-elevated p-6 h-full flex flex-col animate-fade-in-up">
+          <div className="group relative isolate overflow-hidden rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0B1624] p-6 h-full flex flex-col shadow-sm hover:shadow-xl hover:shadow-teal-500/10 hover:-translate-y-1.5 hover:border-teal-500/50 transition-all duration-300 animate-fade-in-up">
+            <span className="absolute right-4 top-0 text-[72px] leading-none font-black tracking-tighter text-teal-600/[0.08] dark:text-teal-300/[0.09] pointer-events-none">02</span>
             <div
-              className="w-12 h-12 rounded-2xl flex items-center justify-center font-bold text-white mb-6 shadow-sm"
-              style={{ background: '#0D9488' }}
+              className="relative z-10 w-12 h-12 rounded-2xl flex items-center justify-center font-bold text-white mb-6 shadow-md ring-2 ring-teal-400/30 ring-offset-2 ring-offset-white dark:ring-offset-[#0B1624] bg-gradient-to-br from-teal-500 to-emerald-600 transition-transform group-hover:-translate-y-1"
             >
               <ShoppingBag size={22} className="text-white stroke-white" />
             </div>
-            <span className="text-xs font-bold text-[#0E9E83] dark:text-teal-400 uppercase tracking-wider">Step {formatNumber(2)}</span>
-            <h3 className="text-lg font-bold text-gray-900 dark:text-white mt-1 mb-2">Review &amp; Purchase</h3>
-            <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-300 leading-relaxed">
-              Examine detailed specifications, creator credentials, and community reviews. Complete secure one-click checkout via UPI, Cards, NetBanking, or Wallet.
-            </p>
+            <div className="relative z-10">
+              <span className="text-xs font-bold text-[#0E9E83] dark:text-teal-400 uppercase tracking-wider">Step {formatNumber(2)}</span>
+              <h3 className="text-lg font-bold text-gray-900 dark:text-white mt-1 mb-2">Review &amp; Purchase</h3>
+              <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-300 leading-relaxed">
+                Examine detailed specifications, creator credentials, and community reviews. Complete secure one-click checkout via UPI, Cards, NetBanking, or Wallet.
+              </p>
+            </div>
           </div>
 
-          <div className="card-elevated p-6 h-full flex flex-col animate-fade-in-up">
+          <div className="group relative isolate overflow-hidden rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0B1624] p-6 h-full flex flex-col shadow-sm hover:shadow-xl hover:shadow-teal-500/10 hover:-translate-y-1.5 hover:border-teal-500/50 transition-all duration-300 animate-fade-in-up">
+            <span className="absolute right-4 top-0 text-[72px] leading-none font-black tracking-tighter text-teal-600/[0.08] dark:text-teal-300/[0.09] pointer-events-none">03</span>
             <div
-              className="w-12 h-12 rounded-2xl flex items-center justify-center font-bold text-white mb-6 shadow-sm"
-              style={{ background: '#0D9488' }}
+              className="relative z-10 w-12 h-12 rounded-2xl flex items-center justify-center font-bold text-white mb-6 shadow-md ring-2 ring-teal-400/30 ring-offset-2 ring-offset-white dark:ring-offset-[#0B1624] bg-gradient-to-br from-teal-500 to-emerald-600 transition-transform group-hover:-translate-y-1"
             >
               <Download size={22} className="text-white stroke-white" />
             </div>
-            <span className="text-xs font-bold text-[#0E9E83] dark:text-teal-400 uppercase tracking-wider">Step {formatNumber(3)}</span>
-            <h3 className="text-lg font-bold text-gray-900 dark:text-white mt-1 mb-2">Instant Download</h3>
-            <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-300 leading-relaxed">
-              Access clean zip archives, PDFs, and Figma assets immediately with permanent download links available on your dashboard.
-            </p>
+            <div className="relative z-10">
+              <span className="text-xs font-bold text-[#0E9E83] dark:text-teal-400 uppercase tracking-wider">Step {formatNumber(3)}</span>
+              <h3 className="text-lg font-bold text-gray-900 dark:text-white mt-1 mb-2">Instant Download</h3>
+              <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-300 leading-relaxed">
+                Access clean zip archives, PDFs, and Figma assets immediately with permanent download links available on your dashboard.
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -115,47 +124,56 @@ export default function HowItWorksPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="card-elevated p-6 h-full flex flex-col animate-fade-in-up">
+        <div className="relative grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div aria-hidden="true" className="hidden md:block absolute left-[16.7%] right-[16.7%] top-6 h-px bg-gradient-to-r from-amber-400/10 via-teal-500/40 to-amber-400/20 border-t border-dashed border-amber-400/30" />
+          <ArrowRight aria-hidden="true" size={15} className="hidden md:block absolute left-[calc(33.3%-8px)] top-[17px] z-10 rounded-full bg-white dark:bg-[#070D19] text-amber-600 dark:text-amber-300" />
+          <ArrowRight aria-hidden="true" size={15} className="hidden md:block absolute left-[calc(66.7%-8px)] top-[17px] z-10 rounded-full bg-white dark:bg-[#070D19] text-amber-600 dark:text-amber-300" />
+          <div className="group relative isolate overflow-hidden rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0B1624] p-6 h-full flex flex-col shadow-sm hover:shadow-xl hover:shadow-teal-500/10 hover:-translate-y-1.5 hover:border-teal-500/50 transition-all duration-300 animate-fade-in-up">
+            <span className="absolute right-4 top-0 text-[72px] leading-none font-black tracking-tighter text-amber-500/[0.09] dark:text-amber-300/[0.1] pointer-events-none">01</span>
             <div
-              className="w-12 h-12 rounded-2xl flex items-center justify-center font-bold text-white mb-6 shadow-sm"
-              style={{ background: '#0E9E83' }}
+              className="relative z-10 w-12 h-12 rounded-2xl flex items-center justify-center font-bold text-white mb-6 shadow-md ring-2 ring-amber-400/30 ring-offset-2 ring-offset-white dark:ring-offset-[#0B1624] bg-gradient-to-br from-amber-400 to-orange-500 transition-transform group-hover:-translate-y-1"
             >
               <Upload size={22} />
             </div>
-            <span className="text-xs font-bold text-[#D9A62E] dark:text-amber-400 uppercase tracking-wider">Phase {formatNumber(1)}</span>
-            <h3 className="text-lg font-bold text-gray-900 dark:text-white mt-1 mb-2">Publish Project</h3>
-            <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-300 leading-relaxed">
-              Upload your completed codebases, academic research, or business models with documentation and tags using our Creator Studio.
-            </p>
+            <div className="relative z-10">
+              <span className="text-xs font-bold text-[#D9A62E] dark:text-amber-400 uppercase tracking-wider">Phase {formatNumber(1)}</span>
+              <h3 className="text-lg font-bold text-gray-900 dark:text-white mt-1 mb-2">Publish Project</h3>
+              <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-300 leading-relaxed">
+                Upload your completed codebases, academic research, or business models with documentation and tags using our Creator Studio.
+              </p>
+            </div>
           </div>
 
-          <div className="card-elevated p-6 h-full flex flex-col animate-fade-in-up">
+          <div className="group relative isolate overflow-hidden rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0B1624] p-6 h-full flex flex-col shadow-sm hover:shadow-xl hover:shadow-teal-500/10 hover:-translate-y-1.5 hover:border-teal-500/50 transition-all duration-300 animate-fade-in-up">
+            <span className="absolute right-4 top-0 text-[72px] leading-none font-black tracking-tighter text-amber-500/[0.09] dark:text-amber-300/[0.1] pointer-events-none">02</span>
             <div
-              className="w-12 h-12 rounded-2xl flex items-center justify-center font-bold text-white mb-6 shadow-sm"
-              style={{ background: '#0E9E83' }}
+              className="relative z-10 w-12 h-12 rounded-2xl flex items-center justify-center font-bold text-white mb-6 shadow-md ring-2 ring-amber-400/30 ring-offset-2 ring-offset-white dark:ring-offset-[#0B1624] bg-gradient-to-br from-amber-400 to-orange-500 transition-transform group-hover:-translate-y-1"
             >
               <Globe size={22} />
             </div>
-            <span className="text-xs font-bold text-[#D9A62E] dark:text-amber-400 uppercase tracking-wider">Phase {formatNumber(2)}</span>
-            <h3 className="text-lg font-bold text-gray-900 dark:text-white mt-1 mb-2">Global Distribution</h3>
-            <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-300 leading-relaxed">
-              Your resource is indexed globally across KS Hub and made available in multi-currency (INR, USD, EUR) to buyers worldwide.
-            </p>
+            <div className="relative z-10">
+              <span className="text-xs font-bold text-[#D9A62E] dark:text-amber-400 uppercase tracking-wider">Phase {formatNumber(2)}</span>
+              <h3 className="text-lg font-bold text-gray-900 dark:text-white mt-1 mb-2">Global Distribution</h3>
+              <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-300 leading-relaxed">
+                Your resource is indexed globally across KS Hub and made available in multi-currency (INR, USD, EUR) to buyers worldwide.
+              </p>
+            </div>
           </div>
 
-          <div className="card-elevated p-6 h-full flex flex-col animate-fade-in-up">
+          <div className="group relative isolate overflow-hidden rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0B1624] p-6 h-full flex flex-col shadow-sm hover:shadow-xl hover:shadow-teal-500/10 hover:-translate-y-1.5 hover:border-teal-500/50 transition-all duration-300 animate-fade-in-up">
+            <span className="absolute right-4 top-0 text-[72px] leading-none font-black tracking-tighter text-amber-500/[0.09] dark:text-amber-300/[0.1] pointer-events-none">03</span>
             <div
-              className="w-12 h-12 rounded-2xl flex items-center justify-center font-bold text-white mb-6 shadow-sm"
-              style={{ background: '#0E9E83' }}
+              className="relative z-10 w-12 h-12 rounded-2xl flex items-center justify-center font-bold text-white mb-6 shadow-md ring-2 ring-amber-400/30 ring-offset-2 ring-offset-white dark:ring-offset-[#0B1624] bg-gradient-to-br from-amber-400 to-orange-500 transition-transform group-hover:-translate-y-1"
             >
               <DollarSign size={22} />
             </div>
-            <span className="text-xs font-bold text-[#D9A62E] dark:text-amber-400 uppercase tracking-wider">Phase {formatNumber(3)}</span>
-            <h3 className="text-lg font-bold text-gray-900 dark:text-white mt-1 mb-2">Keep {formatNumber(90)}% Revenue</h3>
-            <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-300 leading-relaxed">
-              Receive automatic wallet credits with transparent 90/10 revenue share and direct bank transfer withdrawals.
-            </p>
+            <div className="relative z-10">
+              <span className="text-xs font-bold text-[#D9A62E] dark:text-amber-400 uppercase tracking-wider">Phase {formatNumber(3)}</span>
+              <h3 className="text-lg font-bold text-gray-900 dark:text-white mt-1 mb-2">Keep {formatNumber(90)}% Revenue</h3>
+              <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-300 leading-relaxed">
+                Receive automatic wallet credits with transparent 90/10 revenue share and direct bank transfer withdrawals.
+              </p>
+            </div>
           </div>
         </div>
       </div>

@@ -2,12 +2,12 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
   ShoppingBag,
   Trash2,
   ShieldCheck,
   CheckCircle2,
-  ArrowRight,
   Lock,
   Heart,
   AlertCircle,
@@ -20,6 +20,7 @@ import { useCountry } from '@/context/CountryContext';
 import { openRazorpayCheckout } from '@/lib/razorpay';
 import { getProjectThumbnail } from '@/lib/thumbnails';
 import PageBackHeader from '@/components/layout/PageBackHeader';
+import HeroOrbitalGrid from '@/components/ui/HeroOrbitalGrid';
 
 const TRENDING = [
   { id: 't1', slug: 'deep-learning-lung-cancer-detection', title: 'Deep Learning CT Scan Thesis', price: 1499, category: { name: 'Academic' } },
@@ -36,7 +37,8 @@ const CATEGORY_PILLS = [
 ];
 
 export default function CartPage() {
-  const { user, isLoggedIn, token } = useAuth();
+  const router = useRouter();
+  const { user, isLoggedIn, token, refreshUser } = useAuth();
   const { isDiscountClaimed, formatPrice, selectedCurrency } = useCountry();
   const [cartItems, setCartItems] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -55,20 +57,11 @@ export default function CartPage() {
       console.error(e);
     }
 
-    if (storedItems.length > 0) {
-      setCartItems(storedItems);
+    const frame = window.requestAnimationFrame(() => {
+      setCartItems(Array.isArray(storedItems) ? storedItems : []);
       setLoading(false);
-    } else {
-      fetch('http://localhost:5000/api/projects/trending')
-        .then((res) => res.json())
-        .then((data) => {
-          if (data.success && data.data && data.data.length > 0) {
-            setCartItems([data.data[0]]);
-          }
-        })
-        .catch(console.error)
-        .finally(() => setLoading(false));
-    }
+    });
+    return () => window.cancelAnimationFrame(frame);
   }, []);
 
   const rawSubtotal = cartItems.reduce((acc, item) => acc + (item.price || 0), 0);
@@ -87,9 +80,25 @@ export default function CartPage() {
     }
   };
 
+  const releaseCheckoutReservation = async (orderId: string) => {
+    try {
+      const response = await fetch('http://localhost:5000/api/orders/cancel-pending-razorpay-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ orderId }),
+      });
+      const result = await response.json();
+      if (!result.success) throw new Error(result.message || 'Unable to release reserved wallet credits');
+      if (result.data?.released === false) setErrorMsg(result.message || 'Payment is still processing. Your credits remain reserved.');
+      await refreshUser();
+    } catch (error) {
+      setErrorMsg(error instanceof Error ? error.message : 'Unable to release reserved wallet credits');
+    }
+  };
+
   const handleRazorpayCheckout = async () => {
     if (!isLoggedIn || !token) {
-      window.location.href = '/login?redirect=/cart';
+      router.push('/login?redirect=/cart');
       return;
     }
     if (cartItems.length === 0) {
@@ -108,8 +117,19 @@ export default function CartPage() {
       if (!data.success || !data.data) throw new Error(data.message || 'Failed to initialize payment order');
       const orderData = data.data;
 
-      if (orderData.isFree) {
-        setOrderComplete({ id: orderData.orderId, orderNumber: orderData.orderNumber, totalAmount: 0, items: orderData.items });
+      if (orderData.isFree || orderData.isWalletCovered) {
+        setOrderComplete({
+          id: orderData.orderId,
+          orderNumber: orderData.orderNumber,
+          totalAmount: orderData.amount || 0,
+          walletCreditAmount: orderData.walletCreditAmount || 0,
+          referralDiscountAmount: orderData.referralDiscountAmount || 0,
+          items: orderData.items?.map((item: { id: string; title: string; price: number }) => ({
+            ...item,
+            project: { title: item.title },
+          })),
+        });
+        if (orderData.walletCreditAmount > 0) await refreshUser();
         setCartItems([]);
         try { localStorage.removeItem('ks_cart'); } catch { }
         setCheckoutLoading(false);
@@ -131,11 +151,15 @@ export default function CartPage() {
         onSuccess: async (response) => {
           await finalizePayment(orderData.orderId, response.razorpay_order_id || orderData.razorpayOrderId, response.razorpay_payment_id, response.razorpay_signature);
         },
-        onFailure: (err) => {
+        onFailure: async (err) => {
+          await releaseCheckoutReservation(orderData.orderId);
           setErrorMsg(`Payment cancelled or declined: ${err?.description || 'Transaction unsuccessful'}`);
           setCheckoutLoading(false);
         },
-        onDismiss: () => setCheckoutLoading(false),
+        onDismiss: () => {
+          void releaseCheckoutReservation(orderData.orderId);
+          setCheckoutLoading(false);
+        },
       });
     } catch (err: any) {
       setErrorMsg(err.message || 'Checkout failed. Please try again.');
@@ -153,6 +177,7 @@ export default function CartPage() {
       const verifyData = await verifyRes.json();
       if (verifyData.success && verifyData.data) {
         setOrderComplete(verifyData.data);
+        if (verifyData.data.walletCreditAmount > 0) await refreshUser();
         setCartItems([]);
         try { localStorage.removeItem('ks_cart'); } catch { }
       } else {
@@ -171,15 +196,28 @@ export default function CartPage() {
     try { localStorage.setItem('ks_cart', JSON.stringify(updated)); } catch { }
   };
 
+  if (loading) {
+    return (
+      <main className="relative isolate overflow-hidden">
+        <HeroOrbitalGrid />
+        <div className="relative z-10 container-page section-space">
+          <div className="mx-auto h-56 max-w-3xl animate-pulse rounded-3xl border border-slate-200 bg-white/70 dark:border-slate-800 dark:bg-slate-900/60" />
+        </div>
+      </main>
+    );
+  }
+
   if (orderComplete) {
     return (
-      <div className="container-page section-space text-center animate-fade-up">
+      <main className="relative isolate overflow-hidden">
+      <HeroOrbitalGrid />
+      <div className="relative z-10 container-page section-space text-center animate-fade-up">
         <div className="max-w-[1640px] mx-auto">
           <div className="w-16 h-16 rounded-3xl flex items-center justify-center mx-auto mb-4 text-white shadow-xl bg-gradient-to-br from-emerald-500 to-teal-600">
             <CheckCircle2 size={36} />
           </div>
           <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-300">
-            Payment Verified • Escrow Protected
+            Order Confirmed • Escrow Protected
           </span>
           <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white mt-1 mb-2">Thank You for Your Order!</h1>
           <p className="text-xs text-slate-500 dark:text-slate-400 mb-6">
@@ -206,6 +244,18 @@ export default function CartPage() {
               <span>Total Paid ({selectedCurrency.code})</span>
               <span className="text-emerald-600 dark:text-emerald-300 tabular-nums">{formatPrice(orderComplete.totalAmount)}</span>
             </div>
+            {orderComplete.walletCreditAmount > 0 && (
+              <div className="flex justify-between text-xs font-semibold text-teal-700 dark:text-teal-300">
+                <span>Referral wallet credits used</span>
+                <span>-{formatPrice(orderComplete.walletCreditAmount)}</span>
+              </div>
+            )}
+            {orderComplete.referralDiscountAmount > 0 && (
+              <div className="flex justify-between text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+                <span>First-purchase referral discount</span>
+                <span>-{formatPrice(orderComplete.referralDiscountAmount)}</span>
+              </div>
+            )}
             <div className="p-3 bg-teal-50 dark:bg-teal-500/10 rounded-xl border border-teal-200/70 dark:border-teal-500/20 text-[11px] text-teal-800 dark:text-teal-200 flex items-start gap-2">
               <ShieldCheck size={16} className="text-teal-600 dark:text-teal-400 shrink-0 mt-0.5" />
               <span className="text-slate-600 dark:text-slate-300">Your funds remain held safely in escrow until you download and test the files in your dashboard.</span>
@@ -222,11 +272,14 @@ export default function CartPage() {
           </div>
         </div>
       </div>
+      </main>
     );
   }
 
   return (
-    <div className="container-page section-space">
+    <main className="relative isolate overflow-hidden">
+    <HeroOrbitalGrid />
+    <div className="relative z-10 container-page section-space">
       <PageBackHeader title="Shopping Cart" />
       <div className="mb-8 animate-fade-up">
         <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Shopping Cart</h1>
@@ -242,8 +295,11 @@ export default function CartPage() {
 
       {cartItems.length === 0 ? (
         <div className="max-w-3xl mx-auto space-y-8 animate-fade-up">
-          <div className="card-elevated p-12 text-center">
-            <div className="w-16 h-16 rounded-2xl bg-teal-50 dark:bg-teal-500/10 text-teal-600 dark:text-teal-300 flex items-center justify-center mx-auto mb-4">
+          <div className="card-elevated relative overflow-hidden border-teal-500/20 bg-white/80 p-8 text-center shadow-xl shadow-teal-500/5 backdrop-blur-xl sm:p-12 dark:bg-slate-900/75">
+            <div className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full bg-teal-500/10 blur-3xl" />
+            <div className="relative mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full border border-teal-500/25 bg-teal-500/5 text-teal-600 shadow-[0_0_32px_rgba(20,184,166,0.16)] dark:text-teal-300">
+              <span className="absolute -inset-2 rounded-full border border-dashed border-teal-500/30 animate-[spin_20s_linear_infinite]" />
+              <span className="absolute inset-1 rounded-full bg-teal-400/5 animate-pulse" />
               <ShoppingBag size={32} />
             </div>
             <h3 className="text-lg font-bold text-slate-900 dark:text-white">Your cart is empty</h3>
@@ -252,7 +308,7 @@ export default function CartPage() {
             </p>
             <div className="flex flex-wrap justify-center gap-2">
               {CATEGORY_PILLS.map((c) => (
-                <Link key={c.href} href={c.href} className="badge-pill bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-teal-500 hover:text-white transition-colors">
+                <Link key={c.href} href={c.href} className="badge-pill border border-slate-200/80 bg-white/80 text-slate-700 shadow-sm transition-all hover:-translate-y-0.5 hover:border-teal-400/50 hover:bg-teal-500 hover:text-white dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200">
                   {c.label}
                 </Link>
               ))}
@@ -396,5 +452,6 @@ export default function CartPage() {
         </div>
       )}
     </div>
+    </main>
   );
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { X, Calculator, ArrowRight, CheckCircle2, Sparkles, MessageCircle, Mail } from 'lucide-react';
 import { useCountry } from '@/context/CountryContext';
 
@@ -15,6 +15,15 @@ export default function EstimateModal({ isOpen, onClose }: EstimateModalProps) {
   const [projectType, setProjectType] = useState('fullstack');
   const [urgency, setUrgency] = useState('standard');
   const [pagesOrModules, setPagesOrModules] = useState(5);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -42,8 +51,13 @@ export default function EstimateModal({ isOpen, onClose }: EstimateModalProps) {
   );
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-150">
-      <div className="relative w-full max-w-lg bg-white dark:bg-[#081E37] rounded-3xl shadow-2xl border border-gray-100 dark:border-white/10 overflow-hidden">
+    <div
+      className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-150"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <div role="dialog" aria-modal="true" aria-labelledby="request-resource-title" className="relative w-full max-w-lg bg-white dark:bg-[#081E37] rounded-3xl shadow-2xl border border-gray-100 dark:border-white/10 overflow-hidden">
         
         {/* Header */}
         <div className="p-6 pb-4 border-b border-gray-100 flex items-center justify-between" style={{ background: '#0D9488' }}>
@@ -52,12 +66,13 @@ export default function EstimateModal({ isOpen, onClose }: EstimateModalProps) {
               <Calculator size={22} />
             </div>
             <div>
-              <h3 className="text-base font-bold text-white">Request a Resource</h3>
+              <h3 id="request-resource-title" className="text-base font-bold text-white">Request a Resource</h3>
               <p className="text-[11px] text-teal-300">KS Hub — A product by Karya Saarthi</p>
             </div>
           </div>
           <button
             onClick={onClose}
+            aria-label="Close resource request"
             className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
           >
             <X size={18} />

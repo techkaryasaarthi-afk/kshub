@@ -9,6 +9,7 @@ interface GoogleAuthModalProps {
   isOpen: boolean;
   onClose: () => void;
   defaultRole?: 'BUYER' | 'SELLER' | 'BOTH';
+  referralCode?: string;
   onSuccess: () => void;
 }
 
@@ -16,6 +17,7 @@ export function GoogleAuthModal({
   isOpen,
   onClose,
   defaultRole = 'BUYER',
+  referralCode,
   onSuccess,
 }: GoogleAuthModalProps) {
   const { sendOtp, verifyOtp, googleLogin } = useAuth();
@@ -98,7 +100,7 @@ export function GoogleAuthModal({
     }
 
     setLoading(true);
-    const res = await sendOtp(cleanEmail);
+    const res = await sendOtp(cleanEmail, referralCode);
     setLoading(false);
 
     if (res.success) {
@@ -149,7 +151,7 @@ export function GoogleAuthModal({
           use_fedcm_for_prompt: false,
           callback: async (response: any) => {
             if (response.credential) {
-              const res = await googleLogin(response.credential, undefined, undefined, role);
+              const res = await googleLogin(response.credential, undefined, undefined, role, referralCode);
               setLoading(false);
               if (res.success) {
                 onSuccess();

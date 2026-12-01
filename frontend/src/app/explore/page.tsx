@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { Search, Filter, Star, Download, Sparkles, BookOpen, ArrowUpDown } from 'lucide-react';
 import ProjectCard from '@/components/project/ProjectCard';
+import HeroOrbitalGrid from '@/components/ui/HeroOrbitalGrid';
 
 const fallbackProjects = [
   {
@@ -122,7 +123,9 @@ function ExploreContent() {
   };
 
   return (
-    <div className="max-w-[1640px] mx-auto px-4 sm:px-8 py-10">
+    <main className="relative isolate overflow-hidden">
+    <HeroOrbitalGrid />
+    <div className="relative z-10 max-w-[1640px] mx-auto px-4 sm:px-8 py-10">
       {/* Header Banner */}
       <div className="mb-8">
         <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0B2545] dark:text-white tracking-tight">
@@ -227,6 +230,7 @@ function ExploreContent() {
         </div>
       )}
     </div>
+    </main>
   );
 }
 

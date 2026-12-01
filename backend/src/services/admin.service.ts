@@ -1,6 +1,21 @@
 import { prisma } from '../config/db.js';
+import { Prisma } from '@prisma/client';
 
 export class AdminService {
+  private static async getUnspentReferralCredits(tx: Prisma.TransactionClient, userId: string) {
+    const credits = await tx.referralWalletCredit.findMany({
+      where: { userId },
+      include: { redemptions: { select: { amount: true, status: true } } },
+    });
+
+    return credits.reduce((total, credit) => {
+      const used = credit.redemptions
+        .filter((redemption) => redemption.status === 'REDEEMED' || redemption.status === 'RESERVED')
+        .reduce((sum, redemption) => sum + redemption.amount, 0);
+      return total + Math.max(0, credit.amount - used);
+    }, 0);
+  }
+
   static async getModerationQueue() {
     return prisma.project.findMany({
       where: {
@@ -195,57 +210,85 @@ export class AdminService {
   }
 
   static async requestPayout(userId: string, amount: number, payoutMethod = 'UPI', payoutDetails?: string) {
-    const user = await prisma.user.findUnique({ where: { id: userId } });
-    if (!user) throw new Error('User not found');
-    if (user.walletBalance < amount) throw new Error('Insufficient wallet balance');
+    if (!Number.isFinite(amount) || amount <= 0) throw new Error('Payout amount must be greater than zero');
 
-    return prisma.payoutRequest.create({
-      data: {
-        userId,
-        amount,
-        payoutMethod,
-        payoutDetails: payoutDetails || user.upiId || user.bankAccountNumber || 'Direct Payout',
-      },
-    });
+    return prisma.$transaction(async (tx) => {
+      const user = await tx.user.findUnique({
+        where: { id: userId },
+        select: { walletBalance: true, upiId: true, bankAccountNumber: true },
+      });
+      if (!user) throw new Error('User not found');
+
+      const [referralCredits, pendingPayouts] = await Promise.all([
+        this.getUnspentReferralCredits(tx, userId),
+        tx.payoutRequest.aggregate({
+          where: { userId, status: 'PENDING' },
+          _sum: { amount: true },
+        }),
+      ]);
+      const withdrawableBalance = user.walletBalance - referralCredits - (pendingPayouts._sum.amount ?? 0);
+      if (amount > withdrawableBalance) {
+        throw new Error(`Insufficient withdrawable balance. Available: ${Math.max(0, withdrawableBalance)}`);
+      }
+
+      return tx.payoutRequest.create({
+        data: {
+          userId,
+          amount,
+          payoutMethod,
+          payoutDetails: payoutDetails || user.upiId || user.bankAccountNumber || 'Direct Payout',
+        },
+      });
+    }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
   }
 
   static async processPayout(payoutId: string, status: 'APPROVED' | 'REJECTED', notes?: string) {
-    const payout = await prisma.payoutRequest.findUnique({
-      where: { id: payoutId },
-      include: { user: true },
-    });
+    return prisma.$transaction(async (tx) => {
+      const payout = await tx.payoutRequest.findUnique({
+        where: { id: payoutId },
+        include: { user: { select: { id: true, walletBalance: true } } },
+      });
 
-    if (!payout) throw new Error('Payout request not found');
-    if (payout.status !== 'PENDING') throw new Error('Payout request is already processed');
+      if (!payout) throw new Error('Payout request not found');
+      if (payout.status !== 'PENDING') throw new Error('Payout request is already processed');
 
-    if (status === 'APPROVED') {
-      if (payout.user.walletBalance < payout.amount) {
-        throw new Error('User has insufficient wallet balance');
+      if (status === 'APPROVED') {
+        const [referralCredits, otherPendingPayouts] = await Promise.all([
+          this.getUnspentReferralCredits(tx, payout.userId),
+          tx.payoutRequest.aggregate({
+            where: { userId: payout.userId, status: 'PENDING', id: { not: payoutId } },
+            _sum: { amount: true },
+          }),
+        ]);
+        const withdrawableBalance = payout.user.walletBalance - referralCredits - (otherPendingPayouts._sum.amount ?? 0);
+        if (payout.amount > withdrawableBalance) {
+          throw new Error('User has insufficient withdrawable creator earnings');
+        }
+
+        await tx.user.update({
+          where: { id: payout.userId },
+          data: { walletBalance: { decrement: payout.amount } },
+        });
+
+        await tx.walletTransaction.create({
+          data: {
+            userId: payout.userId,
+            amount: -payout.amount,
+            type: 'PAYOUT',
+            description: `Payout processed via ${payout.payoutMethod} to ${payout.payoutDetails}`,
+          },
+        });
       }
 
-      await prisma.user.update({
-        where: { id: payout.userId },
-        data: { walletBalance: { decrement: payout.amount } },
-      });
-
-      await prisma.walletTransaction.create({
+      return tx.payoutRequest.update({
+        where: { id: payoutId },
         data: {
-          userId: payout.userId,
-          amount: -payout.amount,
-          type: 'PAYOUT',
-          description: `Payout processed via ${payout.payoutMethod} to ${payout.payoutDetails}`,
+          status,
+          notes,
+          processedAt: new Date(),
         },
       });
-    }
-
-    return prisma.payoutRequest.update({
-      where: { id: payoutId },
-      data: {
-        status,
-        notes,
-        processedAt: new Date(),
-      },
-    });
+    }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
   }
 
   static async getPlatformAnalytics() {

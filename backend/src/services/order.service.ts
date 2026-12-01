@@ -1,6 +1,7 @@
 import { prisma } from '../config/db.js';
 import crypto from 'crypto';
 import { razorpay, razorpayKeyId, razorpayKeySecret } from '../config/razorpay.js';
+import { Prisma } from '@prisma/client';
 
 export class OrderService {
   static async checkout(userId: string, projectIds: string[], paymentMethod = 'RAZORPAY') {
@@ -31,6 +32,7 @@ export class OrderService {
         invoiceNumber,
         userId,
         totalAmount,
+        subtotalAmount: totalAmount,
         currency: 'INR',
         status: isAllFree ? 'COMPLETED' : 'ESCROW_HOLD',
         escrowStatus: isAllFree ? 'RELEASED' : 'HELD',
@@ -97,83 +99,198 @@ export class OrderService {
       throw new Error('No projects selected for purchase');
     }
 
+    const uniqueProjectIds = [...new Set(projectIds)];
     const [user, projects] = await Promise.all([
       prisma.user.findUnique({ where: { id: userId } }),
       prisma.project.findMany({
-        where: { id: { in: projectIds } },
+        where: { id: { in: uniqueProjectIds } },
         include: { creator: true },
       }),
     ]);
 
     if (!user) throw new Error('User not found');
-    if (projects.length === 0) throw new Error('Selected projects not found');
+    if (projects.length !== uniqueProjectIds.length) throw new Error('One or more selected projects were not found');
 
-    const totalAmount = (projects as any[]).reduce((sum: number, p: any) => sum + (Number(p?.price) || 0), 0);
-    const platformFee = totalAmount * 0.1;
-    const sellerEarnings = totalAmount * 0.9;
+    const subtotalAmount = Math.round(
+      projects.reduce((sum, project) => sum + (Number(project.price) || 0), 0) * 100
+    ) / 100;
+    const platformFee = subtotalAmount * 0.1;
+    const sellerEarnings = subtotalAmount * 0.9;
     const orderNumber = `KS-${Date.now().toString(36).toUpperCase()}-${Math.floor(1000 + Math.random() * 9000)}`;
     const invoiceNumber = `INV-2026-${Math.floor(100000 + Math.random() * 900000)}`;
 
-    const isAllFree = totalAmount === 0;
-    let razorpayOrderId: string | null = null;
+    const isAllFree = subtotalAmount === 0;
+    const invoiceOrder = await prisma.$transaction(async (tx) => {
+      const referral = await tx.referral.findUnique({ where: { referredUserId: userId } });
+      const canUseReferralDiscount = Boolean(
+        referral && !referral.qualifyingOrderId && !referral.reservedDiscountOrderId && subtotalAmount > 0
+      );
+      const referralDiscountAmount = canUseReferralDiscount ? Math.min(200, subtotalAmount) : 0;
+      const amountAfterDiscount = Math.max(0, subtotalAmount - referralDiscountAmount);
+      const now = new Date();
+      const credits = await tx.referralWalletCredit.findMany({
+        where: { userId, expiresAt: { gt: now } },
+        orderBy: [{ expiresAt: 'asc' }, { createdAt: 'asc' }],
+        include: { redemptions: { where: { status: { in: ['RESERVED', 'REDEEMED'] } } } },
+      });
 
-    if (!isAllFree) {
+      const creditAllocations: Array<{ creditId: string; amount: number }> = [];
+      let walletCreditAmount = 0;
+      let amountStillDue = amountAfterDiscount;
+      for (const credit of credits) {
+        const alreadyUsed = credit.redemptions.reduce((sum, redemption) => sum + redemption.amount, 0);
+        const available = Math.max(0, credit.amount - alreadyUsed);
+        const useAmount = Math.min(available, amountStillDue);
+        if (useAmount > 0) {
+          const roundedUseAmount = Math.round(useAmount * 100) / 100;
+          creditAllocations.push({ creditId: credit.id, amount: roundedUseAmount });
+          walletCreditAmount += roundedUseAmount;
+          amountStillDue = Math.max(0, Math.round((amountStillDue - roundedUseAmount) * 100) / 100);
+        }
+        if (amountStillDue === 0) break;
+      }
+
+      walletCreditAmount = Math.round(walletCreditAmount * 100) / 100;
+      const isPaidByWallet = !isAllFree && amountStillDue === 0;
+      const currentUser = await tx.user.findUnique({
+        where: { id: userId },
+        select: { walletBalance: true },
+      });
+      if (!currentUser) throw new Error('User not found');
+      if (currentUser.walletBalance < walletCreditAmount) {
+        throw new Error('Your available wallet balance changed. Refresh your wallet and try again.');
+      }
+      const order = await tx.order.create({
+        data: {
+          orderNumber,
+          invoiceNumber,
+          userId,
+          totalAmount: amountStillDue,
+          subtotalAmount,
+          referralDiscountAmount,
+          walletCreditAmount,
+          currency: 'INR',
+          status: isAllFree ? 'COMPLETED' : isPaidByWallet ? 'ESCROW_HOLD' : 'PENDING',
+          escrowStatus: isAllFree ? 'RELEASED' : 'HELD',
+          platformFee,
+          sellerEarnings,
+          paymentMethod: isPaidByWallet ? 'WALLET' : 'RAZORPAY',
+          items: {
+            create: projects.map((project) => ({
+              projectId: project.id,
+              price: project.price,
+            })),
+          },
+        },
+        include: { items: { include: { project: true } } },
+      });
+
+      if (creditAllocations.length > 0) {
+        await tx.referralWalletRedemption.createMany({
+          data: creditAllocations.map((allocation) => ({
+            ...allocation,
+            orderId: order.id,
+            status: isPaidByWallet ? 'REDEEMED' : 'RESERVED',
+          })),
+        });
+        await tx.user.update({
+          where: { id: userId },
+          data: { walletBalance: { decrement: walletCreditAmount } },
+        });
+        await tx.walletTransaction.create({
+          data: {
+            userId,
+            amount: walletCreditAmount,
+            type: 'DEBIT',
+            description: `${isPaidByWallet ? 'Redeemed' : 'Reserved'} referral wallet credits for order ${order.orderNumber}`,
+          },
+        });
+      }
+
+      if (referral && referralDiscountAmount > 0) {
+        await tx.referral.update({
+          where: { id: referral.id },
+          data: isPaidByWallet
+            ? { qualifyingOrderId: order.id }
+            : { reservedDiscountOrderId: order.id },
+        });
+      }
+
+      if (isAllFree || isPaidByWallet) {
+        await tx.project.updateMany({
+          where: { id: { in: uniqueProjectIds } },
+          data: { downloadsCount: { increment: 1 } },
+        });
+        await tx.cartItem.deleteMany({
+          where: { userId, projectId: { in: uniqueProjectIds } },
+        });
+      }
+
+      return {
+        order,
+        isPaidByWallet,
+        referralDiscountAmount,
+        walletCreditAmount,
+      };
+    }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
+
+    let razorpayOrderId: string | null = null;
+    if (!isAllFree && !invoiceOrder.isPaidByWallet) {
       try {
         const rzpOrder: any = await razorpay.orders.create({
-          amount: Math.round(totalAmount * 100), // in paise
+          amount: Math.round(invoiceOrder.order.totalAmount * 100),
           currency: 'INR',
           receipt: orderNumber.slice(0, 40),
           notes: {
             userId,
+            orderId: invoiceOrder.order.id,
             orderNumber,
             productCount: projects.length.toString(),
           },
         });
         razorpayOrderId = rzpOrder.id;
-      } catch (err: any) {
-        console.warn('Razorpay API Notice (Sandbox active):', err.message);
-        razorpayOrderId = `order_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
-      }
-    }
-
-    const order = await prisma.order.create({
-      data: {
-        orderNumber,
-        invoiceNumber,
-        userId,
-        totalAmount,
-        currency: 'INR',
-        status: isAllFree ? 'COMPLETED' : 'PENDING',
-        escrowStatus: isAllFree ? 'RELEASED' : 'HELD',
-        platformFee,
-        sellerEarnings,
-        paymentMethod: 'RAZORPAY',
-        razorpayOrderId,
-        items: {
-          create: (projects as any[]).map((p: any) => ({
-            projectId: p.id,
-            price: p.price,
-          })),
-        },
-      },
-      include: {
-        items: {
-          include: { project: true },
-        },
-      },
-    });
-
-    if (isAllFree) {
-      for (const p of projects) {
-        await prisma.project.update({
-          where: { id: p.id },
-          data: { downloadsCount: { increment: 1 } },
+        await prisma.order.update({
+          where: { id: invoiceOrder.order.id },
+          data: { razorpayOrderId },
         });
+      } catch {
+        await prisma.$transaction(async (tx) => {
+          await tx.order.update({
+            where: { id: invoiceOrder.order.id },
+            data: { status: 'FAILED' },
+          });
+          const reservations = await tx.referralWalletRedemption.findMany({
+            where: { orderId: invoiceOrder.order.id, status: 'RESERVED' },
+          });
+          const refundAmount = reservations.reduce((sum, reservation) => sum + reservation.amount, 0);
+          if (refundAmount > 0) {
+            await tx.referralWalletRedemption.updateMany({
+              where: { orderId: invoiceOrder.order.id, status: 'RESERVED' },
+              data: { status: 'RELEASED' },
+            });
+            await tx.user.update({
+              where: { id: userId },
+              data: { walletBalance: { increment: refundAmount } },
+            });
+            await tx.walletTransaction.create({
+              data: {
+                userId,
+                amount: refundAmount,
+                type: 'CREDIT',
+                description: `Referral wallet reservation released for failed order ${orderNumber}`,
+              },
+            });
+          }
+          await tx.referral.updateMany({
+            where: { reservedDiscountOrderId: invoiceOrder.order.id },
+            data: { reservedDiscountOrderId: null },
+          });
+        });
+        throw new Error('Unable to initialize secure payment. Your wallet credits have been restored; please try again.');
       }
-      await prisma.cartItem.deleteMany({
-        where: { userId, projectId: { in: projectIds } },
-      });
     }
+
+    const order = invoiceOrder.order;
 
     return {
       orderId: order.id,
@@ -181,9 +298,13 @@ export class OrderService {
       amount: order.totalAmount,
       amountPaise: Math.round(order.totalAmount * 100),
       currency: 'INR',
-      razorpayOrderId: razorpayOrderId || `order_${order.id.slice(0, 14)}`,
+      razorpayOrderId,
       keyId: razorpayKeyId,
       isFree: isAllFree,
+      isWalletCovered: invoiceOrder.isPaidByWallet,
+      subtotalAmount,
+      referralDiscountAmount: invoiceOrder.referralDiscountAmount,
+      walletCreditAmount: invoiceOrder.walletCreditAmount,
       customer: {
         name: user.name,
         email: user.email,
@@ -244,55 +365,165 @@ export class OrderService {
     }
 
     if (!isSignatureValid) {
-      await prisma.order.update({
-        where: { id: orderId },
-        data: { status: 'FAILED' },
+      await prisma.$transaction(async (tx) => {
+        await tx.order.updateMany({
+          where: { id: orderId, status: 'PENDING' },
+          data: { status: 'FAILED' },
+        });
+        const reservations = await tx.referralWalletRedemption.findMany({
+          where: { orderId, status: 'RESERVED' },
+        });
+        const refundAmount = reservations.reduce((sum, reservation) => sum + reservation.amount, 0);
+        if (refundAmount > 0) {
+          await tx.referralWalletRedemption.updateMany({
+            where: { orderId, status: 'RESERVED' },
+            data: { status: 'RELEASED' },
+          });
+          await tx.user.update({
+            where: { id: userId },
+            data: { walletBalance: { increment: refundAmount } },
+          });
+          await tx.walletTransaction.create({
+            data: {
+              userId,
+              amount: refundAmount,
+              type: 'CREDIT',
+              description: `Referral wallet reservation released for failed order ${order.orderNumber}`,
+            },
+          });
+        }
+        await tx.referral.updateMany({
+          where: { reservedDiscountOrderId: orderId },
+          data: { reservedDiscountOrderId: null },
+        });
       });
       throw new Error('Payment verification signature mismatch. Security check failed.');
     }
 
-    const updatedOrder = await prisma.order.update({
-      where: { id: orderId },
-      data: {
-        status: 'ESCROW_HOLD',
-        escrowStatus: 'HELD',
-        paymentId: razorpayPaymentId,
-        razorpayOrderId,
-        razorpayPaymentId,
-        razorpaySignature,
-      },
-      include: {
-        items: { include: { project: true } },
-      },
-    });
+    const paymentResult = await prisma.$transaction(async (tx) => {
+      if (order.status === 'ESCROW_HOLD' || order.status === 'COMPLETED') {
+        if (order.razorpayPaymentId === razorpayPaymentId) return { order, newlyPaid: false };
+        throw new Error('This order has already been paid');
+      }
+      if (order.status !== 'PENDING') throw new Error('This payment order is no longer active');
 
-    // Escrow transaction record
-    await prisma.walletTransaction.create({
-      data: {
-        userId,
-        amount: order.totalAmount,
-        type: 'ESCROW_HOLD',
-        description: `Escrow held for order ${order.orderNumber} via Razorpay (${razorpayPaymentId})`,
-      },
-    });
+      const claimed = await tx.order.updateMany({
+        where: { id: orderId, userId, status: 'PENDING' },
+        data: {
+          status: 'ESCROW_HOLD',
+          escrowStatus: 'HELD',
+          paymentId: razorpayPaymentId,
+          razorpayOrderId,
+          razorpayPaymentId,
+          razorpaySignature,
+        },
+      });
+      if (claimed.count === 0) {
+        const currentOrder = await tx.order.findUnique({
+          where: { id: orderId },
+          include: { items: { include: { project: true } } },
+        });
+        if (currentOrder?.razorpayPaymentId === razorpayPaymentId) {
+          return { order: currentOrder, newlyPaid: false };
+        }
+        throw new Error('This payment order is no longer active');
+      }
 
-    // Increment downloads count for each project
-    for (const item of order.items) {
-      await prisma.project.update({
-        where: { id: item.projectId },
+      const updated = await tx.order.findUnique({
+        where: { id: orderId },
+        include: { items: { include: { project: true } } },
+      });
+      if (!updated) throw new Error('Order not found during payment confirmation');
+      await tx.referralWalletRedemption.updateMany({
+        where: { orderId, status: 'RESERVED' },
+        data: { status: 'REDEEMED' },
+      });
+      await tx.referral.updateMany({
+        where: { reservedDiscountOrderId: orderId },
+        data: { reservedDiscountOrderId: null, qualifyingOrderId: orderId },
+      });
+      await tx.walletTransaction.create({
+        data: {
+          userId,
+          amount: order.totalAmount,
+          type: 'ESCROW_HOLD',
+          description: `Escrow held for order ${order.orderNumber} via Razorpay (${razorpayPaymentId})`,
+        },
+      });
+      const projectIds = updated.items.map((item) => item.projectId);
+      await tx.project.updateMany({
+        where: { id: { in: projectIds } },
         data: { downloadsCount: { increment: 1 } },
       });
-    }
-
-    // Clear cart items
-    await prisma.cartItem.deleteMany({
-      where: {
-        userId,
-        projectId: { in: (order.items as any[]).map((i: any) => i.projectId) },
-      },
+      await tx.cartItem.deleteMany({
+        where: { userId, projectId: { in: projectIds } },
+      });
+      return { order: updated, newlyPaid: true };
     });
 
-    return updatedOrder;
+    return paymentResult.order;
+  }
+
+  static async cancelPendingRazorpayOrder(userId: string, orderId: string) {
+    const order = await prisma.order.findUnique({ where: { id: orderId } });
+    if (!order) throw new Error('Order not found');
+    if (order.userId !== userId) throw new Error('Unauthorized for this order');
+    if (order.status !== 'PENDING') {
+      return { released: false, message: 'This order is no longer pending payment' };
+    }
+
+    if (order.razorpayOrderId) {
+      const paymentResponse = await razorpay.orders.fetchPayments(order.razorpayOrderId) as {
+        items?: Array<{ status?: string }>;
+      };
+      const paymentInProgress = paymentResponse.items?.some((payment) =>
+        payment.status === 'created' || payment.status === 'authorized' || payment.status === 'captured'
+      );
+      if (paymentInProgress) {
+        return {
+          released: false,
+          message: 'A payment is still processing. Your reserved credits will remain protected until it completes.',
+        };
+      }
+    }
+
+    return prisma.$transaction(async (tx) => {
+      const cancelled = await tx.order.updateMany({
+        where: { id: orderId, userId, status: 'PENDING' },
+        data: { status: 'FAILED' },
+      });
+      if (!cancelled.count) {
+        return { released: false, message: 'This order is no longer pending payment' };
+      }
+
+      const reservations = await tx.referralWalletRedemption.findMany({
+        where: { orderId, status: 'RESERVED' },
+      });
+      const refundAmount = reservations.reduce((sum, reservation) => sum + reservation.amount, 0);
+      if (refundAmount > 0) {
+        await tx.referralWalletRedemption.updateMany({
+          where: { orderId, status: 'RESERVED' },
+          data: { status: 'RELEASED' },
+        });
+        await tx.user.update({
+          where: { id: userId },
+          data: { walletBalance: { increment: refundAmount } },
+        });
+        await tx.walletTransaction.create({
+          data: {
+            userId,
+            amount: refundAmount,
+            type: 'CREDIT',
+            description: `Referral wallet reservation released for cancelled order ${order.orderNumber}`,
+          },
+        });
+      }
+      await tx.referral.updateMany({
+        where: { reservedDiscountOrderId: orderId },
+        data: { reservedDiscountOrderId: null },
+      });
+      return { released: true, message: 'Pending checkout cancelled and reserved credits restored' };
+    });
   }
 
   static async confirmDelivery(userId: string, orderId: string) {
@@ -316,42 +547,92 @@ export class OrderService {
       return { message: 'Escrow already released', order };
     }
 
-    // Release escrow
-    const updatedOrder = await prisma.order.update({
-      where: { id: orderId },
-      data: {
-        status: 'COMPLETED',
-        escrowStatus: 'RELEASED',
-        escrowReleasedAt: new Date(),
-        downloadConfirmedAt: new Date(),
-      },
-    });
+    const release = await prisma.$transaction(async (tx) => {
+      const claimed = await tx.order.updateMany({
+        where: { id: orderId, userId, escrowStatus: 'HELD' },
+        data: {
+          status: 'COMPLETED',
+          escrowStatus: 'RELEASED',
+          escrowReleasedAt: new Date(),
+          downloadConfirmedAt: new Date(),
+        },
+      });
+      if (claimed.count === 0) {
+        return {
+          order: await tx.order.findUnique({ where: { id: orderId } }),
+          alreadyReleased: true,
+        };
+      }
 
-    // Credit each seller's wallet with their 90% share
-    for (const item of order.items) {
-      const creatorEarnings = item.price * 0.9;
-      if (creatorEarnings > 0) {
-        await prisma.user.update({
-          where: { id: item.project.creatorId },
+      const updatedOrder = await tx.order.findUnique({ where: { id: orderId } });
+      if (!updatedOrder) throw new Error('Order not found during escrow release');
+
+      for (const item of order.items) {
+        const creatorEarnings = item.price * 0.9;
+        if (creatorEarnings > 0) {
+          await tx.user.update({
+            where: { id: item.project.creatorId },
+            data: { walletBalance: { increment: creatorEarnings } },
+          });
+          await tx.walletTransaction.create({
+            data: {
+              userId: item.project.creatorId,
+              amount: creatorEarnings,
+              type: 'ESCROW_RELEASE',
+              description: `Escrow released: 90% earnings for "${item.project.title}" (Order: ${order.orderNumber})`,
+            },
+          });
+        }
+      }
+
+      const referral = await tx.referral.findUnique({
+        where: { referredUserId: userId },
+      });
+      const qualifyingAmount = Math.max(order.subtotalAmount, order.totalAmount);
+      if (referral && referral.status !== 'REWARDED' && qualifyingAmount > 0) {
+        const rewardedAt = new Date();
+        const expiresAt = new Date(rewardedAt);
+        expiresAt.setDate(expiresAt.getDate() + 365);
+        expiresAt.setHours(23, 59, 59, 999);
+        await tx.referral.update({
+          where: { id: referral.id },
           data: {
-            walletBalance: { increment: creatorEarnings },
+            status: 'REWARDED',
+            qualifyingOrderId: referral.qualifyingOrderId || orderId,
+            reservedDiscountOrderId: null,
+            rewardedAt,
           },
         });
-
-        await prisma.walletTransaction.create({
+        await tx.referralWalletCredit.create({
           data: {
-            userId: item.project.creatorId,
-            amount: creatorEarnings,
-            type: 'ESCROW_RELEASE',
-            description: `Escrow released: 90% earnings for "${item.project.title}" (Order: ${order.orderNumber})`,
+            userId: referral.referrerId,
+            referralId: referral.id,
+            amount: referral.rewardAmount,
+            expiresAt,
+          },
+        });
+        await tx.user.update({
+          where: { id: referral.referrerId },
+          data: { walletBalance: { increment: referral.rewardAmount } },
+        });
+        await tx.walletTransaction.create({
+          data: {
+            userId: referral.referrerId,
+            amount: referral.rewardAmount,
+            type: 'CREDIT',
+            description: `Referral reward for a completed first purchase (${order.orderNumber})`,
           },
         });
       }
-    }
+
+      return { order: updatedOrder, alreadyReleased: false };
+    });
 
     return {
-      message: 'Escrow released successfully! Creator has been credited.',
-      order: updatedOrder,
+      message: release.alreadyReleased
+        ? 'Escrow already released'
+        : 'Escrow released successfully! Creator has been credited.',
+      order: release.order,
     };
   }
 
@@ -697,14 +978,45 @@ export class OrderService {
         });
 
         if (order && order.status === 'PENDING') {
-          await prisma.order.update({
-            where: { id: order.id },
-            data: {
-              status: 'ESCROW_HOLD',
-              escrowStatus: 'HELD',
-              paymentId: paymentEntity.id,
-              razorpayPaymentId: paymentEntity.id,
-            },
+          await prisma.$transaction(async (tx) => {
+            const updated = await tx.order.updateMany({
+              where: { id: order.id, status: 'PENDING' },
+              data: {
+                status: 'ESCROW_HOLD',
+                escrowStatus: 'HELD',
+                paymentId: paymentEntity.id,
+                razorpayPaymentId: paymentEntity.id,
+              },
+            });
+            if (updated.count === 0) return;
+
+            await tx.referralWalletRedemption.updateMany({
+              where: { orderId: order.id, status: 'RESERVED' },
+              data: { status: 'REDEEMED' },
+            });
+            await tx.referral.updateMany({
+              where: { reservedDiscountOrderId: order.id },
+              data: { reservedDiscountOrderId: null, qualifyingOrderId: order.id },
+            });
+            await tx.walletTransaction.create({
+              data: {
+                userId: order.userId,
+                amount: order.totalAmount,
+                type: 'ESCROW_HOLD',
+                description: `Escrow held for order ${order.orderNumber} via Razorpay (${paymentEntity.id})`,
+              },
+            });
+            const items = await tx.orderItem.findMany({
+              where: { orderId: order.id },
+              select: { projectId: true },
+            });
+            await tx.project.updateMany({
+              where: { id: { in: items.map((item) => item.projectId) } },
+              data: { downloadsCount: { increment: 1 } },
+            });
+            await tx.cartItem.deleteMany({
+              where: { userId: order.userId, projectId: { in: items.map((item) => item.projectId) } },
+            });
           });
         }
       }

@@ -51,9 +51,9 @@ export class AuthController {
 
   static async sendOtp(req: AuthenticatedRequest, res: Response) {
     try {
-      const { email } = req.body;
+      const { email, referralCode } = req.body;
       if (!email) return errorResponse(res, 'Email is required', 400);
-      const result = await AuthService.sendOtp(email);
+      const result = await AuthService.sendOtp(email, referralCode);
       return successResponse(res, result, result.message);
     } catch (err: any) {
       return errorResponse(res, err.message || 'Failed to send OTP', 400);

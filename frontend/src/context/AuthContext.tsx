@@ -26,10 +26,10 @@ interface AuthContextType {
   token: string | null;
   isLoggedIn: boolean;
   login: (email: string, password: string) => Promise<{ success: boolean; message: string }>;
-  register: (name: string, email: string, password: string, role?: string) => Promise<{ success: boolean; message: string }>;
-  sendOtp: (email: string) => Promise<{ success: boolean; message: string; demoOtp?: string }>;
+  register: (name: string, email: string, password: string, role?: string, referralCode?: string) => Promise<{ success: boolean; message: string }>;
+  sendOtp: (email: string, referralCode?: string) => Promise<{ success: boolean; message: string; demoOtp?: string }>;
   verifyOtp: (email: string, otp: string, role?: string) => Promise<{ success: boolean; message: string }>;
-  googleLogin: (emailOrToken: string, name?: string, avatar?: string, role?: string) => Promise<{ success: boolean; message: string }>;
+  googleLogin: (emailOrToken: string, name?: string, avatar?: string, role?: string, referralCode?: string) => Promise<{ success: boolean; message: string }>;
   updateKyc: (data: {
     panNumber: string;
     upiId: string;
@@ -87,12 +87,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const register = async (name: string, email: string, password: string, role = 'BUYER') => {
+  const register = async (name: string, email: string, password: string, role = 'BUYER', referralCode?: string) => {
     try {
       const res = await fetch('http://localhost:5000/api/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, password, role }),
+        body: JSON.stringify({ name, email, password, role, referralCode }),
       });
 
       const data = await res.json();
@@ -111,12 +111,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const sendOtp = async (email: string) => {
+  const sendOtp = async (email: string, referralCode?: string) => {
     try {
       const res = await fetch('http://localhost:5000/api/auth/otp/send', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, referralCode }),
       });
       const data = await res.json();
       if (data.success) {
@@ -153,12 +153,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const googleLogin = async (emailOrToken: string, name?: string, avatar?: string, role = 'BUYER') => {
+  const googleLogin = async (emailOrToken: string, name?: string, avatar?: string, role = 'BUYER', referralCode?: string) => {
     try {
       const isJwtToken = emailOrToken.includes('.') && emailOrToken.length > 50;
       const payload = isJwtToken
-        ? { credential: emailOrToken, role }
-        : { email: emailOrToken, name: name || 'Google User', avatar, role };
+        ? { credential: emailOrToken, role, referralCode }
+        : { email: emailOrToken, name: name || 'Google User', avatar, role, referralCode };
 
       const res = await fetch('http://localhost:5000/api/auth/google', {
         method: 'POST',

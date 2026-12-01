@@ -15,6 +15,7 @@ router.use(authenticate);
 router.post('/checkout', OrderController.checkout);
 router.post('/create-razorpay-order', OrderController.createRazorpayOrder);
 router.post('/verify-razorpay-payment', OrderController.verifyRazorpayPayment);
+router.post('/cancel-pending-razorpay-order', OrderController.cancelPendingRazorpayOrder);
 router.post('/wallet/create-topup', OrderController.createWalletTopup);
 router.post('/wallet/verify-topup', OrderController.verifyWalletTopup);
 router.get('/', OrderController.getOrders);

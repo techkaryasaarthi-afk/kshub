@@ -34,8 +34,8 @@ export default function AboutPage() {
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-b from-slate-50 via-white to-slate-50/50 dark:from-[#081E37] dark:via-[#0B2545] dark:to-[#081E37] border-b border-gray-100 dark:border-white/5 transition-colors py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 mb-16">
         <AnimatedHeroBackdrop variant="default" className="absolute inset-0 -z-10" />
         <HeroGraphicBackground className="absolute inset-0 -z-10" />
-        <HeroOrbitalGrid className="absolute inset-0 -z-10" />
-        <div className="relative max-w-3xl mx-auto text-center">
+        <HeroOrbitalGrid />
+        <div className="relative z-10 max-w-3xl mx-auto text-center">
           {/* Animated Pill Badge */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide bg-teal-500/12 text-teal-700 dark:text-teal-300 border border-teal-500/25 shadow-sm mb-4 animate-in fade-in zoom-in-95 duration-300">
             <Sparkles size={14} className="shrink-0" />
@@ -71,7 +71,8 @@ export default function AboutPage() {
 
       {/* 2. Brand Visual Banner Card */}
       <div className="relative rounded-3xl overflow-hidden bg-[#F1F5F9] dark:bg-slate-900/85 dark:backdrop-blur-xl p-8 sm:p-14 text-[#0F172A] dark:text-white shadow-sm dark:shadow-2xl dark:shadow-black/30 mb-20 border border-[#E2E8F0] dark:border-slate-800/90 hover:border-teal-500/50 transition-all duration-300">
-        <div className="max-w-3xl space-y-4">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] gap-8 lg:gap-12 items-center">
+        <div className="space-y-4">
           <div className="flex items-center gap-3">
             <div className="relative w-12 h-12 rounded-full overflow-hidden ring-2 ring-teal-500 bg-white dark:bg-slate-800/80 shadow-md">
               <Image
@@ -92,6 +93,25 @@ export default function AboutPage() {
             Millions of brilliant university theses, deep technical codebases, and innovative models sit idle on hard drives after graduation or project delivery. Karya Saarthi built KS Hub to give that intellectual work a second life — enabling creators to monetize their knowledge while empowering global buyers with peer-reviewed, production-ready digital assets.
           </p>
         </div>
+        <div className="rounded-2xl border border-teal-200/70 dark:border-teal-500/20 bg-white/80 dark:bg-slate-950/45 p-6 shadow-sm">
+          <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white mb-5">
+            <ShieldCheck size={18} className="text-teal-600 dark:text-teal-400" />
+            A marketplace built on trust
+          </div>
+          <ul className="space-y-4">
+            {[
+              'Verified creators and quality-reviewed listings',
+              'Escrow-backed checkout and protected delivery',
+              'Clear creator earnings with a 90% revenue share',
+            ].map((item) => (
+              <li key={item} className="flex items-start gap-3 text-sm text-slate-600 dark:text-slate-300">
+                <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-teal-600 dark:text-teal-400" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        </div>
       </div>
 
       {/* 3. Core Pillars Grid */}
@@ -107,7 +127,7 @@ export default function AboutPage() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="card-elevated p-7 h-full flex flex-col animate-fade-in-up">
             <div className="w-12 h-12 rounded-2xl bg-teal-50 dark:bg-slate-800/80 flex items-center justify-center text-[#0E9E83] dark:text-teal-400 mb-5">
               <ShieldCheck size={26} />
@@ -153,15 +173,17 @@ export default function AboutPage() {
       {/* 4. Platform Stats — Light Bento Grid */}
       <div className="mb-20">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <div className="bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm hover:shadow-md hover:border-emerald-300 transition-all duration-300 flex flex-col items-center text-center">
+          <div className="relative overflow-hidden bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm hover:shadow-xl hover:shadow-teal-500/10 hover:-translate-y-1.5 hover:border-teal-500/50 transition-all duration-300 flex flex-col items-center text-center">
+            <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-teal-500 to-emerald-400" aria-hidden="true" />
             <div className="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 flex items-center justify-center mb-4">
               <Globe size={24} />
             </div>
-            <p className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white">{formatNumber(195)}</p>
+            <p className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white">{formatNumber(195)}+</p>
             <span className="text-xs text-slate-400 dark:text-slate-400 font-semibold uppercase tracking-wider mt-1">Countries Supported</span>
           </div>
 
-          <div className="bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm hover:shadow-md hover:border-emerald-300 transition-all duration-300 flex flex-col items-center text-center">
+          <div className="relative overflow-hidden bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm hover:shadow-xl hover:shadow-teal-500/10 hover:-translate-y-1.5 hover:border-teal-500/50 transition-all duration-300 flex flex-col items-center text-center">
+            <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-500 to-teal-400" aria-hidden="true" />
             <div className="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
               <TrendingUp size={24} />
             </div>
@@ -169,7 +191,8 @@ export default function AboutPage() {
             <span className="text-xs text-slate-400 dark:text-slate-400 font-semibold uppercase tracking-wider mt-1">Creator Payout</span>
           </div>
 
-          <div className="bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm hover:shadow-md hover:border-emerald-300 transition-all duration-300 flex flex-col items-center text-center">
+          <div className="relative overflow-hidden bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm hover:shadow-xl hover:shadow-teal-500/10 hover:-translate-y-1.5 hover:border-teal-500/50 transition-all duration-300 flex flex-col items-center text-center">
+            <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-amber-400 to-orange-400" aria-hidden="true" />
             <div className="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-900/20 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-4">
               <ShieldCheck size={24} />
             </div>
@@ -177,12 +200,13 @@ export default function AboutPage() {
             <span className="text-xs text-slate-400 dark:text-slate-400 font-semibold uppercase tracking-wider mt-1">Escrow Protected</span>
           </div>
 
-          <div className="bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm hover:shadow-md hover:border-emerald-300 transition-all duration-300 flex flex-col items-center text-center">
+          <div className="relative overflow-hidden bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm hover:shadow-xl hover:shadow-teal-500/10 hover:-translate-y-1.5 hover:border-teal-500/50 transition-all duration-300 flex flex-col items-center text-center">
+            <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-500 to-violet-400" aria-hidden="true" />
             <div className="w-12 h-12 rounded-2xl bg-teal-50 dark:bg-teal-900/20 text-teal-600 dark:text-teal-400 flex items-center justify-center mb-4">
               <Headphones size={24} />
             </div>
             <p className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white">{formatNumber(24)}/7</p>
-            <span className="text-xs text-slate-400 dark:text-slate-400 font-semibold uppercase tracking-wider mt-1">Engineer Support</span>
+            <span className="text-xs text-slate-400 dark:text-slate-400 font-semibold uppercase tracking-wider mt-1">Support</span>
           </div>
         </div>
       </div>

@@ -83,7 +83,7 @@ export default function CategoryDropdown({ variant = 'dark', label = 'Categories
 
       {open && (
         <div className="absolute top-full left-0 pt-2 w-72 z-50">
-          <div className="bg-white/95 dark:bg-[#081E37]/95 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 shadow-xl rounded-2xl overflow-hidden animate-in fade-in slide-in-from-top-1 duration-150">
+          <div className="bg-white/90 dark:bg-slate-950/85 backdrop-blur-xl border border-slate-200/80 dark:border-slate-700/80 shadow-2xl shadow-slate-950/10 dark:shadow-black/30 rounded-2xl overflow-hidden animate-slide-in-down">
             <div className="p-2">
               <p className="text-[11px] font-bold text-gray-400 dark:text-gray-400 uppercase tracking-wider px-3 py-2">
                 Explore {label}
@@ -96,7 +96,7 @@ export default function CategoryDropdown({ variant = 'dark', label = 'Categories
                     clearTimer()
                     setOpen(false)
                   }}
-                  className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-gray-50 dark:hover:bg-white/10 transition-colors group"
+                  className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-teal-50/80 dark:hover:bg-teal-500/10 ring-1 ring-transparent hover:ring-teal-500/10 transition-all group"
                 >
                   <div className="p-2 rounded-lg bg-teal-50 dark:bg-teal-500/10 text-teal-600 dark:text-teal-400 mt-0.5 shrink-0 transition-transform group-hover:scale-105">
                     <cat.icon size={15} />

@@ -19,26 +19,47 @@ export class AuthService {
 
     const hashedPassword = await bcrypt.hash(data.password, 10);
 
-    const user = await prisma.user.create({
-      data: {
-        name: data.name.trim(),
-        email: cleanEmail,
-        password: hashedPassword,
-        role: data.role || 'BUYER',
-        headline: data.headline || (data.role === 'SELLER' ? 'Creator & Researcher' : 'Knowledge Enthusiast'),
-        bio: data.bio || '',
-        avatar: `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(data.name)}`,
-      },
-      select: {
-        id: true,
-        name: true,
-        email: true,
-        role: true,
-        headline: true,
-        avatar: true,
-        walletBalance: true,
-        createdAt: true,
-      },
+    const referralCode = data.referralCode?.trim().toUpperCase();
+    const user = await prisma.$transaction(async (tx) => {
+      const referrer = referralCode
+        ? await tx.user.findUnique({ where: { referralCode } })
+        : null;
+      if (referralCode && !referrer) {
+        throw new Error('Referral code is invalid or no longer active');
+      }
+
+      const createdUser = await tx.user.create({
+        data: {
+          name: data.name.trim(),
+          email: cleanEmail,
+          password: hashedPassword,
+          role: data.role || 'BUYER',
+          headline: data.headline || (data.role === 'SELLER' ? 'Creator & Researcher' : 'Knowledge Enthusiast'),
+          bio: data.bio || '',
+          avatar: `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(data.name)}`,
+        },
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          role: true,
+          headline: true,
+          avatar: true,
+          walletBalance: true,
+          createdAt: true,
+        },
+      });
+
+      if (referrer) {
+        await tx.referral.create({
+          data: {
+            referrerId: referrer.id,
+            referredUserId: createdUser.id,
+            code: referralCode!,
+          },
+        });
+      }
+      return createdUser;
     });
 
     const token = generateToken({
@@ -92,8 +113,9 @@ export class AuthService {
     return { user: sanitizedUser, token };
   }
 
-  static async sendOtp(email: string) {
+  static async sendOtp(email: string, rawReferralCode?: string) {
     const cleanEmail = email.trim().toLowerCase();
+    const referralCode = rawReferralCode?.trim().toUpperCase();
     const otp = Math.floor(100000 + Math.random() * 900000).toString();
     const otpExpiresAt = new Date(Date.now() + 10 * 60 * 1000); // 10 minutes
 
@@ -103,23 +125,40 @@ export class AuthService {
         throw new Error('This account has been suspended.');
       }
       await prisma.user.update({
-        where: { email },
+        where: { email: cleanEmail },
         data: { otp, otpExpiresAt },
       });
     } else {
       // Create user placeholder for OTP registration
       const dummyPassword = await bcrypt.hash(otp + '_auto', 10);
       const name = email.split('@')[0];
-      await prisma.user.create({
-        data: {
-          email,
-          name: name.charAt(0).toUpperCase() + name.slice(1),
-          password: dummyPassword,
-          role: 'BUYER',
-          avatar: `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(name)}`,
-          otp,
-          otpExpiresAt,
-        },
+      await prisma.$transaction(async (tx) => {
+        const referrer = referralCode
+          ? await tx.user.findUnique({ where: { referralCode } })
+          : null;
+        if (referralCode && !referrer) {
+          throw new Error('Referral code is invalid or no longer active');
+        }
+        const createdUser = await tx.user.create({
+          data: {
+            email: cleanEmail,
+            name: name.charAt(0).toUpperCase() + name.slice(1),
+            password: dummyPassword,
+            role: 'BUYER',
+            avatar: `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(name)}`,
+            otp,
+            otpExpiresAt,
+          },
+        });
+        if (referrer) {
+          await tx.referral.create({
+            data: {
+              referrerId: referrer.id,
+              referredUserId: createdUser.id,
+              code: referralCode!,
+            },
+          });
+        }
       });
     }
 
@@ -191,6 +230,7 @@ export class AuthService {
     name?: string;
     avatar?: string;
     role?: string;
+    referralCode?: string;
   }) {
     let email = data.email?.trim().toLowerCase();
     let name = data.name?.trim();
@@ -247,15 +287,34 @@ export class AuthService {
       }
     } else {
       const randomPassword = await bcrypt.hash(Math.random().toString(36), 10);
-      user = await prisma.user.create({
-        data: {
-          email,
-          name: name || 'Google User',
-          password: randomPassword,
-          role: data.role || 'BUYER',
-          avatar: avatar || `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(name || email)}`,
-          headline: data.role === 'SELLER' ? 'Google Registered Creator' : 'Active Digital Member',
-        },
+      const referralCode = data.referralCode?.trim().toUpperCase();
+      user = await prisma.$transaction(async (tx) => {
+        const referrer = referralCode
+          ? await tx.user.findUnique({ where: { referralCode } })
+          : null;
+        if (referralCode && !referrer) {
+          throw new Error('Referral code is invalid or no longer active');
+        }
+        const createdUser = await tx.user.create({
+          data: {
+            email,
+            name: name || 'Google User',
+            password: randomPassword,
+            role: data.role || 'BUYER',
+            avatar: avatar || `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(name || email)}`,
+            headline: data.role === 'SELLER' ? 'Google Registered Creator' : 'Active Digital Member',
+          },
+        });
+        if (referrer) {
+          await tx.referral.create({
+            data: {
+              referrerId: referrer.id,
+              referredUserId: createdUser.id,
+              code: referralCode!,
+            },
+          });
+        }
+        return createdUser;
       });
     }
 

@@ -1,98 +1,70 @@
 'use client';
 
-import React, { useState } from 'react';
-import { X, Gift, Copy, Check, Users, ShieldCheck, Share2 } from 'lucide-react';
+import Link from 'next/link';
+import { Gift, ShieldCheck, X } from 'lucide-react';
+import { useAuth } from '@/context/AuthContext';
 import { useCountry } from '@/context/CountryContext';
 
 export default function ReferEarnModal() {
   const { isReferModalOpen, setIsReferModalOpen } = useCountry();
-  const [copied, setCopied] = useState(false);
+  const { isLoggedIn } = useAuth();
 
   if (!isReferModalOpen) return null;
 
-  const referralCode = 'KSHUB500';
-  const referralLink = 'https://kshub.in?ref=KSHUB500';
-
-  const handleCopy = () => {
-    if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      navigator.clipboard.writeText(referralLink);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    }
-  };
-
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-150">
-      <div className="relative w-full max-w-md bg-white dark:bg-[#081E37] rounded-3xl shadow-2xl border border-gray-100 dark:border-white/10 overflow-hidden">
-        {/* Header */}
-        <div className="p-6 pb-5 border-b border-gray-100 flex items-center justify-between" style={{ background: '#0D9488' }}>
+    <div
+      className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm animate-in fade-in duration-150"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) setIsReferModalOpen(false);
+      }}
+    >
+      <section
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="refer-modal-title"
+        className="w-full max-w-md overflow-hidden rounded-3xl border border-teal-500/20 bg-white shadow-2xl dark:bg-slate-900"
+      >
+        <div className="flex items-start justify-between gap-4 bg-gradient-to-r from-teal-600 to-emerald-600 p-6 text-white">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-amber-400 text-black flex items-center justify-center shadow-md font-bold">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/15 text-amber-200">
               <Gift size={22} />
-            </div>
+            </span>
             <div>
-              <h3 className="text-base font-bold text-white">Refer &amp; Earn Program</h3>
-              <p className="text-[11px] text-amber-300 font-semibold">Earn Upto ₹500 Per Referral</p>
+              <h2 id="refer-modal-title" className="text-base font-extrabold">Refer &amp; Earn</h2>
+              <p className="mt-0.5 text-xs text-teal-50">A reward for sharing useful knowledge</p>
             </div>
           </div>
           <button
+            type="button"
             onClick={() => setIsReferModalOpen(false)}
-            className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+            aria-label="Close referral details"
+            className="flex h-8 w-8 items-center justify-center rounded-full text-white/80 transition hover:bg-white/15 hover:text-white"
           >
             <X size={18} />
           </button>
         </div>
 
-        {/* Content */}
-        <div className="p-6 space-y-4">
-          <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-500/20 text-center">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 block mb-1">
-              Your Referral Code:
-            </span>
-            <div className="text-2xl font-black font-mono tracking-widest text-[#0B2545] dark:text-white">
-              {referralCode}
-            </div>
-          </div>
-
-          <div className="space-y-2.5">
-            <div className="flex items-start gap-3 p-3 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-white/10">
-              <div className="w-6 h-6 rounded-full bg-[#0E9E83] text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
-                1
-              </div>
-              <p className="text-xs text-gray-600 dark:text-gray-300">
-                <strong className="text-gray-900 dark:text-white">Share your link</strong> with students, researchers, or developers.
-              </p>
-            </div>
-
-            <div className="flex items-start gap-3 p-3 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-white/10">
-              <div className="w-6 h-6 rounded-full bg-[#0E9E83] text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
-                2
-              </div>
-              <p className="text-xs text-gray-600 dark:text-gray-300">
-                They get an immediate <strong className="text-gray-900 dark:text-white">flat 20% discount</strong> on their first purchase or custom project.
-              </p>
-            </div>
-
-            <div className="flex items-start gap-3 p-3 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-white/10">
-              <div className="w-6 h-6 rounded-full bg-[#D9A62E] text-black flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
-                3
-              </div>
-              <p className="text-xs text-gray-600 dark:text-gray-300">
-                You receive <strong className="text-gray-900 dark:text-white">₹500 instant wallet credit</strong> deposited into your KS Hub balance!
+        <div className="space-y-4 p-6">
+          <div className="rounded-2xl border border-teal-500/15 bg-teal-500/5 p-4">
+            <div className="flex items-start gap-3">
+              <ShieldCheck size={18} className="mt-0.5 shrink-0 text-teal-600 dark:text-teal-400" />
+              <p className="text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+                Invite a new member to KS Hub. They receive ₹200 off their first eligible purchase, and you earn ₹500 in wallet credits after their first paid order is delivered and confirmed.
               </p>
             </div>
           </div>
-
-          <button
-            onClick={handleCopy}
-            className="w-full py-3 rounded-full font-bold text-white text-xs shadow-md flex items-center justify-center gap-2 transition-transform hover:-translate-y-0.5"
-            style={{ background: copied ? '#0E9E83' : '#0B2545' }}
+          <p className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+            Rewards are recorded in your referral wallet and expire after 365 days. Credits are applied oldest-first at checkout.
+          </p>
+          <Link
+            href="/referral"
+            onClick={() => setIsReferModalOpen(false)}
+            className="flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 px-4 py-3 text-xs font-extrabold text-slate-950 shadow-sm transition hover:-translate-y-0.5"
           >
-            {copied ? <Check size={16} /> : <Copy size={16} />}
-            <span>{copied ? 'Referral Link Copied to Clipboard!' : 'Copy Referral Link'}</span>
-          </button>
+            {isLoggedIn ? 'Open my referral wallet' : 'Explore Refer & Earn'}
+          </Link>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

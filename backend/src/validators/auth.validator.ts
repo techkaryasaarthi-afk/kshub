@@ -7,6 +7,7 @@ export const registerSchema = z.object({
   role: z.enum(['BUYER', 'SELLER', 'BOTH', 'ADMIN']).default('BUYER'),
   headline: z.string().optional(),
   bio: z.string().optional(),
+  referralCode: z.string().trim().min(1).max(32).optional(),
 });
 
 export const loginSchema = z.object({

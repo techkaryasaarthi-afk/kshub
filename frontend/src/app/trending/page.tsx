@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Star, Download, Sparkles, ArrowRight, Flame } from 'lucide-react';
 import ProjectCard from '@/components/project/ProjectCard';
+import HeroOrbitalGrid from '@/components/ui/HeroOrbitalGrid';
 
 const fallbackTrending = [
   {
@@ -81,7 +82,9 @@ export default function TrendingPage() {
   }, []);
 
   return (
-    <div className="max-w-[1640px] mx-auto px-4 sm:px-6 py-12">
+    <main className="relative isolate overflow-hidden">
+    <HeroOrbitalGrid />
+    <div className="relative z-10 max-w-[1640px] mx-auto px-4 sm:px-6 py-12">
       <div className="mb-10 text-center max-w-2xl mx-auto">
         <span
           className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3 inline-flex items-center gap-1.5 bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-400"
@@ -110,5 +113,6 @@ export default function TrendingPage() {
         </div>
       )}
     </div>
+    </main>
   );
 }

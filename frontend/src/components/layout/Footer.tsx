@@ -14,19 +14,32 @@ import {
   FileCheck2,
   Copy,
   Check,
+  Activity,
 } from 'lucide-react';
 import { useCountry } from '@/context/CountryContext';
 import { useLanguage } from '@/context/LanguageContext';
 import NewsletterForm from './NewsletterForm';
+import { fetchApi } from '@/lib/api';
 
 const linkClass =
   'text-sm text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-white hover:translate-x-1 transition-all duration-150 inline-flex items-center justify-between w-full py-0.5 group';
 const pillBase = 'text-[10px] font-semibold tracking-wide px-2 py-0.5 rounded-full whitespace-nowrap';
 
 export default function Footer() {
-  const { selectedCountry, setIsCountryModalOpen, setIsReferModalOpen } = useCountry();
+  const { selectedCountry, setIsCountryModalOpen } = useCountry();
   const { t } = useLanguage();
   const [copied, setCopied] = React.useState(false);
+  const [apiHealth, setApiHealth] = React.useState<'checking' | 'operational' | 'unavailable'>('checking');
+
+  React.useEffect(() => {
+    let active = true;
+    fetchApi('/health').then((response) => {
+      if (active) setApiHealth(response.success ? 'operational' : 'unavailable');
+    }).catch(() => {
+      if (active) setApiHealth('unavailable');
+    });
+    return () => { active = false; };
+  }, []);
 
   const trackFooterNav = () => {
     if (typeof window !== 'undefined') {
@@ -46,15 +59,17 @@ export default function Footer() {
 
   return (
     <footer className="w-full bg-white dark:bg-slate-950/60 text-slate-700 dark:text-slate-300 border-t border-slate-200 dark:border-slate-800 overflow-hidden">
-      <div className="max-w-[1640px] mx-auto px-4 sm:px-8 lg:px-12 pt-10 sm:pt-12 pb-8">
+      <div className="w-full max-w-[1640px] mx-auto px-4 sm:px-8 lg:px-12 pt-10 sm:pt-12 pb-8">
 
         {/* ============================================================ */}
         {/* 0. Newsletter Banner Card                                    */}
         {/* ============================================================ */}
-        <div className="relative overflow-hidden mb-10 bg-gradient-to-r from-teal-50/90 via-emerald-50/60 to-teal-50/90 dark:from-slate-800/80 dark:via-slate-900/90 dark:to-teal-950/40 border border-teal-200/70 dark:border-slate-700/60 rounded-2xl p-8 shadow-xl">
+        <div className="newsletter-shimmer relative overflow-hidden mb-10 bg-gradient-to-r from-teal-50/90 via-emerald-50/60 to-teal-50/90 dark:from-slate-800/80 dark:via-slate-900/90 dark:to-teal-950/40 border border-teal-200/70 dark:border-slate-700/60 rounded-2xl p-8 shadow-xl">
           {/* Ambient glows */}
           <div className="pointer-events-none absolute -top-16 -left-10 w-64 h-64 rounded-full bg-teal-500/20 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-20 -right-10 w-72 h-72 rounded-full bg-amber-500/10 blur-3xl" />
+          <span className="pointer-events-none absolute left-[18%] top-8 h-1.5 w-1.5 rounded-full bg-teal-400/70 animate-float-gentle" />
+          <span className="pointer-events-none absolute right-[22%] bottom-7 h-2 w-2 rounded-full bg-amber-400/70 animate-float-gentle" />
 
           <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-6">
             <div className="space-y-1.5 text-center lg:text-left max-w-xl">
@@ -76,6 +91,21 @@ export default function Footer() {
                 No spam. Unsubscribe anytime • Join 10,000+ researchers &amp; devs
               </p>
             </div>
+          </div>
+        </div>
+
+        <div className="mb-8 flex flex-col gap-4 rounded-2xl border border-slate-200/80 bg-slate-50/80 px-5 py-4 dark:border-slate-800 dark:bg-slate-900/60 sm:flex-row sm:items-center sm:justify-between">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200" aria-live="polite">
+            <Activity size={15} className={apiHealth === 'operational' ? 'text-emerald-500' : apiHealth === 'checking' ? 'text-amber-500' : 'text-rose-500'} />
+            <span>
+              {apiHealth === 'operational' ? 'All Systems Operational' : apiHealth === 'checking' ? 'Checking system status…' : 'System status unavailable'}
+            </span>
+            <span className={`h-2 w-2 rounded-full ${apiHealth === 'operational' ? 'bg-emerald-500 animate-pulse' : apiHealth === 'checking' ? 'bg-amber-500 animate-pulse' : 'bg-rose-500'}`} />
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {['195+ Countries', 'Escrow Protected', '90% Creator Payout'].map((trust) => (
+              <span key={trust} className="rounded-full border border-teal-500/15 bg-white px-3 py-1.5 text-[10px] font-bold text-teal-800 dark:border-teal-500/20 dark:bg-slate-800 dark:text-teal-200">{trust}</span>
+            ))}
           </div>
         </div>
 
@@ -243,14 +273,10 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => setIsReferModalOpen(true)}
-                  className={`${linkClass} cursor-pointer text-left`}
-                >
+                <Link href="/referral" onClick={trackFooterNav} className={linkClass}>
                   <span>Refer &amp; Earn Program</span>
-                  <span className={`${pillBase} text-cyan-700 bg-cyan-100/70 dark:bg-cyan-500/15 dark:text-cyan-300`}>Up to ₹500</span>
-                </button>
+                  <span className={`${pillBase} text-cyan-700 bg-cyan-100/70 dark:bg-cyan-500/15 dark:text-cyan-300`}>₹500 Credits</span>
+                </Link>
               </li>
               <li>
                 <Link href="/how-it-works" onClick={trackFooterNav} className={linkClass}>
