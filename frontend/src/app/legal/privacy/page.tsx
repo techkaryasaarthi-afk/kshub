@@ -17,11 +17,14 @@ import {
   FileText,
   CheckCircle2,
 } from 'lucide-react';
+import HeroOrbitalGrid from '@/components/ui/HeroOrbitalGrid';
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto space-y-10">
+    <div className="relative isolate min-h-screen overflow-hidden px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <HeroOrbitalGrid className="opacity-40" />
+      <div className="relative z-10">
+        <div className="mx-auto max-w-4xl space-y-10">
         
         {/* ============================================================ */}
         {/* Centered Designer Header with KS Hub Logo                    */}
@@ -230,6 +233,7 @@ export default function PrivacyPage() {
 
         </div>
 
+        </div>
       </div>
     </div>
   );

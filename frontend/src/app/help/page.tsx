@@ -13,6 +13,7 @@ import {
   LifeBuoy,
   MessageCircle,
 } from 'lucide-react';
+import HeroOrbitalGrid from '@/components/ui/HeroOrbitalGrid';
 
 export default function HelpPage() {
   const faqs = [
@@ -39,8 +40,9 @@ export default function HelpPage() {
   ];
 
   return (
-    <div className="min-h-screen py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-[1640px] mx-auto">
+    <div className="relative isolate min-h-screen overflow-hidden px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <HeroOrbitalGrid className="opacity-40" />
+      <div className="relative z-10 mx-auto max-w-[1640px]">
         
         {/* Back Link */}
         <div className="mb-6">

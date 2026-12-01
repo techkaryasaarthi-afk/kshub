@@ -232,12 +232,9 @@ export default function HomePage() {
                     </div>
 
                     {/* Sample Preview Watermark */}
-                    <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white text-[10px] font-bold">
+                    <div className="absolute bottom-3 left-3 flex items-center text-white text-[10px] font-bold">
                       <span className="bg-[#0E9E83]/90 px-2 py-0.5 rounded backdrop-blur-sm">
                         PYTHON • PYTORCH • IEEE PDF
-                      </span>
-                      <span className="bg-white/95 dark:bg-slate-800/90 text-slate-800 px-2 py-0.5 rounded border border-slate-200/80 dark:border-slate-700 backdrop-blur-sm shadow-xs">
-                        SAMPLE PREVIEW
                       </span>
                     </div>
                   </div>

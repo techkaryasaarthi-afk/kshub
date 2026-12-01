@@ -1,9 +1,12 @@
 import Link from 'next/link';
 import { DollarSign, Shield, Zap, CheckCircle2, TrendingUp, Users, ArrowRight } from 'lucide-react';
+import HeroOrbitalGrid from '@/components/ui/HeroOrbitalGrid';
 
 export default function BecomeASellerPage() {
   return (
-    <div className="container-page section-space">
+    <div className="relative isolate overflow-hidden">
+      <HeroOrbitalGrid className="opacity-40" />
+      <div className="relative z-10 container-page section-space">
       {/* Hero Section */}
       <div className="text-center max-w-3xl mx-auto mb-16">
         <span
@@ -89,6 +92,7 @@ export default function BecomeASellerPage() {
             </p>
           </div>
         </div>
+      </div>
       </div>
     </div>
   );

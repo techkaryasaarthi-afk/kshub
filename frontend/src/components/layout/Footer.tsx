@@ -10,7 +10,6 @@ import {
   ShieldCheck,
   Zap,
   Lock,
-  ArrowRight,
   FileCheck2,
   Copy,
   Check,
@@ -20,9 +19,10 @@ import { useCountry } from '@/context/CountryContext';
 import { useLanguage } from '@/context/LanguageContext';
 import NewsletterForm from './NewsletterForm';
 import { fetchApi } from '@/lib/api';
+import HeroOrbitalGrid from '@/components/ui/HeroOrbitalGrid';
 
 const linkClass =
-  'text-sm text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-white hover:translate-x-1 transition-all duration-150 inline-flex items-center justify-between w-full py-0.5 group';
+  "relative inline-flex w-full items-center justify-between gap-2 py-0.5 pr-5 text-sm text-slate-600 transition-all duration-200 hover:translate-x-1 hover:text-teal-600 hover:drop-shadow-[0_0_8px_rgba(20,184,166,0.25)] dark:text-slate-400 dark:hover:text-teal-300 before:absolute before:-bottom-0.5 before:left-0 before:h-px before:w-0 before:bg-gradient-to-r before:from-teal-400 before:via-emerald-400 before:to-amber-400 before:transition-all before:duration-300 hover:before:w-full after:absolute after:right-0 after:translate-x-[-4px] after:opacity-0 after:content-['→'] after:transition-all after:duration-200 hover:after:translate-x-0 hover:after:opacity-100";
 const pillBase = 'text-[10px] font-semibold tracking-wide px-2 py-0.5 rounded-full whitespace-nowrap';
 
 export default function Footer() {
@@ -58,8 +58,9 @@ export default function Footer() {
   };
 
   return (
-    <footer className="w-full bg-white dark:bg-slate-950/60 text-slate-700 dark:text-slate-300 border-t border-slate-200 dark:border-slate-800 overflow-hidden">
-      <div className="w-full max-w-[1640px] mx-auto px-4 sm:px-8 lg:px-12 pt-10 sm:pt-12 pb-8">
+    <footer className="relative isolate w-full overflow-hidden border-t border-slate-200 bg-white/95 text-slate-700 dark:border-slate-800 dark:bg-slate-950/90 dark:text-slate-300">
+      <HeroOrbitalGrid className="opacity-30" />
+      <div className="relative z-10 mx-auto w-full max-w-[1640px] px-4 pt-10 pb-8 sm:px-8 sm:pt-12 lg:px-12">
 
         {/* ============================================================ */}
         {/* 0. Newsletter Banner Card                                    */}
@@ -94,13 +95,14 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mb-8 flex flex-col gap-4 rounded-2xl border border-slate-200/80 bg-slate-50/80 px-5 py-4 dark:border-slate-800 dark:bg-slate-900/60 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mb-8 flex flex-col gap-4 rounded-2xl border border-slate-200/80 bg-white/75 px-5 py-4 shadow-sm backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/60 sm:flex-row sm:items-center sm:justify-between">
           <div className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200" aria-live="polite">
-            <Activity size={15} className={apiHealth === 'operational' ? 'text-emerald-500' : apiHealth === 'checking' ? 'text-amber-500' : 'text-rose-500'} />
-            <span>
-              {apiHealth === 'operational' ? 'All Systems Operational' : apiHealth === 'checking' ? 'Checking system status…' : 'System status unavailable'}
+            <span className={`h-2.5 w-2.5 rounded-full ${apiHealth === 'operational' ? 'bg-emerald-500 animate-pulse shadow-[0_0_10px_rgba(16,185,129,0.75)]' : apiHealth === 'checking' ? 'bg-amber-500 animate-pulse' : 'bg-slate-400'}`} />
+            <span className={apiHealth === 'operational' ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-600 dark:text-slate-300'}>
+              {apiHealth === 'operational' ? 'All Systems Operational' : apiHealth === 'checking' ? 'Checking system status…' : 'Service status check unavailable'}
             </span>
-            <span className={`h-2 w-2 rounded-full ${apiHealth === 'operational' ? 'bg-emerald-500 animate-pulse' : apiHealth === 'checking' ? 'bg-amber-500 animate-pulse' : 'bg-rose-500'}`} />
+            <Activity size={15} className={apiHealth === 'operational' ? 'text-emerald-500' : apiHealth === 'checking' ? 'text-amber-500' : 'text-slate-400'} />
+            {apiHealth === 'operational' && <span className="hidden text-[11px] font-medium text-slate-500 dark:text-slate-400 sm:inline">Live API health check passed</span>}
           </div>
           <div className="flex flex-wrap gap-2">
             {['195+ Countries', 'Escrow Protected', '90% Creator Payout'].map((trust) => (
@@ -211,7 +213,6 @@ export default function Footer() {
               <li>
                 <Link href="/explore" onClick={trackFooterNav} className={linkClass}>
                   <span className="font-semibold text-slate-800 dark:text-slate-200">Explore All Resources</span>
-                  <ArrowRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity text-teal-600 dark:text-teal-400" />
                 </Link>
               </li>
               <li>
@@ -335,23 +336,22 @@ export default function Footer() {
         {/* ============================================================ */}
         {/* 2. Trust & Security Strip                                   */}
         {/* ============================================================ */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 py-5 px-6 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-700/60">
-          <div className="flex items-center gap-2.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
-            <span className="w-8 h-8 rounded-lg bg-teal-100/70 dark:bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-700 dark:text-teal-400 shrink-0"><Lock size={14} /></span>
-            <span className="leading-tight">100% Escrow Protected Payments</span>
-          </div>
-          <div className="flex items-center gap-2.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
-            <span className="w-8 h-8 rounded-lg bg-teal-100/70 dark:bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-700 dark:text-teal-400 shrink-0"><Zap size={14} /></span>
-            <span className="leading-tight">Instant Deliverable Downloads</span>
-          </div>
-          <div className="flex items-center gap-2.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
-            <span className="w-8 h-8 rounded-lg bg-teal-100/70 dark:bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-700 dark:text-teal-400 shrink-0"><FileCheck2 size={14} /></span>
-            <span className="leading-tight">Plagiarism &amp; Integrity Scanned</span>
-          </div>
-          <div className="flex items-center gap-2.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
-            <span className="w-8 h-8 rounded-lg bg-teal-100/70 dark:bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-700 dark:text-teal-400 shrink-0"><ShieldCheck size={14} /></span>
-            <span className="leading-tight">KYC Verified Subject Creators</span>
-          </div>
+        <div className="grid grid-cols-1 gap-3 py-5 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { label: '100% Escrow Protected Payments', icon: Lock },
+            { label: 'Instant Deliverable Downloads', icon: Zap },
+            { label: 'Plagiarism & Integrity Scanned', icon: FileCheck2 },
+            { label: 'KYC Verified Subject Creators', icon: ShieldCheck },
+          ].map(({ label, icon: Icon }) => (
+            <div key={label} className="group rounded-2xl bg-gradient-to-r from-teal-500/25 via-emerald-400/20 to-amber-400/25 p-px transition-all duration-300 hover:-translate-y-1 hover:from-teal-400 hover:via-emerald-400 hover:to-amber-400 hover:shadow-lg hover:shadow-teal-500/10">
+              <div className="flex h-full items-center gap-3 rounded-[15px] bg-white/90 p-4 text-xs font-semibold text-slate-600 backdrop-blur-xl dark:bg-slate-900/90 dark:text-slate-300">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-teal-500/20 bg-teal-100/70 text-teal-700 shadow-sm shadow-teal-500/10 transition-all duration-300 group-hover:shadow-teal-500/25 dark:bg-teal-500/10 dark:text-teal-400">
+                  <Icon size={15} />
+                </span>
+                <span className="leading-tight">{label}</span>
+              </div>
+            </div>
+          ))}
         </div>
 
         {/* ============================================================ */}
