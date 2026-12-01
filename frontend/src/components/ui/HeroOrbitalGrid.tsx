@@ -1,6 +1,6 @@
 'use client';
 
-// KS Hub Orbital Grid & Animated Backdrop - Synced for Production Deployment
+// KS Hub Production Sync: Unified Orbital Grid, Footer & Legal Pages Backdrop
 
 interface HeroOrbitalGridProps {
   className?: string;
