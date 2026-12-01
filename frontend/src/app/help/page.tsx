@@ -13,6 +13,7 @@ import {
   LifeBuoy,
   MessageCircle,
 } from 'lucide-react';
+import HeroOrbitalGrid from '@/components/ui/HeroOrbitalGrid';
 
 export default function HelpPage() {
   const faqs = [
@@ -39,8 +40,9 @@ export default function HelpPage() {
   ];
 
   return (
-    <div className="min-h-screen py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto">
+    <div className="relative isolate min-h-screen overflow-hidden px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <HeroOrbitalGrid className="opacity-40" />
+      <div className="relative z-10 mx-auto max-w-[1640px]">
         
         {/* Back Link */}
         <div className="mb-6">
@@ -109,10 +111,10 @@ export default function HelpPage() {
         </div>
 
         {/* Support CTA Banner */}
-        <div id="contact" className="bg-gradient-to-r from-[#0B2545] to-[#081E37] dark:from-[#061528] dark:to-[#0B2545] rounded-3xl p-8 sm:p-10 text-white shadow-xl border border-white/10 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div id="contact" className="bg-[#F1F5F9] rounded-3xl p-8 sm:p-10 text-[#0F172A] shadow-sm border border-[#E2E8F0] flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-1.5 text-center md:text-left">
-            <h3 className="text-xl font-black">Still need personalized assistance?</h3>
-            <p className="text-xs sm:text-sm text-white/70 max-w-md">
+            <h3 className="text-xl font-black text-[#0F172A]">Still need personalized assistance?</h3>
+            <p className="text-xs sm:text-sm text-[#475569] max-w-md">
               Our support engineers and research specialists are available Monday to Saturday to resolve any questions.
             </p>
           </div>
@@ -124,16 +126,6 @@ export default function HelpPage() {
             >
               <Mail size={14} />
               support@karyasaarthi.com
-            </a>
-
-            <a
-              href="https://wa.me/918595025753"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-6 py-3 rounded-full text-xs font-bold text-white bg-[#25D366] hover:bg-[#25D366]/90 flex items-center gap-2 shadow-md transition-all hover:scale-105"
-            >
-              <MessageCircle size={14} />
-              WhatsApp Us
             </a>
           </div>
         </div>

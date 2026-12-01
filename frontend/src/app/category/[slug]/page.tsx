@@ -14,10 +14,16 @@ import {
   SlidersHorizontal,
   ArrowUpDown,
   Tag,
+  Globe,
+  Lock,
+  ShieldCheck,
 } from 'lucide-react';
 import ProjectCard from '@/components/project/ProjectCard';
 import { useCountry } from '@/context/CountryContext';
 import { useLanguage } from '@/context/LanguageContext';
+import AnimatedHeroBackdrop from '@/components/ui/AnimatedHeroBackdrop';
+import HeroGraphicBackground from '@/components/ui/HeroGraphicBackground';
+import HeroOrbitalGrid from '@/components/ui/HeroOrbitalGrid';
 
 const categoryTitles: Record<string, string> = {
   academic: 'Academic Projects & Coursework',
@@ -230,8 +236,17 @@ function CategoryDetailContent() {
     return list;
   }, [projects, priceFilter, fileTypeFilter, sortBy]);
 
+  const variantMap: Record<string, 'academic' | 'tech' | 'business' | 'design' | 'research' | 'default'> = {
+    academic: 'academic',
+    'tech-coding': 'tech',
+    business: 'business',
+    design: 'design',
+    research: 'research',
+  };
+  const variant = variantMap[slug] || 'default';
+
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+    <div className="w-full max-w-[1640px] mx-auto px-4 sm:px-8 lg:px-12 py-10">
       <Link
         href="/categories"
         className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-[#0E9E83] mb-6 transition-colors"
@@ -239,19 +254,37 @@ function CategoryDetailContent() {
         <ArrowLeft size={14} /> Back to all categories
       </Link>
 
-      {/* Hero Category Banner */}
-      <div className="bg-gradient-to-r from-[#0B2545] to-[#123969] rounded-3xl p-8 sm:p-12 text-white mb-8 shadow-lg">
-        <span
-          className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-4 inline-block"
-          style={{ background: 'rgba(14,158,131,0.25)', color: '#12b898' }}
-        >
-          Verified Marketplace Category
-        </span>
-        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight mb-3">{title}</h1>
-        <p className="text-white/70 max-w-2xl text-sm sm:text-base leading-relaxed">
-          {category?.description ||
-            'Explore high-impact digital resources, peer-reviewed documents, and development files verified for quality, plagiarism clearance, and instant download.'}
-        </p>
+      {/* Hero Category Banner with Animated Backdrop */}
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-teal-50 via-slate-50 to-emerald-50 dark:from-slate-900 dark:via-slate-900 dark:to-slate-900 border border-[#E2E8F0] dark:border-slate-800 p-8 sm:p-12 text-[#0F172A] dark:text-slate-100 mb-8 shadow-sm">
+        <AnimatedHeroBackdrop variant={variant} className="absolute inset-0 -z-10" />
+        <HeroGraphicBackground className="absolute inset-0 -z-10" />
+        <HeroOrbitalGrid />
+        <div className="relative z-10">
+          <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-4 inline-block bg-teal-500/12 text-teal-700 dark:text-teal-300 border border-teal-500/25 shadow-sm animate-in fade-in zoom-in-95 duration-300">
+            Verified Marketplace Category
+          </span>
+          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight mb-3">{title}</h1>
+          <p className="text-[#475569] max-w-2xl text-sm sm:text-base leading-relaxed">
+            {category?.description ||
+              'Explore high-impact digital resources, peer-reviewed documents, and development files verified for quality, plagiarism clearance, and instant download.'}
+          </p>
+
+          {/* Floating Glass Stat Pills */}
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <span className="animate-float-gentle inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-slate-200/70 dark:border-slate-700/70 shadow-sm text-slate-700 dark:text-slate-200">
+              <ShieldCheck size={12} className="text-emerald-600 dark:text-emerald-400" />
+              Verified Assets
+            </span>
+            <span className="animate-float-gentle inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-slate-200/70 dark:border-slate-700/70 shadow-sm text-slate-700 dark:text-slate-200">
+              <Globe size={12} className="text-teal-600 dark:text-teal-400" />
+              Global Access
+            </span>
+            <span className="animate-float-gentle inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-slate-200/70 dark:border-slate-700/70 shadow-sm text-slate-700 dark:text-slate-200">
+              <Lock size={12} className="text-amber-600 dark:text-amber-400" />
+              Secure Download
+            </span>
+          </div>
+        </div>
       </div>
 
       {/* ============================================================ */}

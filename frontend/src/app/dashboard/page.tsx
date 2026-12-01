@@ -314,12 +314,12 @@ function DashboardContent() {
       <div className="max-w-md mx-auto px-4 py-20 text-center">
         <div
           className="w-16 h-16 rounded-3xl flex items-center justify-center mx-auto mb-4 text-white shadow-lg"
-          style={{ background: '#0B2545' }}
+          style={{ background: '#0D9488' }}
         >
           <User size={30} />
         </div>
-        <h2 className="text-2xl font-extrabold text-[#0B2545] mb-2">Access Your KS Hub Dashboard</h2>
-        <p className="text-xs text-gray-500 mb-6 leading-relaxed">
+        <h2 className="text-2xl font-extrabold text-[#0B2545] dark:text-white mb-2">Access Your KS Hub Dashboard</h2>
+        <p className="text-xs text-gray-500 dark:text-gray-400 mb-6 leading-relaxed">
           Log in to view purchased source files, check creator earnings, or manage your wallet.
         </p>
         <Link
@@ -334,13 +334,13 @@ function DashboardContent() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+    <div className="max-w-[1640px] mx-auto px-4 sm:px-8 py-12">
       {/* Profile Header Bar */}
-      <div className="bg-white dark:bg-[#081E37] rounded-3xl border border-gray-100 dark:border-white/10 p-6 sm:p-8 shadow-sm mb-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div className="bg-white dark:bg-[#081E37] rounded-3xl border border-gray-100 dark:border-white/10 p-6 sm:p-8 shadow-sm dark:shadow-xl mb-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div className="flex items-center gap-4">
           <div
-            className="w-16 h-16 rounded-2xl flex items-center justify-center font-extrabold text-white text-xl shadow"
-            style={{ background: '#0B2545' }}
+            className="w-16 h-16 rounded-2xl flex items-center justify-center font-extrabold text-white text-xl shadow dark:shadow-xl"
+            style={{ background: '#0D9488' }}
           >
             {user.name.slice(0, 2).toUpperCase()}
           </div>
@@ -360,13 +360,13 @@ function DashboardContent() {
                 {user.role}
               </span>
               {user.kycStatus === 'VERIFIED' && (
-                <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-teal-50 text-[#0E9E83] flex items-center gap-1">
+                <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-teal-50 text-[#0E9E83] dark:bg-teal-900/30 dark:text-teal-400 flex items-center gap-1">
                   <BadgeCheck size={12} /> KYC Verified
                 </span>
               )}
             </div>
-            <p className="text-xs text-gray-400 mt-0.5">{user.email}</p>
-            <p className="text-xs text-gray-600 mt-1 font-medium">
+            <p className="text-xs text-gray-400 dark:text-gray-400 mt-0.5">{user.email}</p>
+            <p className="text-xs text-gray-600 dark:text-gray-300 mt-1 font-medium">
               {user.headline || 'Karya Saarthi Knowledge Platform Contributor'}
             </p>
           </div>
@@ -385,7 +385,7 @@ function DashboardContent() {
             <Link
               href="/admin"
               className="px-4 py-2.5 rounded-full text-xs font-bold text-white flex items-center gap-1.5 shadow"
-              style={{ background: '#0B2545' }}
+              style={{ background: '#0D9488' }}
             >
               <ShieldCheck size={14} />
               Admin Portal
@@ -393,7 +393,7 @@ function DashboardContent() {
           )}
           <button
             onClick={logout}
-            className="px-4 py-2.5 rounded-full text-xs font-semibold text-gray-500 hover:text-red-500 hover:bg-red-50 transition-colors flex items-center gap-1.5 border border-gray-200"
+            className="px-4 py-2.5 rounded-full text-xs font-semibold text-gray-500 dark:text-gray-400 hover:text-red-500 hover:bg-red-50 transition-colors flex items-center gap-1.5 border border-gray-200 dark:border-gray-700 dark:hover:bg-red-900/20"
           >
             <LogOut size={14} />
             Log Out
@@ -402,7 +402,7 @@ function DashboardContent() {
       </div>
 
       {notification && (
-        <div className="mb-6 p-4 rounded-2xl bg-teal-50 border border-teal-200 text-xs font-bold text-teal-800 flex items-center gap-2 animate-in fade-in">
+        <div className="mb-6 p-4 rounded-2xl bg-teal-50 dark:bg-teal-900/30 border border-teal-200 dark:border-teal-500/30 text-xs font-bold text-teal-800 dark:text-teal-400 flex items-center gap-2 animate-in fade-in">
           <CheckCircle2 size={16} className="text-[#0E9E83]" />
           <span>{notification}</span>
         </div>
@@ -410,9 +410,9 @@ function DashboardContent() {
 
       {/* Stats Cards (Creator & Buyer Hybrid) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-        <div className="bg-white dark:bg-[#081E37] rounded-2xl border border-gray-100 dark:border-white/10 p-6 shadow-sm">
+        <div className="bg-white dark:bg-[#081E37] rounded-2xl border border-gray-100 dark:border-white/10 p-6 shadow-sm dark:shadow-xl">
           <div className="flex justify-between items-center mb-2">
-            <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Wallet Balance</span>
+            <span className="text-xs font-semibold text-gray-400 dark:text-gray-400 uppercase tracking-wider">Wallet Balance</span>
             <Wallet size={18} className="text-[#0E9E83]" />
           </div>
           <p className="text-3xl font-extrabold text-[#0B2545] dark:text-white">
@@ -437,50 +437,50 @@ function DashboardContent() {
           </div>
         </div>
 
-        <div className="bg-white dark:bg-[#081E37] rounded-2xl border border-gray-100 dark:border-white/10 p-6 shadow-sm">
+        <div className="bg-white dark:bg-[#081E37] rounded-2xl border border-gray-100 dark:border-white/10 p-6 shadow-sm dark:shadow-xl">
           <div className="flex justify-between items-center mb-2">
-            <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Total Sales</span>
+            <span className="text-xs font-semibold text-gray-400 dark:text-gray-400 uppercase tracking-wider">Total Sales</span>
             <DollarSign size={18} className="text-[#D9A62E]" />
           </div>
           <p className="text-3xl font-extrabold text-[#0B2545] dark:text-white">
             {sellerStats?.totalSales || 0}
           </p>
-          <span className="text-[11px] text-gray-400 font-medium mt-1 inline-block">
+          <span className="text-[11px] text-gray-400 dark:text-gray-400 font-medium mt-1 inline-block">
             Gross Earnings: ₹{(sellerStats?.totalEarnings || 0).toLocaleString('en-IN')}
           </span>
         </div>
 
-        <div className="bg-white dark:bg-[#081E37] rounded-2xl border border-gray-100 dark:border-white/10 p-6 shadow-sm">
+        <div className="bg-white dark:bg-[#081E37] rounded-2xl border border-gray-100 dark:border-white/10 p-6 shadow-sm dark:shadow-xl">
           <div className="flex justify-between items-center mb-2">
-            <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">My Listings</span>
+            <span className="text-xs font-semibold text-gray-400 dark:text-gray-400 uppercase tracking-wider">My Listings</span>
             <FileText size={18} className="text-[#0B2545] dark:text-cyan-400" />
           </div>
           <p className="text-3xl font-extrabold text-[#0B2545] dark:text-white">{myListings.length}</p>
-          <span className="text-[11px] text-gray-400 font-medium mt-1 inline-block">
+          <span className="text-[11px] text-gray-400 dark:text-gray-400 font-medium mt-1 inline-block">
             {sellerStats?.pendingReviewCount || 0} In Review • {sellerStats?.activeCount || 0} Published
           </span>
         </div>
 
-        <div className="bg-white dark:bg-[#081E37] rounded-2xl border border-gray-100 dark:border-white/10 p-6 shadow-sm">
+        <div className="bg-white dark:bg-[#081E37] rounded-2xl border border-gray-100 dark:border-white/10 p-6 shadow-sm dark:shadow-xl">
           <div className="flex justify-between items-center mb-2">
-            <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Purchased Works</span>
+            <span className="text-xs font-semibold text-gray-400 dark:text-gray-400 uppercase tracking-wider">Purchased Works</span>
             <ShoppingBag size={18} className="text-[#0E9E83]" />
           </div>
           <p className="text-3xl font-extrabold text-[#0B2545] dark:text-white">{purchases.length}</p>
-          <span className="text-[11px] text-gray-400 font-medium mt-1 inline-block">
+          <span className="text-[11px] text-gray-400 dark:text-gray-400 font-medium mt-1 inline-block">
             Lifetime Access &amp; Licenses
           </span>
         </div>
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex border-b border-gray-200 mb-8 overflow-x-auto gap-4">
+      <div className="flex border-b border-gray-200 dark:border-gray-700 mb-8 overflow-x-auto gap-4">
         <button
           onClick={() => setActiveTab('purchases')}
           className={`pb-3 text-xs font-bold transition-colors border-b-2 whitespace-nowrap flex items-center gap-1.5 ${
             activeTab === 'purchases'
               ? 'border-[#0E9E83] text-[#0E9E83]'
-              : 'border-transparent text-gray-400 hover:text-gray-600'
+              : 'border-transparent text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300'
           }`}
         >
           <ShoppingBag size={15} />
@@ -492,7 +492,7 @@ function DashboardContent() {
           className={`pb-3 text-xs font-bold transition-colors border-b-2 whitespace-nowrap flex items-center gap-1.5 ${
             activeTab === 'listings'
               ? 'border-[#0E9E83] text-[#0E9E83]'
-              : 'border-transparent text-gray-400 hover:text-gray-600'
+              : 'border-transparent text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300'
           }`}
         >
           <FileText size={15} />
@@ -504,7 +504,7 @@ function DashboardContent() {
           className={`pb-3 text-xs font-bold transition-colors border-b-2 whitespace-nowrap flex items-center gap-1.5 ${
             activeTab === 'wallet'
               ? 'border-[#0E9E83] text-[#0E9E83]'
-              : 'border-transparent text-gray-400 hover:text-gray-600'
+              : 'border-transparent text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300'
           }`}
         >
           <Receipt size={15} />
@@ -516,7 +516,7 @@ function DashboardContent() {
           className={`pb-3 text-xs font-bold transition-colors border-b-2 whitespace-nowrap flex items-center gap-1.5 ${
             activeTab === 'kyc'
               ? 'border-[#0E9E83] text-[#0E9E83]'
-              : 'border-transparent text-gray-400 hover:text-gray-600'
+              : 'border-transparent text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300'
           }`}
         >
           <CreditCard size={15} />
@@ -528,10 +528,10 @@ function DashboardContent() {
       {activeTab === 'purchases' && (
         <div>
           {purchases.length === 0 ? (
-            <div className="bg-white rounded-3xl border border-dashed border-gray-200 p-12 text-center max-w-lg mx-auto">
-              <Download size={36} className="mx-auto text-gray-300 mb-3" />
-              <h3 className="text-base font-bold text-gray-800">No purchases yet</h3>
-              <p className="text-xs text-gray-400 mt-1 mb-6">
+            <div className="bg-white dark:bg-[#081E37] rounded-3xl border border-dashed border-gray-200 dark:border-white/15 p-12 text-center max-w-lg mx-auto">
+              <Download size={36} className="mx-auto text-gray-300 dark:text-white mb-3" />
+              <h3 className="text-base font-bold text-gray-800 dark:text-white">No purchases yet</h3>
+              <p className="text-xs text-gray-400 dark:text-gray-400 mt-1 mb-6">
                 Explore the marketplace to acquire and download academic projects or code repositories.
               </p>
               <Link
@@ -547,21 +547,21 @@ function DashboardContent() {
               {purchases.map((item) => (
                 <div
                   key={item.id}
-                  className="bg-white dark:bg-[#081E37] rounded-3xl border border-gray-100 dark:border-white/10 p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-sm"
+                  className="bg-white dark:bg-[#081E37] rounded-3xl border border-gray-100 dark:border-white/10 p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-sm dark:shadow-xl"
                 >
                   <div className="space-y-1.5 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-50 text-[#0B2545]">
+                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-50 text-[#0B2545] dark:bg-blue-900/30 dark:text-blue-400">
                         {item.category?.name || 'Academic Project'}
                       </span>
-                      <span className="text-xs text-gray-400">• {item.fileType || 'ZIP Archive'}</span>
-                      <span className="text-xs text-gray-400">• Order: {item.orderNumber}</span>
+                      <span className="text-xs text-gray-400 dark:text-gray-400">• {item.fileType || 'ZIP Archive'}</span>
+                      <span className="text-xs text-gray-400 dark:text-gray-400">• Order: {item.orderNumber}</span>
                       <span
-                        className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded ${
-                          item.escrowStatus === 'HELD'
-                            ? 'bg-amber-50 text-[#D9A62E] border border-amber-200'
-                            : 'bg-teal-50 text-teal-800 border border-teal-200'
-                        }`}
+                         className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded ${
+                           item.escrowStatus === 'HELD'
+                             ? 'bg-amber-50 text-[#D9A62E] border border-amber-200 dark:bg-amber-900/20 dark:text-amber-400 dark:border-amber-900'
+                             : 'bg-teal-50 text-teal-800 border border-teal-200 dark:bg-teal-900/20 dark:text-teal-400 dark:border-teal-900'
+                         }`}
                       >
                         {item.escrowStatus === 'HELD' ? '🛡️ HELD IN ESCROW' : '✓ ESCROW RELEASED'}
                       </span>
@@ -570,9 +570,9 @@ function DashboardContent() {
                     <h3 className="font-bold text-[#0B2545] dark:text-white text-base leading-snug">
                       {item.title}
                     </h3>
-                    <p className="text-xs text-gray-500 line-clamp-1">{item.shortDescription}</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400 line-clamp-1">{item.shortDescription}</p>
 
-                    <div className="pt-1 flex items-center gap-4 text-[11px] text-gray-400">
+                    <div className="pt-1 flex items-center gap-4 text-[11px] text-gray-400 dark:text-gray-400">
                       <span>Purchased on: {new Date(item.purchasedAt).toLocaleDateString()}</span>
                       <span>License: <strong>{item.licenseType || 'PERSONAL'}</strong></span>
                     </div>
@@ -592,16 +592,16 @@ function DashboardContent() {
                       <button
                         onClick={() => handleConfirmDelivery(item.orderId)}
                         className="px-4 py-2.5 rounded-full text-xs font-bold text-white flex items-center gap-1.5 shadow"
-                        style={{ background: '#0B2545' }}
+                        style={{ background: '#0D9488' }}
                       >
                         <ShieldCheck size={14} />
                         Confirm Download &amp; Release Escrow
                       </button>
                     )}
 
-                    <Link
+                      <Link
                       href={`/invoice/${item.orderId}`}
-                      className="px-3.5 py-2.5 rounded-full text-xs font-semibold text-gray-600 bg-gray-100 hover:bg-gray-200 flex items-center gap-1 transition-colors"
+                      className="px-3.5 py-2.5 rounded-full text-xs font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 flex items-center gap-1 transition-colors"
                     >
                       <Receipt size={14} /> Invoice
                     </Link>
@@ -629,9 +629,9 @@ function DashboardContent() {
 
           {myListings.length === 0 ? (
             <div className="bg-white dark:bg-[#081E37] rounded-3xl border border-dashed border-gray-200 dark:border-white/15 p-12 text-center max-w-lg mx-auto">
-              <FileText size={36} className="mx-auto text-gray-300 mb-3" />
-              <h3 className="text-base font-bold text-gray-800">No project listings yet</h3>
-              <p className="text-xs text-gray-400 mt-1 mb-6">
+              <FileText size={36} className="mx-auto text-gray-300 dark:text-white mb-3" />
+              <h3 className="text-base font-bold text-gray-800 dark:text-white">No project listings yet</h3>
+              <p className="text-xs text-gray-400 dark:text-gray-400 mt-1 mb-6">
                 Turn your thesis, design files, or code repositories into recurring income.
               </p>
               <Link
@@ -643,10 +643,10 @@ function DashboardContent() {
               </Link>
             </div>
           ) : (
-            <div className="bg-white dark:bg-[#081E37] rounded-3xl border border-gray-100 dark:border-white/10 overflow-hidden shadow-sm">
+            <div className="bg-white dark:bg-[#081E37] rounded-3xl border border-gray-100 dark:border-white/10 overflow-hidden shadow-sm dark:shadow-xl">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-gray-50 border-b border-gray-100 text-gray-400 font-bold uppercase tracking-wider">
+                  <thead className="bg-gray-50 dark:bg-gray-800/80 border-b border-gray-100 dark:border-gray-700 text-gray-400 dark:text-gray-400 font-bold uppercase tracking-wider">
                     <tr>
                       <th className="py-3 px-4">Title &amp; Category</th>
                       <th className="py-3 px-4">Price</th>
@@ -657,45 +657,45 @@ function DashboardContent() {
                   </thead>
                   <tbody className="divide-y divide-gray-100">
                     {myListings.map((p) => (
-                      <tr key={p.id} className="hover:bg-gray-50/50">
+                      <tr key={p.id} className="hover:bg-gray-50/50 dark:hover:bg-gray-800/30">
                         <td className="py-3.5 px-4">
-                          <div className="font-bold text-[#0B2545]">{p.title}</div>
-                          <div className="text-[11px] text-gray-400">
+                          <div className="font-bold text-[#0B2545] dark:text-white">{p.title}</div>
+                          <div className="text-[11px] text-gray-400 dark:text-gray-400">
                             {p.category?.name} • {p.licenseType || 'PERSONAL'} • {p.fileType}
                           </div>
                         </td>
-                        <td className="py-3.5 px-4 font-bold text-gray-800">
+                        <td className="py-3.5 px-4 font-bold text-gray-800 dark:text-white">
                           {p.isFree ? 'FREE' : `₹${p.price}`}
                         </td>
-                        <td className="py-3.5 px-4 font-semibold text-gray-600">
+                        <td className="py-3.5 px-4 font-semibold text-gray-600 dark:text-gray-300">
                           {p.downloadsCount || 0} sales
                         </td>
                         <td className="py-3.5 px-4">
                           <span
                             className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                               p.status === 'PUBLISHED'
-                                ? 'bg-teal-50 text-teal-700'
+                                ? 'bg-teal-50 text-teal-700 dark:bg-teal-900/20 dark:text-teal-400'
                                 : p.status === 'PENDING_REVIEW'
-                                ? 'bg-amber-50 text-amber-800'
-                                : 'bg-red-50 text-red-600'
+                                ? 'bg-amber-50 text-amber-800 dark:bg-amber-900/20 dark:text-amber-400'
+                                : 'bg-red-50 text-red-600 dark:bg-red-900/20 dark:text-red-400'
                             }`}
                           >
                             {p.status}
                           </span>
                           {p.status === 'REJECTED' && p.rejectionReason && (
-                            <p className="text-[10px] text-red-500 mt-1 max-w-xs">{p.rejectionReason}</p>
+                            <p className="text-[10px] text-red-500 dark:text-red-400 mt-1 max-w-xs">{p.rejectionReason}</p>
                           )}
                         </td>
                         <td className="py-3.5 px-4 text-right space-x-2">
                           <Link
                             href={`/project/${p.slug}`}
-                            className="px-2.5 py-1 rounded-md text-[11px] font-semibold text-gray-600 bg-gray-100 hover:bg-gray-200 inline-block"
+                            className="px-2.5 py-1 rounded-md text-[11px] font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 inline-block"
                           >
                             View
                           </Link>
                           <button
                             onClick={() => handleDeleteListing(p.id, p.title)}
-                            className="px-2.5 py-1 rounded-md text-[11px] font-semibold text-red-600 hover:bg-red-50"
+                            className="px-2.5 py-1 rounded-md text-[11px] font-semibold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/10"
                           >
                             Delete
                           </button>
@@ -712,17 +712,17 @@ function DashboardContent() {
 
       {/* TAB 3: ORDER HISTORY & INVOICES */}
       {activeTab === 'wallet' && (
-        <div className="bg-white dark:bg-[#081E37] rounded-3xl border border-gray-100 dark:border-white/10 overflow-hidden shadow-sm">
+        <div className="bg-white dark:bg-[#081E37] rounded-3xl border border-gray-100 dark:border-white/10 overflow-hidden shadow-sm dark:shadow-xl">
           <div className="p-6 border-b border-gray-100 dark:border-white/10 flex items-center justify-between">
             <div>
               <h3 className="text-base font-bold text-[#0B2545] dark:text-white">Verified Transactions</h3>
-              <p className="text-xs text-gray-400">Complete transaction history with downloadable tax invoices</p>
+              <p className="text-xs text-gray-400 dark:text-gray-400">Complete transaction history with downloadable tax invoices</p>
             </div>
           </div>
           {orders.length === 0 ? (
-            <p className="p-8 text-center text-xs text-gray-400">No transactions recorded yet.</p>
+            <p className="p-8 text-center text-xs text-gray-400 dark:text-gray-400">No transactions recorded yet.</p>
           ) : (
-            <div className="divide-y divide-gray-100">
+            <div className="divide-y divide-gray-100 dark:divide-gray-700">
               {orders.map((order) => (
                 <div
                   key={order.id}
@@ -731,32 +731,32 @@ function DashboardContent() {
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="font-bold text-sm text-[#0B2545] dark:text-white">{order.orderNumber}</span>
-                      <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-teal-50 text-[#0E9E83]">
+                      <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-teal-50 text-[#0E9E83] dark:bg-teal-900/30 dark:text-teal-400">
                         {order.status}
                       </span>
                       <span
                         className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded ${
                           order.escrowStatus === 'HELD'
-                            ? 'bg-amber-50 text-[#D9A62E]'
-                            : 'bg-blue-50 text-[#0B2545]'
+                            ? 'bg-amber-50 text-[#D9A62E] dark:bg-amber-900/20 dark:text-amber-400'
+                            : 'bg-blue-50 text-[#0B2545] dark:bg-blue-900/30 dark:text-blue-400'
                         }`}
                       >
                         Escrow: {order.escrowStatus}
                       </span>
                     </div>
-                    <p className="text-xs text-gray-400 mt-1">
+                    <p className="text-xs text-gray-400 dark:text-gray-400 mt-1">
                       {new Date(order.createdAt).toLocaleDateString()} • {order.items?.length || 1} project item(s)
                     </p>
                   </div>
                   <div className="flex items-center gap-4">
                     <div className="text-right">
                       <span className="text-base font-extrabold text-[#0B2545] dark:text-white">₹{order.totalAmount}</span>
-                      <p className="text-[11px] text-gray-400">via {order.paymentMethod}</p>
+                      <p className="text-[11px] text-gray-400 dark:text-gray-400">via {order.paymentMethod}</p>
                     </div>
                     <Link
                       href={`/invoice/${order.id}`}
                       className="px-3.5 py-1.5 rounded-full text-xs font-bold text-white shadow hover:opacity-95 flex items-center gap-1"
-                      style={{ background: '#0B2545' }}
+                      style={{ background: '#0D9488' }}
                     >
                       <Receipt size={13} /> View Invoice
                     </Link>
@@ -770,19 +770,19 @@ function DashboardContent() {
 
       {/* TAB 4: KYC & PAYOUT SETUP */}
       {activeTab === 'kyc' && (
-        <div className="max-w-3xl bg-white dark:bg-[#081E37] rounded-3xl border border-gray-100 dark:border-white/10 p-8 shadow-sm space-y-6">
+        <div className="max-w-3xl bg-white dark:bg-[#081E37] rounded-3xl border border-gray-100 dark:border-white/10 p-8 shadow-sm dark:shadow-xl space-y-6">
           <div className="border-b border-gray-100 dark:border-white/10 pb-4 flex items-center justify-between">
             <div>
               <h2 className="text-lg font-bold text-[#0B2545] dark:text-white">Creator KYC &amp; Payout Settings</h2>
-              <p className="text-xs text-gray-400">Add your PAN and payout destination to receive seller earnings.</p>
+              <p className="text-xs text-gray-400 dark:text-gray-400">Add your PAN and payout destination to receive seller earnings.</p>
             </div>
             <span
               className={`px-3 py-1 rounded-full text-xs font-bold ${
                 user.kycStatus === 'VERIFIED'
-                  ? 'bg-teal-50 text-[#0E9E83]'
+                  ? 'bg-teal-50 text-[#0E9E83] dark:bg-teal-900/20 dark:text-teal-400'
                   : user.kycStatus === 'PENDING'
-                  ? 'bg-amber-50 text-[#D9A62E]'
-                  : 'bg-gray-100 text-gray-500'
+                  ? 'bg-amber-50 text-[#D9A62E] dark:bg-amber-900/20 dark:text-amber-400'
+                  : 'bg-gray-100 text-gray-500 dark:bg-gray-800 dark:text-gray-500'
               }`}
             >
               Status: {user.kycStatus || 'UNVERIFIED'}
@@ -791,7 +791,7 @@ function DashboardContent() {
 
           <form onSubmit={handleSaveKyc} className="space-y-6">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#0B2545] mb-2">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#0B2545] dark:text-white mb-2">
                 PAN Card Number (Required for Tax Compliance)
               </label>
               <input
@@ -800,16 +800,16 @@ function DashboardContent() {
                 value={panNumber}
                 onChange={(e) => setPanNumber(e.target.value.toUpperCase())}
                 placeholder="ABCDE1234F"
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm uppercase focus:outline-none focus:border-[#0E9E83] font-mono"
+                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 text-sm uppercase text-[#0B2545] dark:text-white bg-white dark:bg-white/5 focus:outline-none focus:border-[#0E9E83] font-mono"
               />
             </div>
 
-            <div className="border-t border-gray-100 pt-4">
-              <h3 className="text-sm font-bold text-[#0B2545] mb-3 flex items-center gap-1.5">
+             <div className="border-t border-gray-100 dark:border-gray-700 pt-4">
+              <h3 className="text-sm font-bold text-[#0B2545] dark:text-white mb-3 flex items-center gap-1.5">
                 <CreditCard size={16} className="text-[#0E9E83]" /> UPI Payout (Instant)
               </h3>
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">
+                <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-2">
                   UPI ID (VPA)
                 </label>
                 <input
@@ -817,19 +817,19 @@ function DashboardContent() {
                   value={upiId}
                   onChange={(e) => setUpiId(e.target.value)}
                   placeholder="username@okhdfcbank or 9876543210@paytm"
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#0E9E83]"
+                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 text-sm text-[#0B2545] dark:text-white bg-white dark:bg-white/5 focus:outline-none focus:border-[#0E9E83]"
                 />
               </div>
             </div>
 
-            <div className="border-t border-gray-100 pt-4 space-y-4">
-              <h3 className="text-sm font-bold text-[#0B2545] flex items-center gap-1.5">
-                <Building size={16} className="text-[#0B2545]" /> Direct Bank Account Details (NEFT/RTGS)
+             <div className="border-t border-gray-100 dark:border-gray-700 pt-4 space-y-4">
+              <h3 className="text-sm font-bold text-[#0B2545] dark:text-white flex items-center gap-1.5">
+                <Building size={16} className="text-[#0B2545] dark:text-cyan-400" /> Direct Bank Account Details (NEFT/RTGS)
               </h3>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-1">
                     Account Holder Name
                   </label>
                   <input
@@ -837,12 +837,12 @@ function DashboardContent() {
                     value={bankAccountName}
                     onChange={(e) => setBankAccountName(e.target.value)}
                     placeholder="Name as registered with bank"
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#0E9E83]"
+                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 text-sm text-[#0B2545] dark:text-white bg-white dark:bg-white/5 focus:outline-none focus:border-[#0E9E83]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-1">
                     Bank IFSC Code
                   </label>
                   <input
@@ -851,13 +851,13 @@ function DashboardContent() {
                     value={bankIfsc}
                     onChange={(e) => setBankIfsc(e.target.value.toUpperCase())}
                     placeholder="HDFC0001234"
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm uppercase focus:outline-none focus:border-[#0E9E83] font-mono"
+                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 text-sm uppercase text-[#0B2545] dark:text-white bg-white dark:bg-white/5 focus:outline-none focus:border-[#0E9E83] font-mono"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">
+                <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-1">
                   Bank Account Number
                 </label>
                 <input
@@ -865,12 +865,12 @@ function DashboardContent() {
                   value={bankAccountNumber}
                   onChange={(e) => setBankAccountNumber(e.target.value)}
                   placeholder="50100234567890"
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#0E9E83] font-mono"
+                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 text-sm text-[#0B2545] dark:text-white bg-white dark:bg-white/5 focus:outline-none focus:border-[#0E9E83] font-mono"
                 />
               </div>
             </div>
 
-            <div className="pt-4 border-t border-gray-100 flex justify-end">
+            <div className="pt-4 border-t border-gray-100 dark:border-gray-700 flex justify-end">
               <button
                 type="submit"
                 disabled={savingKyc}
@@ -887,9 +887,9 @@ function DashboardContent() {
       {/* Razorpay Wallet Top-up Modal */}
       {showTopupModal && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 animate-in fade-in zoom-in-95">
-            <div className="flex items-center justify-between border-b border-gray-100 pb-3">
-              <h3 className="text-base font-bold text-[#0B2545] flex items-center gap-2">
+          <div className="bg-white dark:bg-[#081E37] rounded-3xl max-w-md w-full p-6 shadow-2xl dark:shadow-xl space-y-4 animate-in fade-in zoom-in-95 border border-gray-200 dark:border-gray-700">
+            <div className="flex items-center justify-between border-b border-gray-100 dark:border-gray-700 pb-3">
+              <h3 className="text-base font-bold text-[#0B2545] dark:text-white flex items-center gap-2">
                 <Zap size={16} className="text-[#0E9E83]" />
                 Top Up Escrow Balance
               </h3>
@@ -985,7 +985,7 @@ function DashboardContent() {
                   max={user?.walletBalance || 0}
                   value={payoutAmount}
                   onChange={(e) => setPayoutAmount(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#0E9E83]"
+                  className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-700 text-sm text-[#0B2545] dark:text-white bg-white dark:bg-white/5 focus:outline-none focus:border-[#0E9E83]"
                   required
                 />
               </div>

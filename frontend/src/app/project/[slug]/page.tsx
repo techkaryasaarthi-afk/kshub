@@ -239,18 +239,18 @@ function ProjectDetailContent() {
 
   if (loading) {
     return (
-      <div className="max-w-7xl mx-auto px-4 py-24 text-center">
+      <div className="max-w-[1640px] mx-auto px-4 py-24 text-center">
         <div className="animate-spin w-10 h-10 border-4 border-[#0E9E83] border-t-transparent rounded-full mx-auto mb-4" />
-        <p className="text-gray-500 text-sm font-medium">Loading project specifications...</p>
+        <p className="text-slate-500 dark:text-slate-400 text-sm font-medium">Loading project specifications...</p>
       </div>
     );
   }
 
   if (!project) {
     return (
-      <div className="max-w-7xl mx-auto px-4 py-20 text-center">
-        <h2 className="text-2xl font-bold text-[#0B2545] mb-2">Project Not Found</h2>
-        <p className="text-gray-500 text-sm mb-6">
+      <div className="max-w-[1640px] mx-auto px-4 py-20 text-center">
+        <h2 className="text-2xl font-bold text-[#0B2545] dark:text-white mb-2">Project Not Found</h2>
+        <p className="text-slate-500 dark:text-slate-400 text-sm mb-6">
           The project you are looking for does not exist or is pending moderation approval.
         </p>
         <Link
@@ -265,10 +265,10 @@ function ProjectDetailContent() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+    <div className="max-w-[1640px] mx-auto px-4 sm:px-6 py-10">
       <Link
         href="/explore"
-        className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-[#0E9E83] mb-6 transition-colors"
+        className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-[#0E9E83] dark:hover:text-teal-400 mb-6 transition-colors"
       >
         <ArrowLeft size={14} /> Back to explore
       </Link>
@@ -279,20 +279,18 @@ function ProjectDetailContent() {
           <div>
             <div className="flex flex-wrap items-center gap-3 mb-3">
               <span
-                className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-md"
-                style={{ background: 'rgba(14,158,131,0.1)', color: '#0E9E83' }}
+                className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-md bg-teal-50/80 dark:bg-teal-500/15 text-teal-700 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/80"
               >
                 {project.category?.name || 'General'}
               </span>
-              <span className="text-xs text-gray-500 flex items-center gap-1">
-                <FileCode size={13} className="text-[#0E9E83]" /> {project.fileType || 'ZIP Archive'}
+              <span className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                <FileCode size={13} className="text-teal-600 dark:text-teal-400" /> {project.fileType || 'ZIP Archive'}
               </span>
-              <span className="text-xs text-gray-400">
+              <span className="text-xs text-slate-400 dark:text-slate-500">
                 Size: {project.fileSize || '15 MB'}
               </span>
               <span
-                className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md flex items-center gap-1"
-                style={{ background: 'rgba(217,166,46,0.12)', color: '#D9A62E' }}
+                className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md flex items-center gap-1 bg-amber-50/80 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/80"
               >
                 <Scale size={12} /> {project.licenseType || 'PERSONAL'} USE
               </span>
@@ -306,19 +304,19 @@ function ProjectDetailContent() {
               {project.shortDescription}
             </p>
 
-            <div className="flex flex-wrap items-center gap-6 mt-6 pt-4 border-t border-gray-100 text-xs text-gray-500 font-medium">
-              <span className="flex items-center gap-1.5 text-[#D9A62E] font-bold">
+            <div className="flex flex-wrap items-center gap-6 mt-6 pt-4 border-t border-slate-200 dark:border-slate-800/80 text-xs text-slate-500 dark:text-slate-400 font-medium">
+              <span className="flex items-center gap-1.5 text-[#D9A62E] dark:text-amber-400 font-bold">
                 <Star size={14} fill="currentColor" /> {project.rating || 4.9} ({project.ratingCount || 38} ratings)
               </span>
               <span className="flex items-center gap-1.5">
-                <Download size={14} className="text-[#0E9E83]" /> {project.downloadsCount || 248} downloads
+                <Download size={14} className="text-teal-600 dark:text-teal-400" /> {project.downloadsCount || 248} downloads
               </span>
               <span className="flex items-center gap-1.5">
                 <Clock size={14} /> Updated Recently
               </span>
               <button
                 onClick={() => setShowPreviewModal(true)}
-                className="ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-[#0E9E83] bg-teal-50 border border-teal-200 hover:bg-teal-100 transition-colors"
+                className="ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-teal-700 dark:text-teal-300 bg-teal-50 dark:bg-teal-500/15 border border-teal-200 dark:border-teal-800 hover:bg-teal-100 dark:hover:bg-teal-500/25 transition-colors"
               >
                 <Eye size={14} /> View Watermarked Sample Preview
               </button>
@@ -326,7 +324,7 @@ function ProjectDetailContent() {
           </div>
 
           {/* Large High-Res Watermarked Sample Preview Image */}
-          <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-3xl overflow-hidden bg-slate-900 border border-gray-100 dark:border-white/10 shadow-lg group">
+          <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-3xl overflow-hidden bg-slate-100 dark:bg-slate-800/40 border border-gray-100 dark:border-white/10 shadow-lg group">
             <Image
               src={getProjectThumbnail(project).imageUrl}
               alt={project.title}
@@ -338,7 +336,7 @@ function ProjectDetailContent() {
             {/* Watermark Overlay Pattern & Controls */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/40 flex flex-col justify-between p-4 sm:p-6 select-none pointer-events-none">
               <div className="flex items-center justify-between">
-                <span className="bg-black/70 backdrop-blur-md text-white text-[10px] sm:text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full border border-white/20">
+                <span className="bg-white/95 dark:bg-slate-800/90 backdrop-blur-sm text-slate-800 text-[10px] sm:text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full border border-slate-200/80 dark:border-slate-700 shadow-xs">
                   {getProjectThumbnail(project).fileBadge}
                 </span>
                 <span className="bg-[#FFB800] text-black text-[10px] sm:text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full shadow-md">
@@ -369,17 +367,17 @@ function ProjectDetailContent() {
 
           {/* Tech Stack & Repository Section */}
           {(project.techStack || project.githubRepoUrl) && (
-            <div className="bg-white dark:bg-[#07172C] rounded-3xl border border-gray-100 dark:border-white/10 p-6 sm:p-8 shadow-sm space-y-4">
+            <div className="bg-white dark:bg-slate-900/85 dark:backdrop-blur-xl rounded-3xl border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-4">
               <div className="flex items-center justify-between">
                 <h2 className="text-lg font-bold text-[#0B2545] dark:text-white flex items-center gap-2">
-                  <Layers size={18} className="text-[#0E9E83]" /> Technical Specifications
+                  <Layers size={18} className="text-teal-600 dark:text-teal-400" /> Technical Specifications
                 </h2>
                 {project.githubRepoUrl && (
                   <a
                     href={project.githubRepoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-gray-800 dark:text-gray-200 bg-gray-100 dark:bg-white/10 hover:bg-gray-200 dark:hover:bg-white/20 transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-800/50 hover:bg-slate-200 dark:hover:bg-slate-700/50 transition-colors"
                   >
                     <GitBranch size={14} /> Source Repository
                   </a>
@@ -388,12 +386,12 @@ function ProjectDetailContent() {
 
               {project.techStack && (
                 <div>
-                  <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Stack / Frameworks</h4>
+                  <h4 className="text-xs font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-2">Stack / Frameworks</h4>
                   <div className="flex flex-wrap gap-2">
                     {project.techStack.split(',').map((tech: string, i: number) => (
                       <span
                         key={i}
-                        className="px-3 py-1 rounded-lg text-xs font-semibold bg-blue-50 dark:bg-white/10 text-[#0B2545] dark:text-blue-200 border border-blue-100 dark:border-white/10"
+                        className="px-3 py-1 rounded-lg text-xs font-semibold bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-200/80 dark:border-blue-800/80"
                       >
                         {tech.trim()}
                       </span>
@@ -435,7 +433,7 @@ function ProjectDetailContent() {
           >
             <div className="flex items-start gap-4">
               <div
-                className="w-14 h-14 rounded-2xl flex items-center justify-center font-bold text-white text-lg shrink-0 shadow bg-[#0B2545]"
+                className="w-14 h-14 rounded-2xl flex items-center justify-center font-bold text-white text-lg shrink-0 shadow bg-[#0D9488]"
               >
                 {(project.creator?.name || 'Dr. Rajesh Sharma').slice(0, 2).toUpperCase()}
               </div>
@@ -572,7 +570,7 @@ function ProjectDetailContent() {
                 <div key={rev.id} className="p-4 rounded-2xl bg-gray-50/70 dark:bg-white/5 border border-gray-100 dark:border-white/10 space-y-1.5">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <div className="w-7 h-7 rounded-full bg-[#0B2545] text-white flex items-center justify-center font-bold text-xs">
+                      <div className="w-7 h-7 rounded-full bg-[#0D9488] text-white flex items-center justify-center font-bold text-xs">
                         {(rev.user?.name || 'VB').slice(0, 2).toUpperCase()}
                       </div>
                       <div>
@@ -766,7 +764,7 @@ function ProjectDetailContent() {
             </span>
 
             <div className="flex items-center gap-3.5">
-              <div className="w-13 h-13 rounded-2xl bg-[#0B2545] text-white flex items-center justify-center font-black text-lg shadow shrink-0">
+              <div className="w-13 h-13 rounded-2xl bg-[#0D9488] text-white flex items-center justify-center font-black text-lg shadow shrink-0">
                 {(project.creator?.name || 'Dr. Rajesh Sharma').slice(0, 2).toUpperCase()}
               </div>
 
@@ -812,7 +810,7 @@ function ProjectDetailContent() {
               <div className="flex items-center gap-2">
                 <span
                   className="px-2.5 py-1 rounded text-[11px] font-bold text-white uppercase"
-                  style={{ background: '#0B2545' }}
+                  style={{ background: '#0D9488' }}
                 >
                   Watermarked Sample Preview
                 </span>

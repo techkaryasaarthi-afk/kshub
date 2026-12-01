@@ -72,18 +72,18 @@ function AuthCallbackContent() {
 
   return (
     <div className="max-w-md mx-auto px-4 py-24 text-center">
-      <div className="bg-white rounded-3xl border border-gray-100 p-8 shadow-xl space-y-4">
+      <div className="bg-white dark:bg-slate-900/90 rounded-3xl border border-gray-100 dark:border-slate-800 p-8 shadow-xl dark:shadow-xl space-y-4">
         {error ? (
           <>
-            <div className="w-14 h-14 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mx-auto">
+            <div className="w-14 h-14 rounded-2xl bg-red-50 dark:bg-red-900/30 text-red-600 dark:text-red-400 flex items-center justify-center mx-auto">
               <AlertCircle size={28} />
             </div>
-            <h2 className="text-xl font-bold text-[#0B2545]">Verification Failed</h2>
-            <p className="text-xs text-red-600">{error}</p>
+            <h2 className="text-xl font-bold text-[#0B2545] dark:text-white">Verification Failed</h2>
+            <p className="text-xs text-red-600 dark:text-red-400">{error}</p>
             <button
               onClick={() => router.push('/login')}
               className="mt-4 px-6 py-2 rounded-full text-xs font-bold text-white shadow"
-              style={{ background: '#0B2545' }}
+              style={{ background: '#0D9488' }}
             >
               Return to Login
             </button>
@@ -91,8 +91,8 @@ function AuthCallbackContent() {
         ) : (
           <>
             <div className="animate-spin w-10 h-10 border-4 border-[#0E9E83] border-t-transparent rounded-full mx-auto" />
-            <h2 className="text-lg font-bold text-[#0B2545]">Google Authentication</h2>
-            <p className="text-xs text-gray-500 font-medium">{status}</p>
+            <h2 className="text-lg font-bold text-[#0B2545] dark:text-white">Google Authentication</h2>
+            <p className="text-xs text-gray-500 dark:text-slate-400 font-medium">{status}</p>
           </>
         )}
       </div>
@@ -102,7 +102,7 @@ function AuthCallbackContent() {
 
 export default function AuthCallbackPage() {
   return (
-    <Suspense fallback={<div className="max-w-md mx-auto py-24 text-center text-gray-400">Verifying session...</div>}>
+    <Suspense fallback={<div className="max-w-md mx-auto py-24 text-center text-gray-400 dark:text-slate-500">Verifying session...</div>}>
       <AuthCallbackContent />
     </Suspense>
   );

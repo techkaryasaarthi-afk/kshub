@@ -6,11 +6,11 @@ import Link from 'next/link'
 import { ApiService, ProjectSuggestion } from '../../services/api.service'
 
 const placeholders = [
-  'Search for Thesis, Research Papers, Code...',
+  'Search for thesis, research papers, codebases, templates...',
   'Search university thesis & dissertations...',
-  'Search React, Python & Next.js repositories...',
-  'Search UI/UX Kits, Figma templates...',
-  'Search business analytics & pitch decks...',
+  'Search React, Python & Next.js codebases...',
+  'Search UI/UX kits, Figma templates...',
+  'Search business plans, models & pitch decks...',
 ]
 
 interface SearchBarProps {
@@ -81,16 +81,16 @@ export default function SearchBar({ compact = false }: SearchBarProps) {
 
   if (compact) {
     return (
-      <div ref={containerRef} className="relative w-full max-w-[240px] lg:max-w-[300px]">
+      <div ref={containerRef} className="relative w-full max-w-[200px] lg:max-w-[260px]">
         <form
           onSubmit={handleSearch}
-          className={`flex items-center w-full h-9 rounded-full border transition-all duration-200 overflow-hidden ${
+          className={`flex items-center w-full h-9 rounded-full border transition-all duration-200 overflow-hidden shadow-sm ${
             focused
-              ? 'border-[#0E9E83] bg-white dark:bg-[#081E37] ring-2 ring-[#0E9E83]/15 shadow-sm'
-              : 'border-gray-200 dark:border-white/15 bg-gray-100/90 dark:bg-white/10 hover:bg-gray-100 dark:hover:bg-white/15'
+              ? 'border-teal-600 bg-white dark:bg-slate-800 dark:border-teal-500 ring-2 ring-teal-500/20 shadow-md'
+              : 'border-[#CBD5E1] bg-white dark:bg-slate-800 dark:border-slate-600 hover:border-slate-300'
           }`}
         >
-          <div className="pl-3 pr-1 text-gray-400 dark:text-gray-400">
+          <div className={`pl-3 pr-1 ${focused ? 'text-teal-600 dark:text-teal-400' : 'text-[#64748B] dark:text-slate-400'}`}>
             <Search size={14} />
           </div>
 
@@ -105,7 +105,7 @@ export default function SearchBar({ compact = false }: SearchBarProps) {
             }}
             onBlur={() => setFocused(false)}
             placeholder={placeholders[placeholderIndex]}
-            className="flex-1 min-w-0 pr-2 py-1 text-xs text-gray-800 dark:text-gray-100 bg-transparent outline-none placeholder:text-gray-400 dark:placeholder:text-gray-400"
+            className="flex-1 min-w-0 pr-2 py-1 text-xs text-[#0F172A] dark:text-white bg-transparent outline-none placeholder:text-[#64748B] dark:placeholder:text-slate-400"
             aria-label="Search resources"
           />
 
@@ -223,25 +223,25 @@ export default function SearchBar({ compact = false }: SearchBarProps) {
                 key={item.id}
                 href={`/project/${item.slug}`}
                 onClick={() => setShowSuggestions(false)}
-                className="flex items-center justify-between px-4 py-2.5 hover:bg-gray-50 transition-colors group"
+                className="flex items-center justify-between px-4 py-2.5 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors group"
               >
                 <div className="flex-1 pr-3">
-                  <p className="text-sm font-medium text-gray-800 group-hover:text-[#0E9E83] transition-colors line-clamp-1">
+                  <p className="text-sm font-medium text-gray-800 dark:text-gray-200 group-hover:text-[#0E9E83] dark:group-hover:text-[#00E5FF] transition-colors line-clamp-1">
                     {item.title}
                   </p>
-                  <span className="text-xs text-gray-400">
+                  <span className="text-xs text-gray-400 dark:text-gray-500">
                     in {item.category?.name || 'General'}
                   </span>
                 </div>
                 <div className="text-right">
-                  <span className="text-sm font-bold text-gray-900">
+                  <span className="text-sm font-bold text-gray-900 dark:text-white">
                     {item.price === 0 ? 'FREE' : `₹${item.price}`}
                   </span>
                 </div>
               </Link>
             ))}
           </div>
-          <div className="p-2 bg-gray-50 border-t border-gray-100 text-center">
+          <div className="p-2 bg-gray-50 dark:bg-white/5 border-t border-gray-100 dark:border-white/10 text-center">
             <button
               onClick={handleSearch}
               className="text-xs font-semibold hover:underline"

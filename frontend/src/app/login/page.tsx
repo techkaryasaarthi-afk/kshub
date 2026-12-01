@@ -4,11 +4,10 @@ import { useState, useEffect, useRef, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import Script from 'next/script';
-import { Lock, Mail, ArrowRight, AlertCircle, Sparkles, KeyRound, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { Lock, Mail, ArrowRight, AlertCircle, Sparkles, KeyRound, ShieldCheck, CheckCircle2, Download, Eye, EyeOff, Globe } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
-import { supabase } from '@/lib/supabase';
 import { GoogleAuthModal } from '@/components/auth/GoogleAuthModal';
+import HeroOrbitalGrid from '@/components/ui/HeroOrbitalGrid';
 
 function LoginContent() {
   const router = useRouter();
@@ -19,6 +18,7 @@ function LoginContent() {
   const [authMode, setAuthMode] = useState<'password' | 'otp'>('password');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [passwordVisible, setPasswordVisible] = useState(false);
   const [otp, setOtp] = useState('');
   const [otpSent, setOtpSent] = useState(false);
   const [demoCode, setDemoCode] = useState('');
@@ -28,6 +28,20 @@ function LoginContent() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
+
+  // Load Google Identity Services script on mount (replaces next/script to avoid TS2322)
+  useEffect(() => {
+    const src = 'https://accounts.google.com/gsi/client';
+    if (document.querySelector(`script[src="${src}"]`)) return;
+    const script = document.createElement('script');
+    script.src = src;
+    script.async = true;
+    script.defer = true;
+    document.body.appendChild(script);
+    return () => {
+      script.remove();
+    };
+  }, []);
 
   const handlePasswordSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -218,27 +232,74 @@ function LoginContent() {
   };
 
   return (
-    <div className="max-w-md mx-auto px-4 py-16">
-      <Script src="https://accounts.google.com/gsi/client" strategy="afterInteractive" />
-      <div className="bg-white dark:bg-[#07172C] rounded-3xl border border-gray-100 dark:border-white/10 p-8 sm:p-10 shadow-xl">
+    <main className="relative isolate overflow-hidden">
+    <HeroOrbitalGrid />
+    <div className="relative z-10 w-full max-w-5xl mx-auto px-4 py-8 sm:py-12 lg:py-16">
+      <div className="grid grid-cols-1 lg:grid-cols-2 overflow-hidden rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 shadow-2xl shadow-slate-900/10 dark:shadow-black/30 backdrop-blur-xl">
+        <section className="relative isolate overflow-hidden min-h-[420px] lg:min-h-full bg-gradient-to-br from-teal-50 via-white to-emerald-50 dark:from-[#07111A] dark:via-[#0B1624] dark:to-[#0B2545] p-8 sm:p-10 lg:p-12">
+          <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-teal-400/15 blur-3xl" />
+          <div className="relative z-10 flex h-full flex-col">
+            <Link href="/" className="inline-flex items-center gap-3 group w-fit">
+              <div className="relative w-12 h-12 rounded-2xl overflow-hidden ring-2 ring-teal-500/30 bg-white shadow-md transition-transform group-hover:scale-105">
+                <Image src="/images/ks-hub-logo.jpg" alt="KS Hub Logo" fill sizes="48px" className="object-cover" />
+              </div>
+              <div className="leading-tight">
+                <span className="block text-xl font-black text-slate-900 dark:text-white tracking-tight">KS Hub</span>
+                <span className="block text-[11px] text-slate-500 dark:text-slate-400 font-medium">A product by Karya Saarthi</span>
+              </div>
+            </Link>
+
+            <div className="my-auto py-10">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-500/20 bg-teal-500/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-300">
+                <Sparkles size={13} /> Your knowledge marketplace
+              </span>
+              <h2 className="mt-5 text-3xl sm:text-4xl font-black leading-tight tracking-tight text-slate-900 dark:text-white">
+                Welcome Back to India&apos;s Knowledge &amp; Code Marketplace
+              </h2>
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                Pick up where you left off and access your trusted global community of creators and learners.
+              </p>
+
+              <ul className="mt-8 space-y-4">
+                {[
+                  { icon: ShieldCheck, title: 'Escrow-Protected Purchases', detail: 'Your payment stays protected through delivery.' },
+                  { icon: Download, title: 'Instant Source & Thesis Downloads', detail: 'Get verified digital assets right after checkout.' },
+                  { icon: Globe, title: '90% Creator Revenue Share', detail: 'A fairer marketplace for independent creators.' },
+                ].map(({ icon: Icon, title, detail }) => (
+                  <li key={title} className="flex items-start gap-3">
+                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-teal-500/20 bg-white/80 text-teal-700 shadow-sm dark:bg-slate-900/80 dark:text-teal-300">
+                      <Icon size={17} />
+                    </span>
+                    <span>
+                      <strong className="block text-sm font-bold text-slate-800 dark:text-slate-100">{title}</strong>
+                      <span className="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">{detail}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+              <ShieldCheck size={15} className="text-teal-600 dark:text-teal-400" />
+              Trusted access for buyers and creators worldwide
+            </div>
+          </div>
+        </section>
+
+        <div className="p-6 sm:p-9 lg:p-10">
+        <div className="card-elevated shadow-none dark:shadow-none p-0 border-0 dark:border-0 bg-transparent dark:bg-transparent">
         <div className="text-center mb-6">
-          <Link href="/" className="inline-flex flex-col items-center gap-2 mb-3 group">
-            <div className="relative w-14 h-14 rounded-full overflow-hidden shadow-md ring-2 ring-[#0E9E83]/30 bg-white transition-transform group-hover:scale-105">
-              <Image
-                src="/images/ks-hub-logo.jpg"
-                alt="KS Hub Logo"
-                fill
-                className="object-cover"
-                sizes="56px"
-              />
-            </div>
-            <div className="flex items-baseline">
-              <span className="text-2xl font-extrabold text-[#0B2545] dark:text-white">KS</span>
-              <span className="text-2xl font-extrabold ml-1" style={{ color: '#D9A62E' }}>Hub</span>
-            </div>
-          </Link>
           <h1 className="text-xl font-extrabold text-[#0B2545] dark:text-white">Sign in to KS Hub</h1>
           <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">A digital knowledge marketplace by <span className="font-semibold text-gray-700 dark:text-gray-200">Karya Saarthi</span></p>
+        </div>
+
+        <div className="mb-5 flex rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800/70 p-1 text-xs font-bold">
+          <Link href="/login" className="flex-1 rounded-lg bg-white dark:bg-slate-900 px-3 py-2 text-center text-teal-700 dark:text-teal-300 shadow-sm">
+            Sign In
+          </Link>
+          <Link href="/signup" className="flex-1 rounded-lg px-3 py-2 text-center text-slate-500 dark:text-slate-400 hover:text-teal-700 dark:hover:text-teal-300 transition-colors">
+            Create Account
+          </Link>
         </div>
 
         {/* Google One-Click OAuth Button */}
@@ -248,7 +309,7 @@ function LoginContent() {
             type="button"
             onClick={handleGoogleAuth}
             disabled={loading}
-            className="w-full py-2.5 px-4 mb-4 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-xs font-bold text-gray-700 flex items-center justify-center gap-2.5 shadow-sm transition-all hover:border-gray-300"
+            className="w-full py-2.5 px-4 mb-4 rounded-xl border border-gray-200 dark:border-slate-800 bg-white dark:bg-[#081E37] hover:bg-gray-50 dark:hover:bg-slate-800/50 text-xs font-bold text-gray-700 dark:text-gray-200 flex items-center justify-center gap-2.5 shadow-sm dark:shadow-md transition-all hover:border-gray-300 dark:hover:border-slate-600"
           >
             <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
               <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
@@ -261,18 +322,18 @@ function LoginContent() {
         )}
 
         <div className="flex items-center my-4">
-          <div className="flex-1 border-t border-gray-100"></div>
-          <span className="px-3 text-[11px] font-semibold text-gray-400 uppercase tracking-wider">or sign in with</span>
-          <div className="flex-1 border-t border-gray-100"></div>
+          <div className="flex-1 border-t border-gray-100 dark:border-slate-800"></div>
+          <span className="px-3 text-[11px] font-semibold text-gray-400 dark:text-slate-500 uppercase tracking-wider">or sign in with</span>
+          <div className="flex-1 border-t border-gray-100 dark:border-slate-800"></div>
         </div>
 
         {/* Auth Mode Tabs (Password vs OTP) */}
-        <div className="flex rounded-xl bg-gray-100 p-1 mb-5 text-xs font-bold">
+        <div className="flex rounded-xl bg-gray-100 dark:bg-slate-800/80 p-1 mb-5 text-xs font-bold">
           <button
             type="button"
             onClick={() => { setAuthMode('password'); setError(''); }}
             className={`flex-1 py-1.5 rounded-lg transition-all ${
-              authMode === 'password' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-900'
+              authMode === 'password' ? 'bg-white dark:bg-[#081E37] text-gray-900 dark:text-white shadow-sm' : 'text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white'
             }`}
           >
             Email &amp; Password
@@ -281,7 +342,7 @@ function LoginContent() {
             type="button"
             onClick={() => { setAuthMode('otp'); setError(''); }}
             className={`flex-1 py-1.5 rounded-lg transition-all ${
-              authMode === 'otp' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-900'
+              authMode === 'otp' ? 'bg-white dark:bg-[#081E37] text-gray-900 dark:text-white shadow-sm' : 'text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white'
             }`}
           >
             OTP Login
@@ -289,15 +350,15 @@ function LoginContent() {
         </div>
 
         {error && (
-          <div className="mb-5 p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-600 flex items-center gap-2">
+          <div className="mb-5 p-3 rounded-xl bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800/50 text-xs text-red-600 dark:text-red-400 flex items-center gap-2">
             <AlertCircle size={15} className="shrink-0" />
             <span>{error}</span>
           </div>
         )}
 
         {successMsg && (
-          <div className="mb-5 p-3 rounded-xl bg-teal-50 border border-teal-200 text-xs text-teal-800 flex items-center gap-2">
-            <CheckCircle2 size={15} className="shrink-0 text-[#0E9E83]" />
+          <div className="mb-5 p-3 rounded-xl bg-teal-50 dark:bg-teal-900/20 border border-teal-200 dark:border-teal-800/50 text-xs text-teal-800 dark:text-teal-400 flex items-center gap-2">
+            <CheckCircle2 size={15} className="shrink-0 text-[#0E9E83] dark:text-teal-400" />
             <span>{successMsg}</span>
           </div>
         )}
@@ -305,17 +366,17 @@ function LoginContent() {
         {authMode === 'password' ? (
           <form onSubmit={handlePasswordSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5">
+              <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-slate-300 mb-1.5">
                 Email Address
               </label>
               <div className="relative">
-                <Mail size={16} className="absolute left-3.5 top-3.5 text-gray-400" />
+                <Mail size={16} className="absolute left-3.5 top-3.5 text-gray-400 dark:text-slate-500" />
                 <input
                   type="email"
                   value={email}
                   onChange={e => setEmail(e.target.value)}
                   placeholder="name@example.com"
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#0E9E83]"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950/60 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20"
                   required
                 />
               </div>
@@ -330,21 +391,28 @@ function LoginContent() {
               <div className="relative">
                 <Lock size={16} className="absolute left-3.5 top-3.5 text-gray-400" />
                 <input
-                  type="password"
+                  type={passwordVisible ? 'text' : 'password'}
                   value={password}
                   onChange={e => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#0E9E83]"
+                  className="w-full pl-10 pr-11 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950/60 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20"
                   required
                 />
+                <button
+                  type="button"
+                  onClick={() => setPasswordVisible(visible => !visible)}
+                  aria-label={passwordVisible ? 'Hide password' : 'Show password'}
+                  className="absolute right-3.5 top-3 text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 transition-colors"
+                >
+                  {passwordVisible ? <EyeOff size={16} /> : <Eye size={16} />}
+                </button>
               </div>
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 rounded-full font-bold text-white text-sm shadow-lg flex items-center justify-center gap-2 transition-transform hover:-translate-y-0.5 disabled:opacity-50 mt-5"
-              style={{ background: '#0E9E83' }}
+              className="w-full py-3.5 rounded-xl font-bold text-slate-950 text-sm shadow-lg shadow-teal-500/20 flex items-center justify-center gap-2 transition-all hover:-translate-y-0.5 hover:shadow-teal-500/30 disabled:opacity-50 mt-5 bg-gradient-to-r from-teal-500 to-emerald-500"
             >
               <span>{loading ? 'Authenticating...' : 'Sign In with Password'}</span>
               <ArrowRight size={16} />
@@ -355,19 +423,19 @@ function LoginContent() {
             {!otpSent ? (
               <form onSubmit={handleSendOtp} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5">
-                    Enter Email for Verification Code
-                  </label>
-                  <div className="relative">
-                    <Mail size={16} className="absolute left-3.5 top-3.5 text-gray-400" />
-                    <input
-                      type="email"
-                      value={email}
-                      onChange={e => setEmail(e.target.value)}
-                      placeholder="name@example.com"
-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#0E9E83]"
-                      required
-                    />
+                <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-slate-300 mb-1.5">
+                  Enter Email for Verification Code
+                </label>
+                <div className="relative">
+                  <Mail size={16} className="absolute left-3.5 top-3.5 text-gray-400 dark:text-slate-500" />
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={e => setEmail(e.target.value)}
+                    placeholder="name@example.com"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950/60 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20"
+                    required
+                  />
                   </div>
                 </div>
 
@@ -375,7 +443,7 @@ function LoginContent() {
                   type="submit"
                   disabled={loading}
                   className="w-full py-3 rounded-full font-bold text-white text-sm shadow flex items-center justify-center gap-2"
-                  style={{ background: '#0B2545' }}
+                  style={{ background: '#0D9488' }}
                 >
                   <KeyRound size={15} />
                   <span>{loading ? 'Sending Code...' : 'Send 6-Digit OTP'}</span>
@@ -384,18 +452,18 @@ function LoginContent() {
             ) : (
               <form onSubmit={handleVerifyOtp} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5">
-                    Enter 6-Digit OTP Sent to Email
-                  </label>
-                  <input
-                    type="text"
-                    maxLength={6}
-                    value={otp}
-                    onChange={e => setOtp(e.target.value)}
-                    placeholder="123456"
-                    className="w-full text-center tracking-widest font-mono text-xl py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-[#0E9E83]"
-                    required
-                  />
+                <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-slate-300 mb-1.5">
+                  Enter 6-Digit OTP Sent to Email
+                </label>
+                <input
+                  type="text"
+                  maxLength={6}
+                  value={otp}
+                  onChange={e => setOtp(e.target.value)}
+                  placeholder="123456"
+                  className="w-full text-center tracking-widest font-mono text-xl py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950/60 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20"
+                  required
+                />
                 </div>
 
                 <button
@@ -411,7 +479,7 @@ function LoginContent() {
                 <button
                   type="button"
                   onClick={() => { setOtpSent(false); setOtp(''); }}
-                  className="w-full text-xs text-gray-500 hover:text-gray-800 py-1"
+                  className="w-full text-xs text-gray-500 dark:text-slate-400 hover:text-gray-800 dark:hover:text-slate-100 py-1"
                 >
                   ← Use different email
                 </button>
@@ -420,7 +488,7 @@ function LoginContent() {
           </div>
         )}
 
-        <div className="mt-6 pt-5 border-t border-gray-100 text-center text-xs text-gray-500">
+        <div className="mt-6 pt-5 border-t border-gray-100 dark:border-slate-800 text-center text-xs text-gray-500 dark:text-slate-400">
           Don&apos;t have an account?{' '}
           <Link href="/signup" className="font-bold hover:underline" style={{ color: '#0E9E83' }}>
             Create one now
@@ -445,13 +513,16 @@ function LoginContent() {
         defaultRole="BUYER"
         onSuccess={() => router.push(redirect)}
       />
+      </div>
+      </div>
     </div>
+    </main>
   );
 }
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div className="p-10 text-center text-gray-400">Loading sign in...</div>}>
+    <Suspense fallback={<div className="p-10 text-center text-gray-400 dark:text-slate-500">Loading sign in...</div>}>
       <LoginContent />
     </Suspense>
   );

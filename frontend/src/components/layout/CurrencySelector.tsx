@@ -47,7 +47,7 @@ export default function CurrencySelector({ variant = 'header' }: Props) {
 
       {open && (
         <div
-          className={`absolute z-50 mt-2 w-52 rounded-xl shadow-2xl bg-white border border-gray-100 overflow-hidden ${
+          className={`absolute z-50 mt-2 w-52 rounded-xl shadow-2xl bg-white dark:bg-[#081E37] border border-gray-100 dark:border-white/10 overflow-hidden ${
             isFooter ? 'bottom-full top-auto mb-2 left-0' : 'top-full left-0'
           }`}
         >
@@ -55,12 +55,12 @@ export default function CurrencySelector({ variant = 'header' }: Props) {
             <button
               key={cur.code}
               onClick={() => { setSelected(cur); setOpen(false) }}
-              className="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors duration-150 hover:bg-gray-50"
-              style={selected.code === cur.code ? { background: 'rgba(14,158,131,0.08)', color: '#0E9E83', fontWeight: 500 } : { color: '#374151' }}
+              className="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors duration-150 hover:bg-gray-50 dark:hover:bg-white/10"
+              style={selected.code === cur.code ? { background: 'rgba(14,158,131,0.12)', color: '#0E9E83', fontWeight: 500 } : undefined}
             >
-              <span className="w-5 text-center font-semibold text-gray-500">{cur.symbol}</span>
-              <span>{cur.code}</span>
-              <span className="text-xs text-gray-400 ml-auto">{cur.label}</span>
+              <span className="w-5 text-center font-semibold text-gray-500 dark:text-gray-400">{cur.symbol}</span>
+              <span className={selected.code === cur.code ? 'text-[#0E9E83] dark:text-teal-400' : 'text-gray-700 dark:text-gray-200'}>{cur.code}</span>
+              <span className="text-xs text-gray-400 dark:text-gray-500 ml-auto">{cur.label}</span>
             </button>
           ))}
         </div>

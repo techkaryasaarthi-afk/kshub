@@ -279,7 +279,7 @@ function AdminDashboardContent() {
       <div className="max-w-xl mx-auto px-4 py-20 text-center">
         <div
           className="w-16 h-16 rounded-3xl flex items-center justify-center mx-auto mb-6 text-white shadow-lg"
-          style={{ background: '#0B2545' }}
+          style={{ background: '#0D9488' }}
         >
           <Lock size={32} />
         </div>
@@ -299,8 +299,8 @@ function AdminDashboardContent() {
           </p>
           <button
             onClick={handleDemoAdminLogin}
-            className="w-full py-3 rounded-full text-xs font-bold text-white shadow hover:opacity-95 transition-opacity"
-            style={{ background: '#0B2545' }}
+            className="w-full py-3 rounded-full text-xs font-bold text-[#0F172A] shadow hover:opacity-95 transition-opacity"
+            style={{ background: '#0D9488' }}
           >
             Sign in as Platform Admin (admin@kshub.in)
           </button>
@@ -314,9 +314,9 @@ function AdminDashboardContent() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+    <div className="max-w-[1640px] mx-auto px-4 sm:px-8 py-10">
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-[#0B2545] to-[#123966] rounded-3xl p-8 text-white shadow-xl mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+      <div className="bg-[#F1F5F9] border border-[#E2E8F0] rounded-3xl p-8 text-[#0F172A] shadow-sm mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
         <div>
           <div className="flex items-center gap-2 mb-2">
             <span
@@ -328,7 +328,7 @@ function AdminDashboardContent() {
             <span className="text-xs text-blue-200">Karya Saarthi Core Ops</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold">Control &amp; Moderation Center</h1>
-          <p className="text-xs text-blue-100 mt-1 max-w-xl">
+          <p className="text-xs text-[#475569] mt-1 max-w-xl">
             Audit user listings, verify seller KYC documents, manage platform escrow custody, and track ecosystem revenue.
           </p>
         </div>
@@ -336,13 +336,13 @@ function AdminDashboardContent() {
         <div className="flex items-center gap-3">
           <button
             onClick={refreshCurrentTab}
-            className="px-4 py-2.5 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-white flex items-center gap-2 transition-colors border border-white/10"
+            className="px-4 py-2.5 rounded-full text-xs font-semibold bg-white hover:bg-slate-50 text-[#0F172A] flex items-center gap-2 transition-colors border border-[#CBD5E1]"
           >
             <RefreshCw size={14} /> Refresh
           </button>
           <div className="text-right">
-            <span className="text-xs text-blue-200 block">Logged in as</span>
-            <span className="text-xs font-bold text-white">{user?.name} ({user?.email})</span>
+            <span className="text-xs text-[#475569] block">Logged in as</span>
+            <span className="text-xs font-bold text-[#0F172A]">{user?.name} ({user?.email})</span>
           </div>
         </div>
       </div>
@@ -483,7 +483,7 @@ function AdminDashboardContent() {
                       <button
                         onClick={() => handleApproveProject(p.id)}
                         disabled={loading}
-                        className="px-5 py-2 rounded-full text-xs font-bold text-white shadow flex items-center justify-center gap-1.5 hover:opacity-95 disabled:opacity-50"
+                        className="px-5 py-2 rounded-full text-xs font-bold text-[#0F172A] shadow flex items-center justify-center gap-1.5 hover:opacity-95 disabled:opacity-50"
                         style={{ background: '#0E9E83' }}
                       >
                         <CheckCircle2 size={14} /> Approve &amp; Publish
@@ -544,7 +544,7 @@ function AdminDashboardContent() {
               </select>
               <button
                 onClick={fetchUsers}
-                className="px-4 py-2 rounded-xl text-xs font-bold text-white shadow"
+                className="px-4 py-2 rounded-xl text-xs font-bold text-[#0F172A] shadow"
                 style={{ background: '#0E9E83' }}
               >
                 Search
@@ -706,7 +706,7 @@ function AdminDashboardContent() {
                           <td className="py-3.5 px-4 text-right">
                             <button
                               onClick={() => handleForceReleaseEscrow(o.id)}
-                              className="px-3 py-1.5 rounded-lg text-xs font-bold text-white shadow hover:opacity-95"
+                              className="px-3 py-1.5 rounded-lg text-xs font-bold text-[#0F172A] shadow hover:opacity-95"
                               style={{ background: '#0E9E83' }}
                             >
                               Force Release (90%)
@@ -780,8 +780,8 @@ function AdminDashboardContent() {
                             {pr.status === 'PENDING' && (
                               <button
                                 onClick={() => setPayoutProcessModal(pr)}
-                                className="px-3.5 py-1.5 rounded-lg text-xs font-bold text-white shadow"
-                                style={{ background: '#0B2545' }}
+                                className="px-3.5 py-1.5 rounded-lg text-xs font-bold text-[#0F172A] shadow"
+                                style={{ background: '#0D9488' }}
                               >
                                 Process Transfer
                               </button>
@@ -913,7 +913,7 @@ function AdminDashboardContent() {
               <button
                 onClick={handleRejectProject}
                 disabled={loading}
-                className="px-5 py-2 rounded-full text-xs font-bold text-white bg-red-600 hover:bg-red-700 shadow"
+                className="px-5 py-2 rounded-full text-xs font-bold text-[#0F172A] bg-red-600 hover:bg-red-700 shadow"
               >
                 Confirm Rejection
               </button>
@@ -954,7 +954,7 @@ function AdminDashboardContent() {
               <button
                 onClick={handleProcessPayout}
                 disabled={loading}
-                className="px-5 py-2 rounded-full text-xs font-bold text-white shadow"
+                className="px-5 py-2 rounded-full text-xs font-bold text-[#0F172A] shadow"
                 style={{ background: '#0E9E83' }}
               >
                 Mark as Transferred

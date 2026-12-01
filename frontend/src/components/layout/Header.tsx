@@ -1,502 +1,619 @@
-'use client'
+'use client';
 
-import { useState, useEffect, useCallback, Suspense } from 'react'
-import Link from 'next/link'
-import Image from 'next/image'
-import { usePathname } from 'next/navigation'
+import { useState, useEffect, Suspense } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import {
-  Phone,
-  Mail,
-  Globe,
-  Heart,
-  ShoppingBag,
-  Bell,
   Menu,
   X,
-  ChevronDown,
-  Sparkles,
-  Zap,
-  CheckCircle2,
+  Heart,
+  ShoppingBag,
   Sun,
   Moon,
-} from 'lucide-react'
-import SearchBar from './SearchBar'
-import CategoryDropdown from './CategoryDropdown'
-import ProfileDropdown from './ProfileDropdown'
-import EstimateModal from './EstimateModal'
-import { useCountry } from '@/context/CountryContext'
-import { useAuth } from '@/context/AuthContext'
-import { useTheme } from '@/context/ThemeContext'
-import { useLanguage } from '@/context/LanguageContext'
+  Globe,
+  ChevronDown,
+  Gift,
+  ArrowRight,
+  Zap,
+  Search,
+  LogIn,
+} from 'lucide-react';
+import { useAuth } from '@/context/AuthContext';
+import { useTheme } from '@/context/ThemeContext';
+import { useCountry } from '@/context/CountryContext';
+import { useLanguage } from '@/context/LanguageContext';
+import SearchBar from './SearchBar';
+import CategoryDropdown from './CategoryDropdown';
+import ProfileDropdown from './ProfileDropdown';
+import CountrySelectorModal from './CountrySelectorModal';
+import ReferEarnModal from './ReferEarnModal';
+import { ApiService } from '@/services/api.service';
 
-function RouteWatcher({ onClose, onPathChange }: { onClose: () => void; onPathChange: (p: string) => void }) {
-  const pathname = usePathname()
-  useEffect(() => {
-    onClose()
-    if (pathname) onPathChange(pathname)
-  }, [pathname, onClose, onPathChange])
-  return null
-}
+function HeaderContent() {
+  const pathname = usePathname();
+  const { user } = useAuth();
+  const { theme, toggleTheme } = useTheme();
+  const { selectedCountry, selectedCurrency, isCountryModalOpen, setIsCountryModalOpen } = useCountry();
+  const { t } = useLanguage();
 
-const mainNavLinks = [
-  { label: 'Home', href: '/' },
-  { label: 'About Us', href: '/about' },
-  { label: 'How It Works', href: '/how-it-works' },
-]
+  const [itemCount, setItemCount] = useState(0);
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileCatOpen, setMobileCatOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [activeSearchFilter, setActiveSearchFilter] = useState<'all' | 'resources' | 'categories' | 'pages'>('all');
+  const [activeSearchIndex, setActiveSearchIndex] = useState(0);
+  const [resourceSearchResults, setResourceSearchResults] = useState<Array<{ label: string; href: string; group: string }>>([]);
+  const [isDiscountClaimed, setIsDiscountClaimed] = useState(false);
+  const [toastMessage, setToastMessage] = useState('');
+  const [signInPressed, setSignInPressed] = useState(false);
 
-export default function Header() {
-  const [currentPath, setCurrentPath] = useState('/')
-  const [scrolled, setScrolled] = useState(false)
-  const [mobileOpen, setMobileOpen] = useState(false)
-  const [estimateOpen, setEstimateOpen] = useState(false)
-  const [toastMessage, setToastMessage] = useState('')
-
-  const {
-    selectedCountry,
-    selectedCurrency,
-    setIsCountryModalOpen,
-    setIsReferModalOpen,
-    claimDiscount,
-    isDiscountClaimed,
-  } = useCountry()
-  const { user, isLoggedIn } = useAuth()
-  const { theme, toggleTheme } = useTheme()
-  const { t } = useLanguage()
-
-  const handleCloseMobile = useCallback(() => {
-    setMobileOpen(false)
-  }, [])
+  const trackHeaderNav = () => {
+    if (typeof window !== 'undefined') {
+      sessionStorage.setItem('ks_nav_source', 'header');
+    }
+  };
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    const readCart = () => {
+      try {
+        const stored = localStorage.getItem('ks_cart');
+        const arr = stored ? JSON.parse(stored) : [];
+        setItemCount(Array.isArray(arr) ? arr.length : 0);
+      } catch {
+        setItemCount(0);
+      }
+    };
+    readCart();
+    window.addEventListener('storage', readCart);
+    window.addEventListener('ks_cart_change', readCart);
+    return () => {
+      window.removeEventListener('storage', readCart);
+      window.removeEventListener('ks_cart_change', readCart);
+    };
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (toastMessage) {
+      const id = setTimeout(() => setToastMessage(''), 3500);
+      return () => clearTimeout(id);
+    }
+  }, [toastMessage]);
 
   const handleClaimOffer = () => {
-    const code = claimDiscount()
-    setToastMessage(`✓ 20% OFF coupon ${code} applied! Copied to clipboard.`)
-    setTimeout(() => setToastMessage(''), 3500)
-  }
+    setIsDiscountClaimed(true);
+    setToastMessage('🎉 Offer Claimed! Use code KSHUB20 at checkout for 20% OFF.');
+  };
+
+  const navLinks = [
+    { href: '/', label: t('nav.home', 'Home') },
+    { href: '/how-it-works', label: t('nav.how_it_works', 'How It Works') },
+    { href: '/about', label: t('nav.about', 'About Us') },
+  ];
+
+  const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((o) => !o);
+      } else if (e.key === 'Escape') {
+        setSearchOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  useEffect(() => {
+    if (!searchOpen || searchQuery.trim().length < 2) {
+      return;
+    }
+    let active = true;
+    const timer = window.setTimeout(() => {
+      ApiService.getSearchSuggestions(searchQuery)
+        .then((projects) => {
+          if (active) {
+            setResourceSearchResults(projects.map((project) => ({
+              label: project.title,
+              href: `/project/${project.slug}`,
+              group: project.category?.name || 'Resource',
+            })));
+          }
+        })
+        .catch((error) => {
+          console.error('Resource search failed:', error);
+          if (active) setResourceSearchResults([]);
+        });
+    }, 160);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
+  }, [searchOpen, searchQuery]);
+
+  const SEARCH_LINKS = [
+    { label: 'Explore All Resources', href: '/explore', group: 'Marketplace' },
+    { label: 'All Categories', href: '/categories', group: 'Marketplace' },
+    { label: 'Academic Theses', href: '/category/academic', group: 'Category' },
+    { label: 'Tech & Coding', href: '/category/tech-coding', group: 'Category' },
+    { label: 'Business Models', href: '/category/business', group: 'Category' },
+    { label: 'UI/UX Design Kits', href: '/category/design', group: 'Category' },
+    { label: 'Research Papers', href: '/category/research', group: 'Category' },
+    { label: 'Trending Assets', href: '/trending', group: 'Marketplace' },
+    { label: 'How It Works', href: '/how-it-works', group: 'Help' },
+    { label: 'About Karya Saarthi', href: '/about', group: 'Company' },
+  ];
+  const matchingLinks = SEARCH_LINKS.filter((link) =>
+    link.label.toLowerCase().includes(searchQuery.trim().toLowerCase())
+  );
+  const allSearchResults = [
+    ...(searchQuery.trim().length >= 2 ? resourceSearchResults : []),
+    ...matchingLinks,
+  ];
+  const searchResults = allSearchResults.filter((result) => {
+    const matchesText = !searchQuery.trim() || result.label.toLowerCase().includes(searchQuery.trim().toLowerCase());
+    const matchesFilter = activeSearchFilter === 'all'
+      || (activeSearchFilter === 'resources' && resourceSearchResults.some((resource) => resource.href === result.href))
+      || (activeSearchFilter === 'categories' && result.group === 'Category')
+      || (activeSearchFilter === 'pages' && result.group !== 'Category' && !resourceSearchResults.some((resource) => resource.href === result.href));
+    return matchesText && matchesFilter;
+  });
+
+  const highlightSearchMatch = (label: string) => {
+    const query = searchQuery.trim();
+    if (!query) return label;
+    const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return label.split(new RegExp(`(${escaped})`, 'ig')).map((part, index) =>
+      part.toLowerCase() === query.toLowerCase()
+        ? <mark key={`${part}-${index}`} className="rounded bg-teal-200/70 text-teal-900 dark:bg-teal-400/20 dark:text-teal-200">{part}</mark>
+        : part
+    );
+  };
+
+  const handleSignInMouseDown = () => setSignInPressed(true);
+  const handleSignInMouseUp = () => setSignInPressed(false);
+  const handleSignInMouseLeave = () => setSignInPressed(false);
+
+  const isSignInActive = pathname === '/login' || pathname === '/signup';
+  const isRequestResourceActive = pathname === '/post-project';
 
   return (
     <>
-      <Suspense fallback={null}>
-        <RouteWatcher onClose={handleCloseMobile} onPathChange={setCurrentPath} />
-      </Suspense>
+      {/* ============================================================ */}
+      {/* TIER 1: Slim Announcement & Utility Bar (36px)               */}
+      {/* ============================================================ */}
+      <div className="bg-teal-50/80 text-teal-800 border-b border-teal-200/60 dark:bg-slate-900/90 dark:text-teal-300 dark:border-slate-800">
+        <div className="w-full max-w-[1640px] mx-auto min-h-9 px-3 sm:px-8 lg:px-12 py-1 flex items-center justify-between gap-2 sm:gap-3 text-[11px] sm:text-xs">
+          {/* Left: Refer & Earn */}
+          <Link
+            href="/referral"
+            onClick={trackHeaderNav}
+            className="group flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/70 hover:bg-emerald-500/10 border border-emerald-200 hover:border-emerald-400/60 text-emerald-700 hover:text-emerald-800 dark:bg-white/5 dark:hover:bg-emerald-500/15 dark:border-white/10 dark:hover:border-emerald-400/50 dark:text-emerald-300 dark:hover:text-emerald-200 font-bold tracking-wide transition-all whitespace-nowrap"
+          >
+            <Gift size={13} className="text-emerald-600 dark:text-emerald-400 group-hover:rotate-12 transition-transform" />
+            <span className="uppercase text-[10px] sm:text-[11px] font-black">Refer & Earn Program</span>
+            <ArrowRight size={12} className="transition-transform group-hover:translate-x-0.5" />
+          </Link>
 
-      <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-200 ${
-          scrolled ? 'shadow-lg shadow-black/10' : ''
-        }`}
-      >
-        {/* ============================================================ */}
-        {/* TIER 1: Top Notification Bar (Refer & Earn + 20% OFF Promo) */}
-        {/* ============================================================ */}
-        <div className="bg-[#061528] text-white border-b border-white/10 py-1.5 px-3 sm:px-6">
-          <div className="max-w-[1440px] mx-auto flex items-center justify-between text-[11px] sm:text-xs">
-            {/* Left: Refer & Earn Pill */}
+          {/* Center: Promo ticker */}
+          <div className="hidden md:flex items-center gap-2.5 min-w-0">
+            <span className="w-2 h-2 rounded-full bg-[#F59E0B] animate-pulse shrink-0" />
+            <span className="text-slate-600 dark:text-slate-300 truncate">
+              Festive Offer: <strong className="text-amber-600 dark:text-[#FBBF24] font-black">Flat 20% OFF</strong> on Premium Research Papers, Codebases & Templates
+            </span>
             <button
-              onClick={() => setIsReferModalOpen(true)}
-              className="flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#042435]/90 border border-[#00E5FF]/40 text-[#00E5FF] hover:bg-[#00E5FF]/10 font-bold tracking-wide transition-all group shadow-[0_0_12px_rgba(0,229,255,0.15)] text-left"
+              onClick={handleClaimOffer}
+              className="shrink-0 bg-[#F59E0B] hover:bg-[#D97706] text-white font-extrabold text-[10px] sm:text-[11px] px-3 py-1 rounded-full shadow-sm transition-transform hover:-translate-y-0.5"
             >
-              <span className="text-yellow-400">⭐</span>
-              <span className="uppercase text-[11px] font-black">REFER &amp; EARN PROGRAM &rarr;</span>
+              {isDiscountClaimed ? 'CLAIMED ✓' : 'CLAIM 20% OFF →'}
+            </button>
+          </div>
+
+          {/* Right: Global selector */}
+          <button
+            onClick={() => setIsCountryModalOpen(true)}
+            className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-teal-500/30 bg-teal-500/10 hover:bg-teal-500/20 hover:border-teal-400/60 px-2.5 sm:px-3.5 py-1 text-[10px] sm:text-xs font-semibold text-slate-800 dark:text-slate-100 shadow-2xs transition-all duration-200 cursor-pointer"
+            aria-label="Select country and currency"
+            aria-expanded={isCountryModalOpen}
+          >
+            <Globe size={14} className="text-teal-600 dark:text-teal-400 shrink-0" />
+            <span className="font-bold whitespace-nowrap">{selectedCountry.code} <span className="hidden sm:inline">•</span> {selectedCurrency.symbol} {selectedCurrency.code}</span>
+            <span className="hidden sm:inline-flex rounded-full bg-teal-600/15 dark:bg-teal-400/15 text-teal-700 dark:text-teal-300 px-2 py-0.5 text-[11px] font-bold whitespace-nowrap">
+              195+ Countries
+            </span>
+            <ChevronDown size={12} className={`transition-transform duration-200 ${isCountryModalOpen ? 'rotate-180' : ''}`} />
+          </button>
+        </div>
+      </div>
+
+      {/* Claim toast */}
+      {toastMessage && (
+        <div className="bg-emerald-600 text-white text-xs font-bold py-1.5 px-4 text-center animate-in fade-in slide-in-from-top-1 duration-150">
+          {toastMessage}
+        </div>
+      )}
+
+      {/* ============================================================ */}
+      {/* TIER 2: Sticky Glassmorphic Main Navbar (72px)               */}
+      {/* ============================================================ */}
+      <header
+        className={`sticky top-0 z-50 backdrop-blur-xl bg-white/90 dark:bg-[#07111A]/90 border-b border-slate-200/80 dark:border-slate-800/80 shadow-sm transition-all duration-300 ${scrolled ? 'shadow-md' : ''}`}
+      >
+        <div className="w-full max-w-[1640px] mx-auto h-[72px] px-3 sm:px-8 lg:px-12 flex items-center justify-between gap-2 lg:gap-4">
+          {/* Left: Brand */}
+          <Link href="/" onClick={trackHeaderNav} className="flex items-center gap-2.5 shrink-0 group">
+            <div className="relative w-10 h-10 rounded-full overflow-hidden ring-2 ring-emerald-500/30 bg-white shadow-sm transition-transform group-hover:scale-105">
+              <Image src="/images/ks-hub-logo.jpg" alt="KS Hub Logo" fill sizes="40px" className="object-cover" />
+            </div>
+            <div className="leading-tight">
+              <span className="block text-base font-black text-[#0F172A] dark:text-white tracking-tight">KS Hub</span>
+              <span className="block text-[10px] text-slate-500 dark:text-slate-400 font-medium">A product by Karya Saarthi</span>
+            </div>
+          </Link>
+
+          {/* Center-Left: Nav links */}
+          <nav className="hidden lg:flex items-center gap-1 shrink-0">
+            {navLinks.map(l => (
+              <div key={l.href} className="flex items-center relative">
+                <Link
+                  href={l.href}
+                  onClick={trackHeaderNav}
+                  className={`relative px-3.5 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
+                    isActive(l.href)
+                      ? 'bg-teal-500/12 text-teal-700 dark:text-teal-300 font-semibold border border-teal-500/25 shadow-sm shadow-teal-500/10'
+                      : 'text-slate-600 dark:text-slate-300 hover:text-teal-700 hover:bg-slate-100/80 dark:hover:bg-white/5 hover:border-transparent'
+                  }`}
+                >
+                  {l.label}
+                  {isActive(l.href) && (
+                    <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-teal-500 animate-pulse-glow" aria-hidden="true" />
+                  )}
+                </Link>
+                {l.href === '/' && <CategoryDropdown variant="light" label="Categories" />}
+              </div>
+            ))}
+          </nav>
+
+          {/* Right: Actions */}
+          <div className="flex items-center gap-0.5 sm:gap-1 shrink-0">
+            <button
+              type="button"
+              onClick={() => { setSearchOpen(true); setActiveSearchFilter('all'); }}
+              className="inline-flex items-center gap-2.5 rounded-full border border-slate-200/90 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900/90 hover:border-teal-500/60 hover:bg-white dark:hover:bg-slate-800 px-3.5 py-1.5 text-xs text-slate-500 dark:text-slate-400 transition-all cursor-pointer"
+              title="Search (⌘K)"
+              aria-label="Open search"
+            >
+              <Search size={15} />
+              <span className="hidden md:inline whitespace-nowrap">Quick search...</span>
+              <kbd className="hidden sm:inline-flex items-center rounded border border-slate-300/80 dark:border-slate-700 bg-white/70 dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-semibold text-slate-500 dark:text-slate-400">⌘K</kbd>
             </button>
 
-            {/* Right: Festive Offer Promo */}
-            <div className="flex items-center gap-2.5">
-              <span className="w-2 h-2 rounded-full bg-[#FFB800] animate-pulse"></span>
-              <span
-                onClick={handleClaimOffer}
-                className="text-white/90 text-xs hover:text-white cursor-pointer hidden sm:inline"
-              >
-                Festive Offer: <strong className="text-[#FFB800] font-black">Flat 20% OFF</strong> on All Project &amp; Software Solutions
-              </span>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-amber-300 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
+              title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            >
+              {theme === 'dark' ? <Sun size={17} className="text-amber-400" /> : <Moon size={17} />}
+            </button>
 
-              <button
-                onClick={handleClaimOffer}
-                className="bg-[#FFB800] hover:bg-[#FFA500] text-black font-extrabold text-[10px] sm:text-[11px] px-3 py-1 rounded-full shadow-sm transition-transform hover:scale-105"
-              >
-                {isDiscountClaimed ? 'CLAIMED 20% OFF ✓' : 'CLAIM 20% OFF →'}
-              </button>
-            </div>
-          </div>
-        </div>
+            <Link
+              href="/wishlist"
+              onClick={trackHeaderNav}
+              className="hidden sm:flex w-9 h-9 rounded-full items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10 hover:text-rose-500 transition-colors"
+              aria-label="Wishlist"
+              title="Wishlist"
+            >
+              <Heart size={18} />
+            </Link>
 
-        {/* Claim Toast Notice */}
-        {toastMessage && (
-          <div className="bg-teal-600 text-white text-xs font-bold py-1.5 px-4 text-center animate-in fade-in slide-in-from-top-1 duration-150">
-            {toastMessage}
-          </div>
-        )}
-
-        {/* ============================================================ */}
-        {/* TIER 2: Sub-top Utility Bar (Contacts + 195 Countries Selector) */}
-        {/* ============================================================ */}
-        <div className="bg-[#081E37] text-white/90 border-b border-white/10 py-1.5 px-3 sm:px-6">
-          <div className="max-w-[1440px] mx-auto flex items-center justify-between flex-wrap gap-2">
-            {/* Left: Phone & Support Email (Side-by-side matching reference photo) */}
-            <div className="flex items-center gap-2 sm:gap-3 text-xs font-semibold">
-              <a
-                href="tel:+918595025753"
-                className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#00E5FF]/40 text-white hover:text-[#00E5FF] transition-all group shadow-xs"
-                title="Call Karya Saarthi Support"
-              >
-                <div className="w-4 h-4 rounded-full bg-[#0E9E83]/30 text-[#00E5FF] flex items-center justify-center shrink-0">
-                  <Phone size={10} />
-                </div>
-                <span>+91-8595025753</span>
-              </a>
-
-              <a
-                href="mailto:support@karyasaarthi.com"
-                className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#00E5FF]/40 text-white hover:text-[#00E5FF] transition-all group shadow-xs"
-                title="Email Karya Saarthi Support"
-              >
-                <div className="w-4 h-4 rounded-full bg-[#0E9E83]/30 text-[#00E5FF] flex items-center justify-center shrink-0">
-                  <Mail size={10} />
-                </div>
-                <span>support@karyasaarthi.com</span>
-              </a>
-            </div>
-
-            {/* Right: 195 Country & Currency & Language Dropdown */}
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => setIsCountryModalOpen(true)}
-                className="flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-white/15 px-3 py-1 rounded-full text-xs font-medium text-white transition-all hover:border-[#00E5FF]/40 shadow-xs"
-                aria-label="Select Country and Currency"
-              >
-                <Globe size={13} className="text-[#00E5FF]" />
-                <span className="font-bold">{selectedCountry.code} {selectedCountry.name}</span>
-                <span className="text-[#FFB800] font-mono font-bold">
-                  ({selectedCurrency.symbol} {selectedCurrency.code})
+            <Link
+              href="/cart"
+              onClick={trackHeaderNav}
+              className="relative w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
+              aria-label={`Cart with ${itemCount} items`}
+              title="Cart"
+            >
+              <ShoppingBag size={18} />
+              {itemCount > 0 && (
+                <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-[16px] px-1 rounded-full bg-emerald-600 text-white text-[9px] font-black flex items-center justify-center ring-2 ring-white dark:ring-slate-900 animate-in zoom-in-95 duration-150">
+                  {itemCount > 9 ? '9+' : itemCount}
                 </span>
-                <span className="text-[#00E5FF] text-[11px] font-semibold underline underline-offset-1 flex items-center gap-0.5">
-                  195 Countries
-                  <ChevronDown size={11} />
-                </span>
-              </button>
-            </div>
-          </div>
-        </div>
+              )}
+            </Link>
 
-        {/* ============================================================ */}
-        {/* TIER 3: Main Navbar (Light / Dark Mode Adaptive)             */}
-        {/* ============================================================ */}
-        <div className="bg-white dark:bg-[#0B2545] border-b border-gray-100 dark:border-white/10 shadow-sm transition-colors duration-200">
-          <div className="max-w-[1440px] mx-auto px-3 sm:px-6">
-            <div className="flex items-center justify-between gap-2 lg:gap-4 h-16">
-              
-              {/* Left: Brand Logo & Links */}
-              <div className="flex items-center gap-4 lg:gap-6 shrink-0">
-                <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
-                  <div className="relative w-10 h-10 rounded-full overflow-hidden ring-2 ring-[#00E5FF]/30 bg-white shadow-sm shrink-0 transition-transform group-hover:scale-105">
-                    <Image
-                      src="/images/ks-hub-logo.jpg"
-                      alt="KS Hub Official Logo"
-                      fill
-                      className="object-cover"
-                      sizes="40px"
-                      priority
-                    />
-                  </div>
-                  <div className="flex flex-col leading-tight">
-                    <div className="flex items-baseline">
-                      <span className="text-[#0B2545] dark:text-white font-black text-xl tracking-tight">KS</span>
-                      <span className="text-[#D9A62E] font-black text-xl tracking-tight ml-1">Hub</span>
-                    </div>
-                    <span className="text-[10px] text-gray-500 dark:text-gray-400 font-medium tracking-normal">
-                      A product by Karya Saarthi
-                    </span>
-                  </div>
-                </Link>
-
-                {/* Primary Desktop Nav Links with Glowing Cyan Pill for Active Link */}
-                <nav className="hidden lg:flex items-center gap-1.5 xl:gap-2">
-                  <Link
-                    href="/"
-                    className={`text-xs lg:text-[13px] px-3.5 py-1.5 rounded-full transition-all whitespace-nowrap ${
-                      currentPath === '/'
-                        ? 'bg-[#00E5FF]/15 text-[#00E5FF] border border-[#00E5FF]/30 font-bold shadow-[0_0_12px_rgba(0,229,255,0.2)]'
-                        : 'text-gray-700 dark:text-gray-200 hover:text-[#0B2545] dark:hover:text-white hover:bg-gray-100/70 dark:hover:bg-white/10 font-semibold'
-                    }`}
-                  >
-                    {t('nav.home', 'Home')}
-                  </Link>
-                  <Link
-                    href="/about"
-                    className={`text-xs lg:text-[13px] px-3.5 py-1.5 rounded-full transition-all whitespace-nowrap ${
-                      currentPath === '/about'
-                        ? 'bg-[#00E5FF]/15 text-[#00E5FF] border border-[#00E5FF]/30 font-bold shadow-[0_0_12px_rgba(0,229,255,0.2)]'
-                        : 'text-gray-700 dark:text-gray-200 hover:text-[#0B2545] dark:hover:text-white hover:bg-gray-100/70 dark:hover:bg-white/10 font-semibold'
-                    }`}
-                  >
-                    {t('nav.about', 'About Us')}
-                  </Link>
-                  <Link
-                    href="/how-it-works"
-                    className={`text-xs lg:text-[13px] px-3.5 py-1.5 rounded-full transition-all whitespace-nowrap ${
-                      currentPath === '/how-it-works'
-                        ? 'bg-[#00E5FF]/15 text-[#00E5FF] border border-[#00E5FF]/30 font-bold shadow-[0_0_12px_rgba(0,229,255,0.2)]'
-                        : 'text-gray-700 dark:text-gray-200 hover:text-[#0B2545] dark:hover:text-white hover:bg-gray-100/70 dark:hover:bg-white/10 font-semibold'
-                    }`}
-                  >
-                    {t('nav.how_it_works', 'How It Works')}
-                  </Link>
-                  <CategoryDropdown variant="light" label={t('nav.categories', 'Categories')} />
-                </nav>
+            {user && (
+              <div className="hidden sm:block">
+                <ProfileDropdown variant="light" />
               </div>
+            )}
 
-              {/* Center / Space: Compact Search Bar */}
-              <div className="hidden md:flex flex-1 items-center justify-center px-2 lg:px-4">
+            {/* Request Resource Button - Dynamic gradient with hover/active states */}
+            <Link
+              href="/post-project"
+              onClick={trackHeaderNav}
+              aria-label="Request a resource"
+              title="Request a resource"
+              className={`ml-1 hidden sm:flex items-center gap-1.5 font-semibold text-xs sm:text-sm rounded-full px-4 lg:px-5 py-2.5 shadow-sm transition-all duration-200 whitespace-nowrap relative overflow-hidden ${isRequestResourceActive ? 'bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-950 font-bold shadow-teal-500/25' : 'bg-gradient-to-r from-teal-500 to-emerald-500 text-slate-950 hover:from-amber-400 hover:to-yellow-500 hover:shadow-teal-500/25 hover:-translate-y-0.5'}`}
+            >
+              <Zap size={15} className="fill-current" />
+              <span className="hidden xl:inline whitespace-nowrap">{t('nav.estimate', 'Request Resource')}</span>
+            </Link>
+
+            {/* Sign In Button - Click/active state color transformation */}
+            {!user && (
+              <Link
+                href="/login"
+                onClick={trackHeaderNav}
+                className={`hidden sm:flex items-center gap-1.5 px-4 lg:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 whitespace-nowrap border-2 ${
+                  isSignInActive || signInPressed
+                    ? 'bg-gradient-to-r from-teal-600 to-emerald-600 text-white border-transparent shadow-md shadow-teal-500/25 scale-[0.98]'
+                    : 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 hover:border-teal-500 hover:bg-teal-50 hover:text-teal-700 dark:hover:border-teal-400 dark:hover:bg-teal-950/70 dark:hover:text-teal-300'
+                }`}
+                onMouseDown={handleSignInMouseDown}
+                onMouseUp={handleSignInMouseUp}
+                onMouseLeave={handleSignInMouseLeave}
+              >
+                <LogIn size={14} className="fill-current" />
+                <span>{t('nav.sign_in', 'Sign In')}</span>
+              </Link>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen(true)}
+              className="lg:hidden w-9 h-9 rounded-full flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
+              aria-label="Open menu"
+            >
+              <Menu size={20} />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* ============================================================ */}
+      {/* Command Palette Search Modal (⌘K)                            */}
+      {/* ============================================================ */}
+      {searchOpen && (
+        <div className="fixed inset-0 z-[70] flex items-start justify-center px-4 pt-16 sm:pt-24">
+          <div className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onClick={() => setSearchOpen(false)} />
+          <div className="relative w-full max-w-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-3xl border border-teal-500/25 shadow-[0_24px_80px_-24px_rgba(13,148,136,0.35)] overflow-hidden animate-in fade-in zoom-in-95 duration-200 motion-reduce:animate-none">
+            <div className="flex items-center gap-3 px-5 sm:px-6 py-4 border-b border-slate-200/80 dark:border-slate-700/80">
+              <Search size={18} className="text-slate-400 shrink-0" />
+              <input
+                id="ks-command-search"
+                autoFocus
+                type="text"
+                value={searchQuery}
+                onChange={(e) => { setSearchQuery(e.target.value); setActiveSearchIndex(0); }}
+                aria-label="Search resources, categories, and pages"
+                onKeyDown={(e) => {
+                  if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    setActiveSearchIndex((index) => searchResults.length ? Math.min(index + 1, searchResults.length - 1) : 0);
+                  } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    setActiveSearchIndex((index) => Math.max(index - 1, 0));
+                  } else if (e.key === 'Enter' && searchResults[activeSearchIndex]) {
+                    e.preventDefault();
+                    window.location.assign(searchResults[activeSearchIndex].href);
+                    setSearchOpen(false);
+                  }
+                }}
+                placeholder="Search resources, categories, pages..."
+                className="flex-1 bg-transparent outline-none text-sm text-slate-900 dark:text-white placeholder:text-slate-400"
+                aria-controls="ks-command-search-results"
+                aria-activedescendant={searchResults[activeSearchIndex] ? `ks-command-result-${activeSearchIndex}` : undefined}
+              />
+              <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[10px] font-semibold text-slate-500 dark:text-slate-300">ESC</kbd>
+            </div>
+
+            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar px-5 sm:px-6 py-3 border-b border-slate-100 dark:border-slate-800">
+              <span className="text-[11px] font-semibold text-slate-400 shrink-0">Show</span>
+              {[
+                ['all', 'All'],
+                ['resources', 'Resources'],
+                ['categories', 'Categories'],
+                ['pages', 'Pages'],
+              ].map(([filter, label]) => (
+                <button
+                  key={filter}
+                  type="button"
+                  onClick={() => { setActiveSearchFilter(filter as typeof activeSearchFilter); setActiveSearchIndex(0); }}
+                  className={`shrink-0 rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-colors ${activeSearchFilter === filter ? 'border-teal-500 bg-teal-500/10 text-teal-700 dark:text-teal-300' : 'border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-300 hover:border-teal-400/60'}`}
+                >
+                  {label}
+                </button>
+              ))}
+              <span className="ml-1 text-[11px] font-semibold text-slate-400 shrink-0">Quick categories</span>
+              {['Academic', 'Tech & Coding', 'Business', 'Design', 'Research'].map((tag) => (
+                <button
+                  key={tag}
+                  type="button"
+                  onClick={() => { setSearchQuery(tag); setActiveSearchFilter('categories'); setActiveSearchIndex(0); }}
+                  className="shrink-0 rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:border-teal-400/60 hover:bg-teal-50 dark:hover:bg-teal-500/10 hover:text-teal-700 dark:hover:text-teal-300 transition-colors"
+                >
+                  {tag}
+                </button>
+              ))}
+            </div>
+
+            <div id="ks-command-search-results" role="listbox" aria-label="Search results" className="max-h-[50vh] overflow-y-auto p-3 sm:p-4">
+              {searchResults.length > 0 ? (
+                searchResults.map((r, index) => (
+                  <Link
+                    key={r.href}
+                    id={`ks-command-result-${index}`}
+                    href={r.href}
+                    onClick={() => { setSearchOpen(false); setSearchQuery(''); trackHeaderNav(); }}
+                    onMouseEnter={() => setActiveSearchIndex(index)}
+                    role="option"
+                    aria-selected={activeSearchIndex === index}
+                    className={`flex items-center justify-between gap-4 px-4 py-3 rounded-2xl border transition-all group ${activeSearchIndex === index ? 'bg-teal-50 border-teal-300/70 shadow-sm shadow-teal-500/10 dark:bg-teal-500/10 dark:border-teal-500/25' : 'border-transparent hover:bg-teal-50/70 dark:hover:bg-white/5'}`}
+                  >
+                    <span className={`text-sm font-semibold ${activeSearchIndex === index ? 'text-teal-700 dark:text-teal-300' : 'text-slate-700 dark:text-slate-200'}`}>{highlightSearchMatch(r.label)}</span>
+                    <span className="rounded-full bg-slate-100 dark:bg-slate-800 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">{r.group}</span>
+                  </Link>
+                ))
+              ) : (
+                <p className="px-3 py-6 text-center text-sm text-slate-400">No results for “{searchQuery}”</p>
+              )}
+            </div>
+
+            <div className="px-5 sm:px-6 py-3 border-t border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between gap-2 text-[11px] text-slate-400">
+              <span>Use ↑ ↓ to navigate</span>
+              <span><kbd className="rounded border border-slate-200 dark:border-slate-700 px-1.5 py-0.5">↵</kbd> to open <span className="mx-1.5">·</span> <kbd className="rounded border border-slate-200 dark:border-slate-700 px-1.5 py-0.5">ESC</kbd> to close</span>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ============================================================ */}
+      {/* Mobile Drawer                                                 */}
+      {/* ============================================================ */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-[60] lg:hidden">
+          <div className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
+          <div className="absolute top-0 right-0 h-full w-[86%] max-w-sm bg-white dark:bg-slate-900 shadow-2xl animate-in slide-in-from-right duration-200 flex flex-col">
+            <div className="flex items-center justify-between px-4 h-16 border-b border-slate-200 dark:border-slate-700">
+              <span className="text-sm font-black text-[#0F172A] dark:text-white">Menu</span>
+              <button
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                className="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10"
+                aria-label="Close menu"
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            <div className="p-4 space-y-4 overflow-y-auto flex-1">
+              <div className="md:hidden">
                 <SearchBar compact={true} />
               </div>
 
-              {/* Right: Saarthi Xpress, WhatsApp, Gmail, Theme Toggle, Auth & Get Estimate */}
-              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                {/* Saarthi Xpress Button */}
-                <button
-                  onClick={() => setEstimateOpen(true)}
-                  className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-black text-black shadow-sm transition-transform hover:scale-105"
-                  style={{ background: '#FFB800' }}
-                >
-                  <span className="w-2 h-2 rounded-full bg-black animate-ping"></span>
-                  <span>{t('nav.express', 'Saarthi Xpress')}</span>
-                </button>
-
-                {/* WhatsApp Button */}
-                <a
-                  href="https://wa.me/918595025753?text=Hi%20Karya%20Saarthi%2C%20I%20need%20assistance%20with%20a%20project"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-full flex items-center justify-center text-white shadow-sm transition-transform hover:scale-110"
-                  style={{ background: '#25D366' }}
-                  title="Chat on WhatsApp (+91-8595025753)"
-                  aria-label="WhatsApp"
-                >
-                  <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
-                    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
-                  </svg>
-                </a>
-
-                {/* Gmail / Mail Button */}
-                <a
-                  href="mailto:support@karyasaarthi.com"
-                  className="w-9 h-9 rounded-full flex items-center justify-center text-white shadow-sm transition-transform hover:scale-110"
-                  style={{ background: '#0B2545' }}
-                  title="Email support@karyasaarthi.com"
-                  aria-label="Email"
-                >
-                  <Mail size={16} />
-                </a>
-
-                {/* Theme Toggle Button (Desktop & Tablet) */}
-                <button
-                  type="button"
-                  onClick={toggleTheme}
-                  className="w-9 h-9 rounded-full flex items-center justify-center border border-gray-200 dark:border-white/15 bg-gray-50 dark:bg-white/10 text-gray-700 dark:text-amber-300 hover:bg-gray-100 dark:hover:bg-white/20 transition-all shadow-sm"
-                  title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-                  aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-                >
-                  {theme === 'dark' ? (
-                    <Sun size={17} className="text-amber-400" />
-                  ) : (
-                    <Moon size={16} className="text-gray-700" />
+              <nav className="flex flex-col gap-1">
+                {navLinks.map(l => (
+                  <Link
+                    key={l.href}
+                    href={l.href}
+                    onClick={() => { trackHeaderNav(); setMobileOpen(false); }}
+                    className={`px-3 py-2.5 rounded-xl text-sm font-medium ${
+                      isActive(l.href)
+                        ? 'bg-teal-500/12 text-teal-700 dark:text-teal-300 font-semibold border border-teal-500/25'
+                        : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5'
+                    }`}
+                  >
+                    {l.label}
+                  </Link>
+                ))}
+                {/* Categories: direct link + expandable sub-links */}
+                <div className="rounded-xl">
+                  <div className="flex items-center">
+                    <Link
+                      href="/categories"
+                      onClick={() => { trackHeaderNav(); setMobileOpen(false); }}
+                      className="flex-1 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5"
+                    >
+                      Categories
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => setMobileCatOpen(o => !o)}
+                      aria-label="Expand categories"
+                      aria-expanded={mobileCatOpen}
+                      className="px-3 py-2.5 text-slate-500 dark:text-slate-300"
+                    >
+                      <ChevronDown
+                        size={16}
+                        className={`transition-transform duration-200 ${mobileCatOpen ? 'rotate-180' : ''}`}
+                      />
+                    </button>
+                  </div>
+                  {mobileCatOpen && (
+                    <div className="ml-3 pl-3 border-l border-slate-200 dark:border-white/10 flex flex-col">
+                      {[
+                        { label: 'Academic', href: '/category/academic' },
+                        { label: 'Tech & Coding', href: '/category/tech-coding' },
+                        { label: 'Business', href: '/category/business' },
+                        { label: 'Design', href: '/category/design' },
+                        { label: 'Research Papers', href: '/category/research' },
+                      ].map(c => (
+                        <Link
+                          key={c.href}
+                          href={c.href}
+                          onClick={() => { trackHeaderNav(); setMobileOpen(false); }}
+                          className="px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5"
+                        >
+                          {c.label}
+                        </Link>
+                      ))}
+                      <Link
+                        href="/categories"
+                        onClick={() => { trackHeaderNav(); setMobileOpen(false); }}
+                        className="px-3 py-2 rounded-lg text-sm font-semibold text-teal-600 dark:text-teal-300 hover:bg-teal-50 dark:hover:bg-teal-500/10"
+                      >
+                        View All Categories &rarr;
+                      </Link>
+                    </div>
                   )}
-                </button>
-
-                {/* Cart Icon with Counter */}
-                <Link
-                  href="/cart"
-                  className="relative p-2 text-gray-700 dark:text-gray-200 hover:text-[#0B2545] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10 rounded-full transition-colors"
-                  aria-label="Shopping Cart"
-                >
-                  <ShoppingBag size={18} />
+                </div>
+                <Link href="/wishlist" onClick={() => { trackHeaderNav(); setMobileOpen(false); }} className="px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5">
+                  Wishlist
                 </Link>
-
-                {/* Wishlist */}
-                <Link
-                  href="/wishlist"
-                  className="hidden sm:flex relative p-2 text-gray-700 dark:text-gray-200 hover:text-[#0B2545] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10 rounded-full transition-colors"
-                  aria-label="Wishlist"
-                >
-                  <Heart size={18} />
+                <Link href="/cart" onClick={() => { trackHeaderNav(); setMobileOpen(false); }} className="px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5">
+                  Cart ({itemCount})
                 </Link>
+              </nav>
 
-                {/* Sign In / Profile Dropdown */}
-                <ProfileDropdown variant="light" />
-
-                {/* Get Estimate Primary CTA */}
-                <button
-                  onClick={() => setEstimateOpen(true)}
-                  className="hidden sm:flex items-center gap-1.5 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-full transition-all shadow-md hover:shadow-lg shrink-0 hover:opacity-95"
-                  style={{ background: '#0E9E83' }}
+              <div className="grid grid-cols-1 gap-2 pt-2">
+                <Link
+                  href="/post-project"
+                  onClick={() => { trackHeaderNav(); setMobileOpen(false); }}
+                  className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-full text-white font-bold text-sm bg-gradient-to-r from-teal-600 to-teal-500 active:from-amber-500 active:to-orange-500 active:text-slate-950 active:scale-[0.98] transition-all"
                 >
-                  <span>{t('nav.estimate', 'Get Estimate')}</span>
-                </button>
-
-                {/* Mobile Menu Hamburger */}
-                <button
-                  onClick={() => setMobileOpen(prev => !prev)}
-                  className="lg:hidden p-2 text-gray-700 dark:text-gray-200 hover:text-black dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10 rounded-lg transition-colors ml-1"
-                  aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-                >
-                  {mobileOpen ? <X size={22} /> : <Menu size={22} />}
-                </button>
+                  <Zap size={15} className="fill-white" />
+                  <span>Request Resource</span>
+                </Link>
+                {!user && (
+                  <Link
+                    href="/login"
+                    onClick={() => { trackHeaderNav(); setMobileOpen(false); }}
+                    className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-full bg-white border border-slate-300 text-slate-900 dark:bg-white/10 dark:border-white/15 dark:text-slate-100 font-bold text-sm active:bg-teal-600 active:border-teal-600 active:text-white active:scale-[0.98] transition-all"
+                  >
+                    <LogIn size={14} className="fill-current" />
+                    Sign In
+                  </Link>
+                )}
               </div>
-            </div>
-
-            {/* Mobile Search Bar Row (<768px) */}
-            <div className="md:hidden pb-3 pt-1">
-              <SearchBar compact={true} />
             </div>
           </div>
         </div>
+      )}
 
-        {/* Mobile Navigation Drawer */}
-        {mobileOpen && (
-          <div className="lg:hidden border-t border-gray-100 dark:border-white/10 bg-white dark:bg-[#07172C] shadow-2xl animate-in slide-in-from-top-2 duration-150 max-h-[85vh] overflow-y-auto">
-            <nav className="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-2">
-              
-              {/* Promo Banner Mobile Shortcut */}
-              <div
-                onClick={handleClaimOffer}
-                className="p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-center cursor-pointer mb-1"
-              >
-                <span className="text-[10px] font-black uppercase tracking-wider text-black bg-[#FFB800] px-2 py-0.5 rounded-full inline-block mb-1">
-                  Special Offer
-                </span>
-                <p className="text-xs font-bold text-gray-900 dark:text-white">
-                  Flat 20% OFF on All Solutions
-                </p>
-                <p className="text-[11px] text-[#0E9E83] dark:text-[#00E5FF] font-semibold mt-0.5">
-                  Tap to copy code: KARYA20
-                </p>
-              </div>
-
-              {/* Saarthi Xpress Mobile CTA */}
-              <button
-                onClick={() => {
-                  setMobileOpen(false)
-                  setEstimateOpen(true)
-                }}
-                className="w-full py-2.5 px-4 rounded-xl font-black text-xs text-black flex items-center justify-center gap-2 shadow-sm"
-                style={{ background: '#FFB800' }}
-              >
-                <Zap size={14} className="fill-black" />
-                <span>Saarthi Xpress &amp; Instant Estimate</span>
-              </button>
-
-              {/* Main Links */}
-              <div className="py-2 space-y-1">
-                <Link
-                  href="/"
-                  onClick={() => setMobileOpen(false)}
-                  className="block text-sm font-semibold text-gray-700 dark:text-gray-200 hover:text-black dark:hover:text-white px-3 py-2 rounded-lg hover:bg-gray-50 dark:hover:bg-white/10 transition-colors"
-                >
-                  {t('nav.home', 'Home')}
-                </Link>
-                <Link
-                  href="/about"
-                  onClick={() => setMobileOpen(false)}
-                  className="block text-sm font-semibold text-gray-700 dark:text-gray-200 hover:text-black dark:hover:text-white px-3 py-2 rounded-lg hover:bg-gray-50 dark:hover:bg-white/10 transition-colors"
-                >
-                  {t('nav.about', 'About Us')}
-                </Link>
-                <Link
-                  href="/how-it-works"
-                  onClick={() => setMobileOpen(false)}
-                  className="block text-sm font-semibold text-gray-700 dark:text-gray-200 hover:text-black dark:hover:text-white px-3 py-2 rounded-lg hover:bg-gray-50 dark:hover:bg-white/10 transition-colors"
-                >
-                  {t('nav.how_it_works', 'How It Works')}
-                </Link>
-                <Link
-                  href="/categories"
-                  onClick={() => setMobileOpen(false)}
-                  className="block text-sm font-semibold text-gray-700 dark:text-gray-200 hover:text-black dark:hover:text-white px-3 py-2 rounded-lg hover:bg-gray-50 dark:hover:bg-white/10 transition-colors"
-                >
-                  {t('nav.categories', 'Categories')}
-                </Link>
-                <Link
-                  href="/post-project"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center gap-2 text-sm font-bold text-white px-3 py-2.5 rounded-xl mt-2 shadow"
-                  style={{ background: '#0E9E83' }}
-                >
-                  <span>Post a Project</span>
-                </Link>
-              </div>
-
-              {/* Country & Support Contact Details in Mobile Menu */}
-              <div className="pt-3 border-t border-gray-100 dark:border-white/10 flex flex-col gap-2">
-                {/* Theme Mode Toggle Row in Mobile */}
-                <button
-                  onClick={toggleTheme}
-                  className="w-full flex items-center justify-between p-3 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-xs font-semibold text-gray-800 dark:text-gray-200"
-                >
-                  <span className="flex items-center gap-2">
-                    {theme === 'dark' ? (
-                      <Sun size={15} className="text-amber-400" />
-                    ) : (
-                      <Moon size={15} className="text-gray-600" />
-                    )}
-                    <span>Appearance:</span>
-                  </span>
-                  <span className="font-bold text-[#0B2545] dark:text-white capitalize">
-                    {theme} Mode ({theme === 'dark' ? '☀️ Switch to Light' : '🌙 Switch to Dark'})
-                  </span>
-                </button>
-
-                <button
-                  onClick={() => {
-                    setMobileOpen(false)
-                    setIsCountryModalOpen(true)
-                  }}
-                  className="w-full flex items-center justify-between p-3 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-xs font-semibold text-gray-800 dark:text-gray-200"
-                >
-                  <span className="flex items-center gap-2">
-                    <Globe size={15} className="text-[#0E9E83]" />
-                    <span>Country &amp; Currency:</span>
-                  </span>
-                  <span className="font-bold text-[#0B2545] dark:text-white">
-                    {selectedCountry.name} ({selectedCurrency.symbol} {selectedCurrency.code})
-                  </span>
-                </button>
-
-                <div className="grid grid-cols-2 gap-2 pt-1">
-                  <a
-                    href="https://wa.me/918595025753"
-                    className="flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-white font-bold text-xs shadow-sm"
-                    style={{ background: '#25D366' }}
-                  >
-                    <span>WhatsApp</span>
-                  </a>
-                  <a
-                    href="mailto:support@karyasaarthi.com"
-                    className="flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-white font-bold text-xs shadow-sm"
-                    style={{ background: '#0B2545' }}
-                  >
-                    <Mail size={13} />
-                    <span>Email Us</span>
-                  </a>
-                </div>
-              </div>
-
-            </nav>
-          </div>
-        )}
-      </header>
-
-      {/* Responsive Spacer so page content starts cleanly below 3-tier header */}
-      <div className="h-[148px] md:h-[140px]" aria-hidden="true" />
-
-      {/* Estimate Modal */}
-      <EstimateModal
-        isOpen={estimateOpen}
-        onClose={() => setEstimateOpen(false)}
-      />
+      {/* Modals */}
+      <CountrySelectorModal />
+      <ReferEarnModal />
     </>
-  )
+  );
+}
+
+export default function Header() {
+  return (
+    <Suspense fallback={null}>
+      <HeaderContent />
+    </Suspense>
+  );
 }

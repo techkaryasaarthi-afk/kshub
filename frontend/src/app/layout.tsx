@@ -48,13 +48,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=ks_hub_v6" />
         <link rel="shortcut icon" href="/favicon.ico?v=ks_hub_v6" />
       </head>
-      <body className="min-h-full flex flex-col bg-white text-gray-900 dark:bg-[#0B2545] dark:text-gray-100 overflow-x-hidden transition-colors duration-200">
+      <body className="min-h-full flex flex-col bg-slate-50 text-slate-900 dark:bg-[#070D19] dark:text-slate-100 overflow-x-clip transition-colors duration-300">
         <ThemeProvider>
           <AuthProvider>
             <LanguageProvider>
               <CountryProvider>
                 <Header />
-                <main className="flex-1">{children}</main>
+                <main className="flex-1 bg-grid">{children}</main>
                 <Footer />
                 <FloatingActions />
                 <CountrySelectorModal />

@@ -26,7 +26,7 @@ ks-hub/
 ├── backend/                      # Node.js + Express + TypeScript + Prisma ORM
 │   ├── src/
 │   │   ├── config/               # Prisma client singleton and database configuration
-│   │   ├── controllers/          # Auth, Project, Category, Order, Cart, Wishlist, Newsletter
+│   │   ├── controllers/          # Auth, Project, Category, Order, Cart, Wishlist, Newsletter, Referral
 │   │   ├── routes/               # Express REST API routes with validation
 │   │   ├── services/             # Business logic layer with Prisma queries
 │   │   ├── middlewares/          # JWT auth guard, role check, global error handler
@@ -61,7 +61,7 @@ ks-hub/
 
 The relational database is configured with **Prisma ORM** supporting **SQLite** (default zero-config file `dev.db`) and **PostgreSQL**:
 
-1. **`User`**: Authentication, roles (`BUYER`, `SELLER`, `ADMIN`), wallet balance, avatar, bio.
+1. **`User`**: Authentication, roles (`BUYER`, `SELLER`, `ADMIN`), wallet balance, avatar, bio, unique referral code.
 2. **`Category`**: 5 core categories (`Academic`, `Tech & Coding`, `Business`, `Design`, `Research Papers`).
 3. **`Project`**: Marketplace items with prices, download counts, views, ratings, tags, status.
 4. **`Order` & `OrderItem`**: Purchase records, order numbers, transaction tracking.
@@ -69,7 +69,9 @@ The relational database is configured with **Prisma ORM** supporting **SQLite** 
 6. **`CartItem`**: User shopping cart state.
 7. **`Review`**: Ratings (1-5 stars) and user feedback on purchased projects.
 8. **`NewsletterSubscriber`**: Subscribers captured from the footer newsletter form.
-9. **`WalletTransaction`**: Creator earnings credits and payouts.
+9. **`WalletTransaction`**: Creator earnings, escrow, and wallet credits/debits.
+10. **`Referral`**: Referral attribution, first-purchase discount reservation, and qualifying-order status.
+11. **`ReferralWalletCredit`** and **`ReferralWalletRedemption`**: Expiring referral credits and FIFO checkout allocations.
 
 ---
 
@@ -95,6 +97,7 @@ Base URL: `http://localhost:5000/api`
 - `POST /api/auth/login` — Login and receive JWT access token.
 - `GET /api/auth/me` *(Auth required)* — Fetch current user profile and stats.
 - `GET /api/auth/dashboard` *(Auth required)* — User dashboard with orders and wallet transactions.
+- `POST /api/auth/register` accepts an optional `referralCode` for new-account attribution.
 
 ### 4. Orders, Cart & Wishlist
 - `POST /api/orders/checkout` *(Auth required)* — Process checkout and credit creator wallets.
@@ -104,6 +107,8 @@ Base URL: `http://localhost:5000/api`
 - `POST /api/cart/add` *(Auth required)* — Add item to cart.
 - `DELETE /api/cart/remove/:projectId` *(Auth required)* — Remove item from cart.
 - `POST /api/wishlist/toggle` *(Auth required)* — Toggle wishlist bookmark.
+- `POST /api/orders/create-razorpay-order` *(Auth required)* — Applies an eligible first-purchase referral discount and reserves unexpired wallet credits in FIFO order.
+- `GET /api/referrals/me` *(Auth required)* — Personal referral link, referral activity, and persisted wallet-credit ledger.
 
 ### 5. Newsletter
 - `POST /api/newsletter/subscribe` — Validates and stores email in the database.
