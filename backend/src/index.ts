@@ -69,11 +69,13 @@ app.use('*', (_req, res) => {
 // Global error handler
 app.use(errorHandler);
 
-// Start server
-app.listen(PORT, () => {
-  console.log(`🚀 KS Hub Backend Server running at http://localhost:${PORT}`);
-  console.log(`📡 API endpoints mounted at http://localhost:${PORT}/api`);
-});
+// Start server (skip listen when running as a Vercel serverless function)
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`🚀 KS Hub Backend Server running at http://localhost:${PORT}`);
+    console.log(`📡 API endpoints mounted at http://localhost:${PORT}/api`);
+  });
+}
 
 export default app;
 
