@@ -1,5 +1,7 @@
 'use client';
 
+// KS Hub Production Sync: Unified Orbital Grid, Footer & Legal Pages Backdrop
+
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
